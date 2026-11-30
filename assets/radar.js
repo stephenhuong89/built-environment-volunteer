@@ -116,8 +116,8 @@
     if (!window.maplibregl) { $('#rmap').classList.add('nomap'); return; }
     var wide = innerWidth > 1000;
     map = new maplibregl.Map({ container: 'rmap', attributionControl: false, minZoom: 9, maxZoom: 17.5, maxBounds: [[103.2, 0.95], [104.5, 1.7]], center: [103.82, 1.352], zoom: 10.4,
-      style: { version: 8, sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 } },
-        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05090a' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-brightness-max': 0.5, 'raster-saturation': -0.8, 'raster-contrast': 0.14 } }] } });
+      style: { version: 8, sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize:256,maxzoom:18},road:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},place:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18}},
+        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05090a' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-brightness-max': 0.5, 'raster-saturation': -0.8, 'raster-contrast': 0.14 } },{id:'road',type:'raster',source:'road',minzoom:12.5,paint:{'raster-opacity':.75}},{id:'place',type:'raster',source:'place',minzoom:10.4,paint:{'raster-opacity':.92}}] } });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.scrollZoom.disable(); map.on('click', function () { map.scrollZoom.enable(); });
     map.on('style.load', function () {

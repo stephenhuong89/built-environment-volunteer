@@ -1,5 +1,5 @@
 /* Live wildlife map banner. Data: assets/data/*.json (rebuild with build_data.py), topped up live from iNaturalist.
-   Network calls: api.inaturalist.org (sightings), server.arcgisonline.com (imagery). No tracking, no storage. */
+   Network calls: api.inaturalist.org (sightings), server.arcgisonline.com (imagery, road and place names). No tracking, no storage. */
 (function(){
 'use strict';
 var SHOT=document.documentElement.classList.contains('shot'), QS=location.search;
@@ -148,8 +148,8 @@ var PAD0={left:0,top:0,right:0,bottom:0};
 var HOME=function(){return phone()?{center:[103.82,1.34],zoom:9.6,pitch:46,bearing:-12,padding:{left:0,top:150,right:0,bottom:0}}:(function(){ var left=Math.round(Math.min(680,innerWidth*.44)), room=Math.max(420,innerWidth-left);   // the island fills the space right of the headline
     return {center:[103.83,1.345],zoom:Math.max(10.3,Math.min(11.9,Math.log2(2.5*room))),pitch:57,bearing:-12,padding:{left:left,top:90,right:0,bottom:0}}; })();};
 map=new maplibregl.Map(Object.assign({container:'map',attributionControl:false,preserveDrawingBuffer:SHOT,fadeDuration:SHOT?0:300,maxPitch:75,minZoom:9,maxZoom:17.5,maxBounds:[[103.2,0.95],[104.5,1.7]],
-  style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18}},
-    layers:[{id:'bg',type:'background',paint:{'background-color':'#05090a'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-max':.56,'raster-saturation':-.72,'raster-contrast':.16}}]}},HOME()));
+  style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},road:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},place:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18}},
+    layers:[{id:'bg',type:'background',paint:{'background-color':'#05090a'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-max':.56,'raster-saturation':-.72,'raster-contrast':.16}},{id:'road',type:'raster',source:'road',minzoom:12.5,paint:{'raster-opacity':.75}},{id:'place',type:'raster',source:'place',minzoom:10.4,paint:{'raster-opacity':.92}}]}},HOME()));
 map.jumpTo(HOME());
 new maplibregl.Marker({element:$('#xGoWrap'),anchor:'center'}).setLngLat([103.795,1.372]).addTo(map);   // the call to action sits in the middle of the island   // padding keeps the island clear of the headline panel
 map.scrollZoom.disable();
