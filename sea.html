@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sea · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="Sea animals logged in Singapore's waters, laid over marine and coastal works: reclamation, sea walls, jetties, dredging and port works.">
+<meta property="og:title" content="The sea · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="One signature. One crew. One day a month. What engineers and contractors can do for the ACRES Wildlife Rescue Centre.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/sea.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1203q">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html">What the data says</a></li>
+        <li><a href="sea.html" aria-current="page">The sea</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="rd" id="top">
+  <div id="smap" aria-label="Map of sea animals logged in Singapore's waters and of marine and coastal works"></div>
+  <div class="rd-panel">
+    <span class="eyebrow">The sea</span>
+    <h1>The sea is <span>a site too.</span></h1>
+    <p class="rd-sub">Reclamation, sea walls, jetties, dredging and port works are construction. Here is what has been logged in the water beside them.</p>
+    <div class="rd-stats">
+      <div class="t2"><b id="seaAll">0</b><span>sea animals logged<br>in three years</span></div>
+      <div><b id="seaHid">0</b><span>of them with the<br>place hidden</span></div>
+      <div class="t3"><b id="seaWorks">0</b><span>marine and<br>coastal works</span></div>
+    </div>
+    <p class="rd-key"><i style="background:#d95926"></i>Mammals and turtles <i style="background:#3987e5"></i>Fish <i style="background:#199e70"></i>Crabs, clams and corals <i class="wk1"></i>Works planned <i class="wk2"></i>Works under way</p>
+  </div>
+  <div class="rd-foot">Click a dot for the animal, a ring for the works. Click the map to zoom with the wheel. Sightings: iNaturalist contributors. Projects: public tender, budget and planning records, without names. Imagery © Esri, Maxar, Earthstar Geographics. Built <span id="seaBuilt"></span>.</div>
+</section>
+
+<section class="sec" id="kinds">
+  <div class="wrap">
+    <div class="rare-head">
+      <div><span class="eyebrow rv">Nine kinds of sea animal</span><h2 class="rv" style="max-width:none">Who lives <span class="grad">off the sea wall.</span></h2></div>
+      <div><p class="lead rv">Tap a kind to show only that one on the map. Tap it again to show them all.</p></div>
+    </div>
+    <div class="sea-kinds" id="seaKinds"></div>
+    <p class="sea-say rv" id="seaSay"></p>
+  </div>
+</section>
+
+<section class="sec" id="crew" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow rv">On a barge, a dredger or a sea wall</span>
+    <h2 class="rv" style="max-width:none">Four things for <span class="grad">a marine crew.</span></h2>
+    <div class="rd-do sea-do">
+      <a class="rv" href="talk.html"><i>1</i><b>Slow down and keep clear</b><span>A turtle, dolphin or dugong at the surface: slow the vessel, keep the propeller away, and let it move off by itself.</span><em>Toolbox talk card ›</em></a>
+      <a class="rv" href="#kinds" style="--d:.06s"><i>2</i><b>Do not touch or haul it in</b><span>An animal caught in a net, a silt curtain or a line: do not pull it aboard and do not cut it free yourself unless told to.</span><em>See what lives here ›</em></a>
+      <a class="rv" href="tel:18004761600" style="--d:.12s"><i>3</i><b>Call, and say where you are</b><span>NParks Animal Response Centre, 1800-476-1600, 24 hours. Give the vessel's position, or the nearest landmark.</span><em>Call 1800-476-1600 ›</em></a>
+    </div>
+    <div class="ram rv">
+      <div>
+        <span class="eyebrow">4 · Keep the water clean</span>
+        <h3>Most harm at sea is not a collision. It is what goes into the water.</h3>
+        <p>Silt, cement wash, fuel and loose netting do more damage to corals, seagrass and the animals that feed on them than any single encounter. Keep silt curtains whole, and bring every rope and net back.</p>
+      </div>
+      <div class="ram-acts">
+        <a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a>
+        <a class="btn light edge" href="insights.html">What the data says <span>›</span></a>
+        <span class="note">On land, the ACRES rescue hotline is 9783 7782, 7am to 1am.</span>
+      </div>
+    </div>
+    <p class="note rv" style="margin-top:16px"><b>How this is worked out, and what it cannot show.</b> Sightings are public records on iNaturalist over the past three years for nine kinds of sea animal. People log what they see from the shore, from boats and on dives, so the open sea is mostly blank: that is a gap in the record, not empty water. Locations of threatened animals are hidden by iNaturalist or by the observer and are counted but not drawn. Marine and coastal works are picked from public project titles by their wording (reclamation, sea wall, jetty, dredging, port and the like) and may include works that are near the sea but not in it. The advice above is CVC Engineers' general wording and should be checked by NParks before a crew relies on it. Not an ACRES product.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Giving.sg campaign</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/sea.js?v=1203q" defer></script>
+<script src="assets/site.js?v=1203q" defer></script>
+</body>
+</html>
