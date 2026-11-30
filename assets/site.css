@@ -1283,6 +1283,27 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--green2);outli
   .pw-tile .n,.pw-line .n{font-size:40px}
 }
 
+/* ── the home page's two doors, right under the banner: "I work on site" and "I run the company" ── */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.door{position:relative;border-radius:var(--r2);overflow:hidden;color:#fff;isolation:isolate;padding:clamp(24px,3vw,44px);min-height:clamp(380px,34vw,480px);display:flex;flex-direction:column;justify-content:flex-end;background:#0d1711}
+.door .ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:72% 35%;transition:transform .9s var(--ease)}
+.door:hover .ph{transform:scale(1.04)}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,11,8,.95) 0%,rgba(6,11,8,.78) 36%,rgba(6,11,8,.1) 74%)}
+.door .eyebrow{color:#ffcf6b;font-size:14px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.door h2{font-size:clamp(28px,3vw,44px);max-width:13em}
+.door h2 span{color:#cfe89a}
+.door p{color:rgba(255,255,255,.86);margin-top:12px;font-size:17.5px;line-height:1.42;max-width:30em}
+.door .cta{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.door .cap{position:absolute;right:18px;top:14px;font-size:12px;color:rgba(255,255,255,.78)}
+@media (max-width:900px){.doors{grid-template-columns:1fr}.door{min-height:340px}}
+@media (max-width:640px){
+  /* phones: the picture is a band on top and the words sit under it, so no face is covered */
+  .door{min-height:0;padding:206px 20px 22px}
+  .door .ph{inset:0 0 auto 0;height:200px;background-position:78% 30%}
+  .door::before{inset:0 0 auto 0;height:201px;background:linear-gradient(0deg,#0d1711 0%,rgba(13,23,17,0) 45%)}
+  .door p{font-size:16.5px}
+}
+
 /* ── the directors' page (company.html): four options, a gift sized to the job, a note to send on ── */
 .co-lad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(26px,3.4vw,44px)}
 .co-step{background:var(--card);border-radius:var(--r);padding:24px 24px 22px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}
