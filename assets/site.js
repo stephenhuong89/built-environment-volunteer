@@ -579,12 +579,19 @@
   function ensure() { if (!tracks) tracks = [make('assets/audio/' + mine + '.mp3'), make('assets/audio/jungle-drums.mp3')]; }
   function saved() { try { return localStorage.getItem('bevSound'); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem('bevSound', v); } catch (e) {} }
-  btn.addEventListener('click', function () { ensure(); on = !on; save(on ? 'on' : 'off'); label(); mix(); });
+  function silent() { return !tracks || tracks.every(function (a) { return a.paused; }); }
+  btn.addEventListener('click', function () {
+    ensure();
+    if (on && silent()) { label(); mix(); return; }     // on, but the browser has not let it start yet: this press starts it
+    on = !on; save(on ? 'on' : 'off'); label(); mix();
+  });
   /* On by default, until the visitor turns it off (remembered on every page, and on later visits). Browsers refuse sound before the
      visitor has touched the page, so when the first try is refused the music starts on their first click, tap or key. */
   function arm() {
+    btn.querySelector('span').textContent = 'Tap for music';
     var go = function (e) {
       if (e.target && e.target.closest && e.target.closest('#sndBtn')) return;
+      label();
       ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.removeEventListener(k, go, true); });
       if (on) mix();
     };
