@@ -1373,3 +1373,9 @@ body.explore .snd{bottom:64px}
 .snd[aria-pressed=true] .w{display:block}.snd[aria-pressed=true] .x{display:none}
 @media (max-width:900px){.snd{bottom:76px;left:12px;height:38px;padding:0 11px}.snd span{display:none}}
 @media print{.snd{display:none}}
+
+/* where the music button sits: top right under the menu on wide screens (clear of the banner's buttons),
+   bottom left over the full-screen map and on phones */
+.snd{left:auto;right:16px;top:86px;bottom:auto}
+body.explore .snd{right:auto;left:16px;top:auto;bottom:64px}
+@media (max-width:900px){.snd,body.explore .snd{right:auto;left:12px;top:auto;bottom:76px}}

@@ -572,11 +572,15 @@
       if (!busy) clearInterval(timer);
     }, 60);
   }
-  function ensure() { if (!tracks) tracks = [make('assets/audio/piano-and-strings.mp3'), make('assets/audio/jungle-drums.mp3')]; }
-  function saved() { try { return sessionStorage.getItem('bevSound'); } catch (e) { return null; } }
-  function save(v) { try { sessionStorage.setItem('bevSound', v); } catch (e) {} }
+  /* each page has its own piece; the globe on the home page keeps its drums */
+  var PAGE = { 'why.html': 'solo-piano', 'volunteer.html': 'inspirational', 'heroes.html': 'emotional-cinematic', 'impact.html': 'emotional',
+               'give.html': 'ambient-documentary', 'company.html': 'ambient-documentary', 'radar.html': 'solo-piano', 'duty.html': 'solo-piano', 'spot.html': 'inspirational' };
+  var mine = PAGE[location.pathname.split('/').pop()] || 'piano-and-strings';
+  function ensure() { if (!tracks) tracks = [make('assets/audio/' + mine + '.mp3'), make('assets/audio/jungle-drums.mp3')]; }
+  function saved() { try { return localStorage.getItem('bevSound'); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem('bevSound', v); } catch (e) {} }
   btn.addEventListener('click', function () { ensure(); on = !on; save(on ? 'on' : 'off'); label(); mix(); });
-  /* On by default, until the visitor turns it off (remembered for this visit only). Browsers refuse sound before the
+  /* On by default, until the visitor turns it off (remembered on every page, and on later visits). Browsers refuse sound before the
      visitor has touched the page, so when the first try is refused the music starts on their first click, tap or key. */
   function arm() {
     var go = function (e) {
