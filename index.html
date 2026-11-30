@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1202i">
-<link rel="stylesheet" href="assets/map.css?v=1202i">
+<link rel="stylesheet" href="assets/site.css?v=1202j">
+<link rel="stylesheet" href="assets/map.css?v=1202j">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -132,7 +132,7 @@
     <div class="wm-stats">
       <div><b id="sDay">0</b><span>in the last 24 hours</span></div>
       <div><b id="sSp">0</b><span>species this week</span></div>
-      <div><b class="hi" id="sNear">0%</b><span>seen within 500 m of a building project</span></div>
+      <div><b class="hi" id="sNear">0</b><span>birds, reptiles, mammals and frogs logged within 200 m of a building project</span></div>
       <div><b class="hi" id="sSites">0</b><span>projects with wildlife logged next door in most weeks</span></div>
     </div>
     <div class="wm-legend">
@@ -243,7 +243,7 @@
       </div>
     </div>
     <p class="note rv" id="rFine" style="margin-top:20px"></p>
-    <p class="note rv" style="margin-top:8px"><b>How to read the map and these cards.</b> A sighting is a member of the public logging an animal with a photo on iNaturalist; it is not an ACRES rescue, and ACRES does not run the map. “Within 500 m of a building project” is measured against public tender, award and planning records, which include projects still to start; projects are shown without names. Counts are iNaturalist records only, so the real number of animals is unknown.</p>
+    <p class="note rv" style="margin-top:8px"><b>How to read the map and these cards.</b> A sighting is a member of the public logging an animal with a photo on iNaturalist; it is not an ACRES rescue, and ACRES does not run the map. “Within 200 m” and “within 500 m of a building project” are measured against public tender, award and planning records, which include projects still to start; projects are shown without names. Counts are iNaturalist records only, so the real number of animals is unknown.</p>
   </div>
 </section>
 
@@ -319,7 +319,7 @@
       <p class="rmore rv" style="margin-top:14px"><a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a><span>Which projects that have not started yet sit at the forest edge.</span></p>
       <div class="rep-stats four">
         <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects have a mammal or reptile logged within 500 m in most weeks of the year</div><div class="note w">Gold and red tiles on the map. Click one for its animals and its weekly chance.</div></div>
-        <div class="tile rv"><div class="n grad" id="repNear">51%</div><div class="l">of this week's wildlife sightings were logged within 500 m of a building project</div><div class="note w">Live, from the map above</div></div>
+        <div class="tile rv"><div class="n grad" id="repNear">0</div><div class="l">birds, reptiles, mammals and frogs were logged within 200 m of a building project this week</div><div class="note w">Live, from the map above</div></div>
         <div class="tile rv" style="--d:.06s"><div class="n">220</div><div class="l">pangolin rescues recorded in Singapore from 1996 to mid-2021, many along the fringes of forest</div><div class="note w"><a href="https://doi.org/10.1017/S0030605324000206" target="_blank" rel="noopener">Aziz and others, Oryx, 2024</a></div></div>
         <div class="tile rv" style="--d:.12s"><div class="n">67%</div><div class="l">of rescued pangolins were treated and returned to the wild, 2015 to 2021</div><div class="note w">Same study. Reporting works.</div></div>
       </div>
@@ -366,7 +366,7 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1202i" defer></script>
-<script src="assets/map.js?v=1202i" defer></script>
+<script src="assets/site.js?v=1202j" defer></script>
+<script src="assets/map.js?v=1202j" defer></script>
 </body>
 </html>

@@ -41,16 +41,16 @@ function square(lng,lat,half){ var dy=half/110574, dx=half/111320; return [[[lng
 
 /* ── numbers for the banner (always the full week), then the map (filtered) ── */
 function refresh(){
-  var now=NOW(), week=now-7*864e5, day=now-864e5, near=0, nDay=0, nVer=0, nWarm=0, nIns=0, species={};
+  var now=NOW(), week=now-7*864e5, day=now-864e5, near=0, near2=0, nDay=0, nVer=0, nWarm=0, nIns=0, species={};
   hitCount=new Uint16Array(sites.length);
   cur=obs.filter(function(o){return o.d && o.d>=week && o.d<=+now+36e5;});
-  cur.forEach(function(o){ if(o.s) species[o.s]=1; if(o.d>=day) nDay++; if(o.q) nVer++; if(CLS[o.g]) nWarm++; else if(o.g==='Ins') nIns++;
+  cur.forEach(function(o){ if(o.s) species[o.s]=1; if(o.d>=day) nDay++; if(o.q) nVer++; if(CLS[o.g]){ nWarm++; if(nearSites(o.y,o.x,200).length) near2++; } else if(o.g==='Ins') nIns++;
     var ns=nearSites(o.y,o.x,500); if(ns.length){ near++; ns.forEach(function(i){hitCount[i]++;}); } });
   var nHit=0; for(var i=0;i<hitCount.length;i++) if(hitCount[i]) nHit++;
   tween($('#bigN'),cur.length); tween($('#sVer'),nVer); tween($('#sDay'),nDay); tween($('#sSp'),Object.keys(species).length); var nHigh=sites.filter(function(s){return tend(s)>=2;}).length; tween($('#sSites'),nHigh);
   var rh=$('#repHigh'); if(rh){ rh.textContent=fmt(nHigh); }
   if(!YEAR_USED){ tw.sSites=0; $('#sSites').textContent='…'; if(rh) rh.textContent='…'; }   // ratings not built yet
-  $('#sNear').textContent=cur.length? Math.round(100*near/cur.length)+'%':'0%';
+  $('#sNear').textContent=fmt(near2);   // birds, reptiles, mammals and frogs within 200 m of a project
   var sw=$('#sWarm'); if(sw){ sw.textContent=fmt(nWarm); $('#sIns').textContent=cur.length? Math.round(100*nIns/cur.length)+'%':'0%'; }
   $('#nAll').textContent=fmt(cur.length);
   var rn=$('#repNear'); if(rn) rn.textContent=$('#sNear').textContent;
