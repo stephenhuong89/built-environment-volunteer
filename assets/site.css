@@ -1228,3 +1228,6 @@ video.ph{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animati
 
 .rmore{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 @media (max-width:640px){.rmore{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* hero cards further down the page are not drawn, and their pictures not fetched, until they come near the screen */
+.hx{content-visibility:auto;contain-intrinsic-size:auto 520px}
