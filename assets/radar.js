@@ -1,0 +1,95 @@
+/* Clearing radar: projects that have not broken ground yet, against the forest edge. Data: assets/data/radar.json + forest.json (build_radar.py). */
+(function () {
+  var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmt = function (n) { return Number(n || 0).toLocaleString('en-SG'); };
+  if (!$('#rmap')) return;
+  var SECTOR = { housing: 'Housing', building: 'Building', water: 'Water and drainage', health: 'Healthcare', road: 'Road', school: 'School', park: 'Park and public space', land: 'Land preparation', rail: 'Rail' };
+  var COL = ['', '#ffffff', '#ffd166', '#ff5a3c'], LAB = ['', 'Near the forest', 'At the forest edge', 'Touching the forest'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var D = null, F = 'big', map = null, pop = null, ready = false;
+  // row: [lng, lat, sector, stage, metres, patch ha, sightings a year, [species], place, class 1-3, single house 0/1, records at this spot]
+  function what(r) { return (r[10] ? 'House rebuild' : (SECTOR[r[2]] || 'Building') + ' project') + (r[8] ? ' near ' + esc(r[8]) : ''); }
+  function ha(h) { return (h >= 20 ? fmt(Math.round(h)) : String(h)) + ' ha'; }
+  function edge(r) { return r[4] === 0 ? 'Inside a ' + ha(r[5]) + ' forest' : r[4] + ' m from a ' + ha(r[5]) + ' forest'; }
+  function chance(r) { return Math.round((1 - Math.exp(-(r[6] || 0) / 52)) * 100); }
+  function names(r) { return (r[7] || []).map(function (i) { return D.species[i]; }).filter(Boolean); }
+  function rows() { return D.rows.filter(function (r) { return F === 'all' || (F === 'big' && !r[10]) || (F === 'soon' && r[3] === 'soon'); }); }
+  function stage(r) { return r[3] === 'soon' ? 'Out to tender now' : 'Planned, not started'; }
+
+  function html(r) {
+    var n = names(r);
+    return '<div class="rdp"><small style="color:' + COL[r[9]] + '">' + LAB[r[9]] + '</small><b>' + what(r) + '</b><span>' + edge(r) + '</span>' +
+      '<span>' + stage(r) + (r[11] > 1 ? ' · ' + r[11] + ' records here' : '') + '</span>' +
+      (r[6] ? '<span><strong>' + fmt(r[6]) + '</strong> mammal and reptile sightings a year within 500 m (logged in about ' + chance(r) + '% of weeks)</span>' : '<span>No mammal or reptile sightings logged within 500 m in the past year.</span>') +
+      (n.length ? '<span>Most logged: ' + n.map(esc).join(', ') + '</span>' : '') +
+      '<a href="poster.html">Brief this crew: print the poster ›</a></div>';
+  }
+  function show(r) {
+    if (!ready) return;
+    if (pop) pop.remove();
+    pop = new maplibregl.Popup({ closeButton: true, maxWidth: '320px', offset: 12 }).setLngLat([r[0], r[1]]).setHTML(html(r)).addTo(map);
+  }
+  function paint() {
+    var rs = rows();
+    $('#rdTouch').textContent = fmt(rs.filter(function (r) { return r[9] === 3; }).length);
+    $('#rdEdge').textContent = fmt(rs.filter(function (r) { return r[9] >= 2; }).length);
+    $('#rdNear').textContent = fmt(rs.length);
+    $$('#rdFilter button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === F); });
+    $('#rdList').innerHTML = rs.slice(0, 12).map(function (r, i) {
+      var n = names(r).slice(0, 2);
+      return '<button type="button" class="rdc k' + r[9] + '" data-i="' + D.rows.indexOf(r) + '"><i>' + (i + 1) + '</i><small>' + LAB[r[9]] + ' · ' + stage(r) + '</small><b>' + what(r) + '</b>' +
+        '<span class="e">' + edge(r) + '</span><span class="w">' + (r[6] ? fmt(r[6]) + ' sightings a year nearby' + (n.length ? ': ' + n.map(esc).join(', ') : '') : 'No sightings logged nearby yet') + '</span><em>Show on the map ›</em></button>';
+    }).join('') || '<p class="note">Nothing matches this filter.</p>';
+    if (ready) map.getSource('pts').setData(geo(rs));
+  }
+  function geo(rs) { return { type: 'FeatureCollection', features: rs.map(function (r) { return { type: 'Feature', geometry: { type: 'Point', coordinates: [r[0], r[1]] }, properties: { i: D.rows.indexOf(r), c: r[9], s: r[10] } }; }) }; }
+
+  function season() {
+    var el = $('#rdSeason'); if (!el || !D.season || !D.season.length) { if (el) el.closest('section').style.display = 'none'; return; }
+    var m0 = (new Date(Date.now() + 8 * 3600e3).getUTCMonth() + 1) % 12, next = [m0, (m0 + 1) % 12, (m0 + 2) % 12];
+    $('#rdQ').textContent = MON[next[0]] + ' to ' + MON[next[2]];
+    var list = D.season.map(function (s) { return { s: s, q: (s.idx[next[0]] + s.idx[next[1]] + s.idx[next[2]]) / 3 }; }).sort(function (a, b) { return b.q - a.q; });
+    el.innerHTML = '<div class="rds-h"><span></span>' + MON.map(function (m, i) { return '<b class="' + (next.indexOf(i) >= 0 ? 'on' : '') + '">' + m[0] + '</b>'; }).join('') + '<span></span></div>' +
+      list.map(function (x) {
+        var pct = Math.round((x.q - 1) * 100);
+        return '<div class="rds-r"><span>' + esc(x.s.name) + '</span>' + x.s.idx.map(function (v, i) {
+          var a = Math.max(0.06, Math.min(1, (v - 0.4) / 1.2));
+          return '<i class="' + (next.indexOf(i) >= 0 ? 'on' : '') + '" style="background:rgba(255,178,26,' + a.toFixed(2) + ')" title="' + MON[i] + ': ' + v + ' times its usual share"></i>';
+        }).join('') + '<em class="' + (pct >= 10 ? 'up' : (pct <= -10 ? 'dn' : '')) + '">' + (pct >= 10 ? pct + '% more than usual' : (pct <= -10 ? Math.abs(pct) + '% less than usual' : 'about usual')) + '</em></div>';
+      }).join('');
+  }
+
+  function init(forest) {
+    $('#rdBuilt').textContent = D.built;
+    $('#rdAll').textContent = fmt(D.counts.upcoming); $('#rdGround').textContent = fmt(D.counts.ground);
+    paint(); season();
+    $('#rdFilter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; F = b.dataset.f; paint(); });
+    $('#rdList').addEventListener('click', function (e) { var b = e.target.closest('.rdc'); if (!b) return; var r = D.rows[+b.dataset.i];
+      $('#top').scrollIntoView({ behavior: 'smooth' }); if (ready) { map.flyTo({ center: [r[0], r[1]], zoom: 15.2, speed: 1.2 }); setTimeout(function () { show(r); }, 900); } });
+    if (!window.maplibregl) { $('#rmap').classList.add('nomap'); return; }
+    var wide = innerWidth > 1000;
+    map = new maplibregl.Map({ container: 'rmap', attributionControl: false, minZoom: 9, maxZoom: 17.5, maxBounds: [[103.2, 0.95], [104.5, 1.7]], center: [103.82, 1.352], zoom: 10.4,
+      style: { version: 8, sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 } },
+        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05090a' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-brightness-max': 0.5, 'raster-saturation': -0.8, 'raster-contrast': 0.14 } }] } });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.scrollZoom.disable(); map.on('click', function () { map.scrollZoom.enable(); });
+    map.on('style.load', function () {
+      map.fitBounds([[103.6, 1.21], [104.05, 1.475]], { padding: wide ? { left: Math.min(620, innerWidth * 0.36), right: 30, top: 70, bottom: 40 } : 20, duration: 0 });
+      map.addSource('forest', { type: 'geojson', data: forest });
+      map.addLayer({ id: 'forest', type: 'fill', source: 'forest', paint: { 'fill-color': '#3fd07c', 'fill-opacity': 0.42 } });
+      map.addLayer({ id: 'forest-l', type: 'line', source: 'forest', paint: { 'line-color': '#8cf0a6', 'line-width': 1, 'line-opacity': 0.7 } });
+      map.addSource('pts', { type: 'geojson', data: geo(rows()) });
+      map.addLayer({ id: 'halo', type: 'circle', source: 'pts', filter: ['>=', ['get', 'c'], 2], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'c'], 3, 13, 9], 15, 30], 'circle-color': ['match', ['get', 'c'], 3, '#ff5a3c', '#ffd166'], 'circle-opacity': 0.22, 'circle-blur': 0.7 } });
+      map.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'c'], 3, 5.5, 2, 4.5, 3], 15, ['match', ['get', 'c'], 3, 11, 2, 9, 7]],
+        'circle-color': ['match', ['get', 'c'], 3, '#ff5a3c', 2, '#ffd166', '#ffffff'], 'circle-stroke-color': '#0b0f0d', 'circle-stroke-width': 1.5, 'circle-opacity': ['match', ['get', 'c'], 1, 0.75, 1] } });
+      ready = true;
+      map.on('click', 'pts', function (e) { show(D.rows[e.features[0].properties.i]); });
+      map.on('mouseenter', 'pts', function () { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'pts', function () { map.getCanvas().style.cursor = ''; });
+    });
+  }
+  var t = '?t=' + Math.floor(Date.now() / 36e5);
+  Promise.all([fetch('assets/data/radar.json' + t).then(function (r) { return r.json(); }), fetch('assets/data/forest.json' + t).then(function (r) { return r.json(); })])
+    .then(function (a) { D = a[0]; init(a[1]); }).catch(function () { $('#rdList').innerHTML = '<p class="note">The radar data could not be loaded. Please reload.</p>'; });
+})();

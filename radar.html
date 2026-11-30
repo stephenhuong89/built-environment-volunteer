@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clearing radar · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="Which building projects in Singapore have not broken ground yet and sit at the forest edge, so their crews can be briefed before the first tree comes down.">
+<meta property="og:title" content="Lend your trade to the wild">
+<meta property="og:description" content="One signature. One crew. One day a month. What engineers and contractors can do for the ACRES Wildlife Rescue Centre.">
+<meta property="og:image" content="assets/img/civet-baby.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1201h">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="rd" id="top">
+  <div id="rmap" aria-label="Map of forest and of projects that have not broken ground yet"></div>
+  <div class="rd-panel">
+    <span class="eyebrow">Clearing radar</span>
+    <h1>Know which sites meet the forest <span>next.</span></h1>
+    <p class="rd-sub">Projects that have not broken ground yet, measured against the forest edge. Brief the crew before the first tree comes down.</p>
+    <div class="rd-stats">
+      <div class="t3"><b id="rdTouch">0</b><span>touch the forest<br>(inside, or within 50 m)</span></div>
+      <div class="t2"><b id="rdEdge">0</b><span>at its edge<br>(within 200 m)</span></div>
+      <div class="t1"><b id="rdNear">0</b><span>near it<br>(within 600 m)</span></div>
+    </div>
+    <div class="rd-filter" id="rdFilter" role="group" aria-label="Which works to show">
+      <button type="button" data-f="big" aria-pressed="true">Larger works</button><button type="button" data-f="all" aria-pressed="false">All, with house rebuilds</button><button type="button" data-f="soon" aria-pressed="false">Out to tender now</button>
+    </div>
+    <p class="rd-key"><i style="background:#ff5a3c"></i>Touching <i style="background:#ffd166"></i>At the edge <i style="background:#fff"></i>Near <i class="f"></i>Forest of 2 ha or more</p>
+  </div>
+  <div class="rd-foot">Click a dot for the site. Click the map to zoom with the wheel. Projects: public tender, budget and planning records, without names. Forest: © OpenStreetMap contributors. Imagery © Esri, Maxar, Earthstar Geographics. Built <span id="rdBuilt"></span>.</div>
+</section>
+
+<section class="sec" id="first">
+  <div class="wrap">
+    <div class="rare-head">
+      <div><span class="eyebrow rv">Brief these first</span><h2 class="rv" style="max-width:none">Twelve sites where the fence line <span class="grad">is the tree line.</span></h2></div>
+      <div><p class="lead rv">Of <b id="rdAll">0</b> projects yet to start, <b id="rdGround">0</b> will break ground. These are the ones closest to forest, ranked by distance, then by how much wildlife is logged beside them.</p></div>
+    </div>
+    <div class="rd-list" id="rdList"></div>
+  </div>
+</section>
+
+<section class="sec" id="season" style="padding-top:0">
+  <div class="wrap">
+    <div class="pw rv">
+      <span class="eyebrow">The next three months: <span id="rdQ"></span></span>
+      <h2>What the season <span class="grad">brings to the fence.</span></h2>
+      <div class="rds" id="rdSeason"></div>
+      <p class="wk">Each square is one month. Brighter means the animal is logged in Singapore more than its usual share that month, after allowing for how busy observers are. The outlined months are the next three. iNaturalist records, all years.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="use" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow rv">Before the first tree comes down</span>
+    <h2 class="rv" style="max-width:none">Three things, <span class="grad">in the week before mobilising.</span></h2>
+    <div class="rd-do">
+      <a class="rv" href="poster.html"><i>1</i><b>Brief the crew</b><span>Five minutes at the first toolbox meeting. Who to call, in their language.</span><em>Print the poster ›</em></a>
+      <a class="rv" href="heroes.html#wait" style="--d:.06s"><i>2</i><b>Walk the fence line</b><span>Find the gaps, the open trenches and the netting before an animal does.</span><em>What to do until help comes ›</em></a>
+      <a class="rv" href="volunteer.html#pledge" style="--d:.12s"><i>3</i><b>Pledge the site</b><span>Three promises, sent straight to ACRES. It costs nothing.</span><em>Take the pledge ›</em></a>
+    </div>
+    <p class="rmore rv" style="margin-top:16px"><a class="btn go" href="duty.html">Open the duty board <span>›</span></a><span>The same data as one live screen for a rescue team: rain, the last 24 hours, roadkill, and these sites.</span></p>
+    <p class="note rv" style="margin-top:16px"><b>How this is worked out.</b> A project counts as "not started" if its tender is open, or it is a planning or budget record with no contract awarded. It counts as breaking ground if its public title describes new building, rebuilding, roads, drains or the like, and not fit-outs, repairs or consultancy. Distance is measured from the project's address to the nearest edge of a forest or woodland patch of 2 hectares or more on OpenStreetMap. Sightings are a year of mammal, reptile and amphibian records within 500 m on iNaturalist; threatened species are left out because their locations are hidden. This is a screening tool by CVC Engineers, not an ecological survey, and not an ACRES product.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Giving.sg campaign</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/radar.js?v=1201h" defer></script>
+<script src="assets/site.js?v=1201h" defer></script>
+</body>
+</html>

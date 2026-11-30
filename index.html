@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Built Environment Volunteer · Lend your trade to ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="A live map of Singapore's wildlife among our building sites, and how engineers and contractors can help the ACRES Wildlife Rescue Centre. An appeal carried by CVC Engineers as agent and advocate, not an official representative of ACRES.">
+<meta property="og:title" content="Lend your trade to the wild">
+<meta property="og:description" content="One signature. One crew. One day a month. What engineers and contractors can do for the ACRES Wildlife Rescue Centre.">
+<meta property="og:image" content="assets/img/civet-baby.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1201h">
+<link rel="stylesheet" href="assets/map.css?v=1201h">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html" aria-current="page">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<!-- ═════════ HERO: LIVE WILDLIFE MAP ═════════ -->
+<section class="wm" id="top">
+  <div id="map" role="application" aria-label="Live map of wildlife sightings and building projects across Singapore"></div>
+  <div class="wm-veil"></div><div class="wm-veil2"></div>
+
+  <div class="wm-status">
+    <span class="wm-livedot"><i></i>LIVE</span>
+    <span>Singapore <b id="mSgt">--:--:--</b></span>
+    <span class="hide">iNaturalist checked <b id="chk">--:--</b></span>
+    <span class="hide">Next check in <b id="nxt">--:--</b></span>
+    <span class="hide"><b id="nAll">0</b> animal sightings on the map</span>
+  </div>
+  <div class="wm-ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+  <div class="wm-xbar" id="xbar">
+    <div class="wm-xrow">
+      <button class="wm-glass wm-back" id="xBack">‹ Back</button>
+      <div class="wm-glass wm-seg" id="fView" role="group" aria-label="Show">
+        <button data-view="meet" aria-pressed="true">Where they meet</button>
+        <button data-view="wild" aria-pressed="false">Wildlife</button>
+        <button data-view="sites" aria-pressed="false">Building sites</button>
+        <button data-view="next" aria-pressed="false">Next to start</button>
+      </div>
+      <button class="wm-glass wm-back" id="xLoc">◎ Near me</button>
+      <button class="wm-glass wm-back" id="xReport">Found an animal?</button>
+      <button class="wm-orbit-s" id="xBeyond"><span class="orb"><i></i></span><span>Beyond Singapore</span><em>15 places</em><b>›</b></button>
+    </div>
+    <div class="wm-xrow" id="xAnimals">
+      <div class="wm-glass wm-seg" id="fGroup" role="group" aria-label="Animals">
+        <button data-g="all" aria-pressed="true">All animals</button>
+        <button data-g="mam" aria-pressed="false"><i style="background:#ffab1a"></i>Mammals</button>
+        <button data-g="ave" aria-pressed="false"><i style="background:#6cc5ff"></i>Birds</button>
+        <button data-g="rep" aria-pressed="false"><i style="background:#f58fc4"></i>Reptiles</button>
+        <button data-g="bug" aria-pressed="false"><i style="background:#3ddbb0"></i>Insects and others</button>
+      </div>
+    </div>
+    <div class="wm-xrow">
+      <div class="wm-glass wm-seg" id="fPlace" role="group" aria-label="Go to">
+        <button data-p="103.82,1.352,10.9">Whole island</button>
+        <button data-p="103.805,1.372,12.7">Central Catchment</button>
+        <button data-p="103.728,1.447,13.5">Sungei Buloh</button>
+        <button data-p="103.958,1.412,12.9">Pulau Ubin</button>
+        <button data-p="103.73,1.366,13.3">Tengah</button>
+        <button data-p="103.7242,1.3866,14.3">ACRES, Jalan Lekar</button>
+      </div>
+    </div>
+    <div class="wm-glass wm-inview" id="inview"></div>
+    <div class="wm-glass wm-top" id="xTop"></div>
+  </div>
+  <button class="wm-glass wm-back wm-bback" id="xHome" hidden>‹ Back to Singapore</button>
+  <div class="wm-beyond" id="beyondPanel" hidden>
+    <span class="eb"><i lang="la">Vires in numeris</i> · Strength in numbers</span>
+    <h2>From up here, <span>there are no borders.</span></h2>
+    <p>Astronauts call it the overview effect: from orbit, the Earth is one place. And remember <i>Finding Nemo</i>: one small fish taken far from home, and everyone along the way helping him back. Every smuggled animal is that fish.</p>
+    <h3>One work permit. <span>Four ways to help.</span></h3>
+    <div class="b4">
+      <a href="tel:+6597837782"><i class="i-call"></i><b>Report</b><span>Animal in trouble on site? Call ACRES.</span></a>
+      <a href="heroes.html#wait"><i class="i-shel"></i><b>Shelter</b><span>Keep it safe until help comes.</span></a>
+      <a href="volunteer.html#join"><i class="i-vol"></i><b>Volunteer</b><span>Lend your trade to the sanctuary.</span></a>
+      <button type="button" class="hot" data-b="msg"><i class="i-msg"></i><b>Messenger</b><span>Carry word from home. Tell Singapore what is coming.</span></button>
+    </div>
+    <p class="bl-key"><i></i>Blue grid: places Singapore’s construction workers may come from, all wired to Singapore.</p>
+    <p class="bl-key g"><i></i>Gold: the way home. Animals ACRES has already sent back, to India and Malaysia.</p>
+    <div class="bn2"><div><b>37.5 t</b><span>of pangolin scales seized in Singapore in 2019, on their way elsewhere.</span></div><div class="g"><b>51</b><span>smuggled star tortoises flown home to India by ACRES, 2018.</span></div></div>
+    <small class="bs">Sources: National Parks Board 2019, CNA 2018, Ministry of Manpower. This page sends nothing and stores nothing.</small>
+  </div>
+  <div class="wm-bcard" id="beyondCard" hidden></div>
+  <div class="wm-tour" id="tour" hidden></div>
+  <div class="wm-bottom"><button class="wm-explore" id="xTour"><i></i><i></i><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11.300-6.800a1 1 0 0 0 0-1.72L9.500 4.34A1 1 0 0 0 8 5.2z"/></svg></span><span class="tx"><b>Take the tour</b><small>Ten stops. One question at each.</small></span><span class="go">›</span></button><span class="wm-glass wm-hint2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l5 15 2.2-6.3L18.5 9.5z"/></svg>Click a tile or an animal</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg>Scroll to zoom</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Drag to move</span></span></div>
+
+  <div class="wm-explore-wrap" id="xGoWrap"><button class="wm-explore" id="xGo"><i></i><i></i><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="tx"><b>Check what lives near your site</b><small>Open the live map</small></span><span class="go">›</span></button></div>
+
+  <div class="wm-panel">
+    <span class="wm-chip"><i></i>Built Environment Volunteer · live</span>
+    <h1>Lend your trade<br><span>to the wild.</span></h1>
+    <div class="wm-big"><b id="bigN">0</b><span>wild animals logged across Singapore in the last 7 days</span></div>
+    <p class="wm-ver"><svg viewBox="0 0 24 24" fill="none" stroke="#9be8a4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span><b id="sVer">0</b> of them with the species confirmed by other naturalists</span></p>
+    <div class="wm-stats">
+      <div><b id="sDay">0</b><span>in the last 24 hours</span></div>
+      <div><b id="sSp">0</b><span>species this week</span></div>
+      <div><b class="hi" id="sNear">0%</b><span>seen within 500 m of a building project</span></div>
+      <div><b class="hi" id="sSites">0</b><span>projects with wildlife logged next door in most weeks</span></div>
+    </div>
+    <div class="wm-legend">
+      <span><i class="heat"></i>More animals logged</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffab1a" stroke="#fff" stroke-width="1.6"/><use href="#g-mam" transform="translate(4.2 4.2) scale(.65)"/></svg>Mammals</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6cc5ff" stroke="#fff" stroke-width="1.6"/><use href="#g-ave" transform="translate(4.2 4.2) scale(.65)"/></svg>Birds</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f58fc4" stroke="#fff" stroke-width="1.6"/><use href="#g-rep" transform="translate(4.2 4.2) scale(.65)"/></svg>Reptiles</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3ddbb0" stroke="#fff" stroke-width="1.6"/><use href="#g-bug" transform="translate(4.2 4.2) scale(.65)"/></svg>Insects and others</span>
+      <span>Building projects, by weekly chance of wildlife nearby:</span>
+      <span><i class="sq" style="background:#ff5a3c"></i>over 90%</span><span><i class="sq" style="background:#ffd166"></i>50 to 90%</span><span><i class="sq" style="background:#fff"></i>10 to 50%</span><span><i class="sq" style="background:#59616a"></i>under 10%</span>
+    </div>
+    <div class="wm-cta">
+      <a class="wm-btn" href="volunteer.html#join">Volunteer</a>
+      <a class="wm-btn ghost" href="volunteer.html#pledge">Pledge your site</a>
+      <a class="wm-btn ghost" href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Donate</a>
+    </div>
+  </div>
+
+  <div class="wm-stack" id="card" aria-live="polite"></div>
+
+  <div class="wm-foot">
+    <div class="hot">Found a wild animal in trouble on site? ACRES rescue hotline <b>9783 7782</b>, 7am to 1am. <a href="duty.html">Rescue team? Open the duty board ›</a></div>
+    <div class="src"><b>Sightings are public records, not rescues.</b> iNaturalist contributors, CC-licensed records only; threatened species are left off because their locations are hidden. Projects: public tender and planning records, under way or coming. Imagery © Esri, Maxar, Earthstar Geographics.</div>
+  </div>
+</section>
+
+<!-- map glyphs (drawn for this page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="g-mam" fill="#0a120d"><ellipse cx="12" cy="15.6" rx="4.8" ry="3.9"/><circle cx="6.3" cy="10.6" r="2"/><circle cx="9.8" cy="7.1" r="2.1"/><circle cx="14.2" cy="7.1" r="2.1"/><circle cx="17.7" cy="10.6" r="2"/></g>
+  <g id="g-ave" fill="#0a120d"><path d="M2.5 9.2c3.6-.9 6.6.3 8.6 3.4 1-4.6 4.6-7.1 10.4-6.6-3.3 1.2-5.2 3.3-5.9 6.4l-2.2 6.4-2.5-5c-2-2.7-4.6-4-8.4-4.6z"/></g>
+  <g id="g-rep" fill="none" stroke="#0a120d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.2c0-3.2 3-3.9 6.3-3.9s6-.9 6-3.9-2.6-3.7-5.3-3.7H9.4"/><circle cx="7.7" cy="6.7" r="1.5" fill="#0a120d" stroke="none"/></g>
+  <g id="g-bug" fill="#0a120d"><ellipse cx="7.6" cy="9.4" rx="4.2" ry="3.5" transform="rotate(-22 7.6 9.4)"/><ellipse cx="16.4" cy="9.4" rx="4.2" ry="3.5" transform="rotate(22 16.4 9.4)"/><ellipse cx="8.7" cy="15.6" rx="3" ry="2.6"/><ellipse cx="15.3" cy="15.6" rx="3" ry="2.6"/><rect x="11.2" y="6.2" width="1.6" height="12.4" rx=".8"/></g>
+</defs></svg>
+
+<!-- ═════════ RARE SIGHTINGS ═════════ -->
+<!-- ═════════ SPOTLIGHT: ENGINEERS AND CONTRACTORS ═════════ -->
+<section class="sec" id="spot" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="pw rv">
+      <div class="pw-head">
+        <div>
+          <span class="eyebrow">Engineers and contractors</span>
+          <h2>You bring what <span class="grad">no other volunteer can.</span></h2>
+        </div>
+        <div class="cta"><a class="btn gold" href="volunteer.html">See what your trade can do <span>›</span></a><a class="btn ghostw" href="volunteer.html#join">Volunteer <span>›</span></a><a class="btn ghostw" href="heroes.html">Meet the site heroes <span>›</span></a></div>
+      </div>
+      <div class="pw-grid">
+        <a class="pw-tile" href="volunteer.html#power"><span class="k">One excavator</span><div class="n">1,470×</div><p>A 20-tonne excavator is rated near 110 kW. A person with a spade sustains about 75 W. One machine, one operator: the digging of some 1,470 people.</p></a>
+        <a class="pw-tile" href="volunteer.html#power"><span class="k">One crew of 100, one day</span><div class="n">800 h</div><p>More than half of every volunteer hour ACRES logs in an average month, delivered in a single shift.</p></a>
+        <a class="pw-tile" href="volunteer.html#disc"><span class="k">One signature</span><div class="n">1</div><p>A building cannot open without a qualified person's signature. No number of willing hands adds up to one.</p></a>
+      </div>
+      <p class="wk">CVC estimates, with the working shown on the Engineers and contractors page. ACRES has not measured them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rare">
+  <div class="wrap">
+    <div class="rare-head">
+      <div>
+        <span class="eyebrow rv">Rare sightings wanted</span>
+        <h2 class="rv">Some neighbours are logged <span class="grad">only a handful of times a year.</span></h2>
+      </div>
+      <div>
+        <p class="lead rv">These animals are threatened, so each confirmed record adds to what is known about where they still live. <b>People who work outdoors, on sites, at dawn or after dark, are well placed to meet one.</b></p>
+        <div class="hidden-note rv"><b id="rWeek">0</b><span>sightings of threatened native animals were logged in Singapore this week. You will not find them on the map above. <b>Their locations are hidden on purpose.</b></span></div>
+      </div>
+    </div>
+
+    <div class="rgrid" id="rGrid"></div>
+    <p class="rmore rv"><a class="btn go" href="spot.html">Open the spotter's guide <span>›</span></a><span>Bigger photos, what to look for, what each is mistaken for, and what to do on site.</span></p>
+
+    <div class="how rv">
+      <div>
+        <h3>Seen one? <span>Log it properly.</span></h3>
+        <p>It takes a minute on a phone, and the record outlasts the sighting. iNaturalist is free to use. Other naturalists then check the species, which is what turns a photo into a confirmed record.</p>
+        <a class="btn light" href="https://www.inaturalist.org" target="_blank" rel="noopener">Get iNaturalist <span>›</span></a>
+      </div>
+      <div class="steps">
+        <div><b>Keep your distance.</b> Do not touch, feed, chase or corner it, and no flash at night.</div>
+        <div><b>Take a photo and log it in the iNaturalist app.</b> For threatened species the location is hidden from the public automatically.</div>
+        <div><b>Do not post the exact spot on social media.</b> Keep it between you and the record.</div>
+        <div><b>Injured, trapped or in the way of works?</b> Stop work in that spot and call ACRES on 9783 7782, 7am to 1am.</div>
+      </div>
+    </div>
+    <p class="note rv" id="rFine" style="margin-top:20px"></p>
+    <p class="note rv" style="margin-top:8px"><b>How to read the map and these cards.</b> A sighting is a member of the public logging an animal with a photo on iNaturalist; it is not an ACRES rescue, and ACRES does not run the map. “Within 500 m of a building project” is measured against public tender, award and planning records, which include projects still to start; projects are shown without names. Counts are iNaturalist records only, so the real number of animals is unknown.</p>
+  </div>
+</section>
+
+<!-- ═════════ ON SITE: REPORT ═════════ -->
+<section class="sec" id="report">
+  <div class="wrap">
+    <div class="rep-big rv" id="repCard">
+      <div class="rep-top">
+        <div class="rep-head">
+          <div class="rlang" id="rLang" role="group" aria-label="Language">
+            <button type="button" data-l="en" lang="en">English</button><button type="button" data-l="bn" lang="bn">বাংলা</button><button type="button" data-l="ta" lang="ta">தமிழ்</button><button type="button" data-l="zh" lang="zh">中文</button><button type="button" data-l="my" lang="my">မြန်မာ</button>
+          </div>
+          <h2 data-t="title">Found an animal on site?</h2>
+          <p class="rmotto" data-t="motto">Stop. Step back. Tell ACRES.</p>
+          <p class="rsub" data-t="sub">Three taps tell you what to do. Then call ACRES' rescue hotline.</p>
+          <p class="rhot"><a href="tel:+6597837782">9783 7782</a><span data-t="hot">ACRES wildlife rescue hotline, 7am to 1am daily</span></p>
+        </div>
+        <div class="rep-pic">
+          <img src="assets/img/life-shade.jpg" alt="Illustration: a young worker props a sheet of cardboard to shade a grounded baby bird inside a ring of cones, without touching it" loading="lazy" width="1800" height="1005">
+          <span class="illus">Illustration. Not a photograph of a real rescue.</span>
+        </div>
+      </div>
+      <div class="rep-steps">
+        <div class="rcol">
+          <div class="rstep"><span>1</span><b data-t="q1">What is it?</b></div>
+          <div class="chips" id="rAnimal">
+            <button type="button" data-v="Snake" data-k="snake">Snake</button><button type="button" data-v="Monitor lizard" data-k="lizard">Monitor lizard</button><button type="button" data-v="Pangolin" data-k="pangolin">Pangolin</button><button type="button" data-v="Civet" data-k="civet">Civet</button><button type="button" data-v="Monkey" data-k="monkey">Monkey</button><button type="button" data-v="Bat" data-k="bat">Bat</button><button type="button" data-v="Bird" data-k="bird">Bird</button><button type="button" data-v="Turtle" data-k="turtle">Turtle</button><button type="button" data-v="Not sure" data-k="other">Not sure</button>
+          </div>
+        </div>
+        <div class="rcol">
+          <div class="rstep"><span>2</span><b data-t="q2">How is it?</b></div>
+          <div class="chips" id="rState">
+            <button type="button" data-v="Injured or weak" data-k="hurt">Injured or weak</button><button type="button" data-v="Trapped or stuck" data-k="trapped">Trapped or stuck</button><button type="button" data-v="In the way of works" data-k="inway">In the way of works</button><button type="button" data-v="Young and alone" data-k="young">Young and alone</button><button type="button" data-v="Healthy, passing through" data-k="fine">Healthy, passing through</button>
+          </div>
+        </div>
+        <div class="rcol">
+          <div class="rstep"><span>3</span><b data-t="q3">Where?</b></div>
+          <div class="rwhere"><input id="rSite" maxlength="80" placeholder="Site or project name" aria-label="Site or project name"><button type="button" id="rLoc">Add my location</button></div>
+        </div>
+      </div>
+      <div class="rep-act">
+        <div class="rout" id="rOut" aria-live="polite"></div>
+        <div class="rqr">
+          <img src="assets/img/qr-acres-whatsapp.svg" alt="QR code that opens a WhatsApp chat with the ACRES wildlife rescue hotline" width="132" height="132">
+          <div><b>For the hoarding and the canteen.</b> Scan to open a WhatsApp chat with ACRES' rescue hotline, 9783 7782. <a href="poster.html">Print the site poster ›</a></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="quiz-h rv">To rescue, or not to rescue? <span class="grad">Six quick ones.</span></h3>
+    <div class="quiz rv">
+      <button type="button" class="qc leave"><span class="q">A monitor lizard walks across the site and into the drain.</span><span class="v">Leave it be</span><span class="a">It is passing through. Keep people back and let it go. No call needed.</span><span class="tap">Tap for the answer</span></button>
+      <button type="button" class="qc call"><span class="q">A bird is stuck to a glue trap in the store.</span><span class="v">Call ACRES</span><span class="a">Do not pull it off. Report it on WhatsApp with a photo. ACRES rescued 294 animals from glue traps in 2024.</span><span class="tap">Tap for the answer</span></button>
+      <button type="button" class="qc photo"><span class="q">A feathered young bird is hopping on the ground, calling.</span><span class="v">Photo first</span><span class="a">Do not pick it up. Its parents are often nearby. Send ACRES a photo and let them judge.</span><span class="tap">Tap for the answer</span></button>
+      <button type="button" class="qc call"><span class="q">A snake is curled up under the pallet you need to move.</span><span class="v">Call ACRES</span><span class="a">Stop work at that spot and keep people back. Do not try to catch or kill it.</span><span class="tap">Tap for the answer</span></button>
+      <button type="button" class="qc call"><span class="q">A pangolin is curled up beside the hoarding at 7am.</span><span class="v">Call ACRES</span><span class="a">It is critically endangered. Keep people and vehicles away and report it straight away.</span><span class="tap">Tap for the answer</span></button>
+      <button type="button" class="qc leave"><span class="q">A monkey is watching from the tree line at lunch.</span><span class="v">Leave it be</span><span class="a">Do not feed it. Keep food and bins closed, and it has no reason to come in.</span><span class="tap">Tap for the answer</span></button>
+    </div>
+    <p class="note rv" style="margin-top:12px">General guidance written for this page, in line with ACRES' and NParks' published advice. Your site's own wildlife response plan comes first.</p>
+
+    <div class="rep-why">
+      <figure class="why-pic rv"><img src="assets/img/life-toolbox.jpg" alt="Illustration: a supervisor holds up a wildlife poster and a phone at the morning briefing" loading="lazy" width="1800" height="1005"><figcaption>Monday's briefing: who to call. <small>Illustration</small></figcaption></figure>
+      <div class="rare-head">
+        <div>
+          <span class="eyebrow rv">Why it matters on site</span>
+          <h3 class="rv">Rare animals live at the forest's edge. <span class="grad">So do our sites.</span></h3>
+        </div>
+        <div>
+          <p class="lead rv">When a pangolin, a civet or a python turns up at 7am, the first person to see it is wearing a helmet. <b>What that person does in the next five minutes can decide how it ends.</b></p>
+          <p class="usual rv"><b>What ACRES is usually called for</b><span>Injured</span><span>Trapped</span><span>Displaced</span><span>Young and alone</span></p>
+        </div>
+      </div>
+      <p class="rmore rv" style="margin-top:14px"><a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a><span>Which projects that have not started yet sit at the forest edge.</span></p>
+      <div class="rep-stats four">
+        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects have a mammal or reptile logged within 500 m in most weeks of the year</div><div class="note w">Gold and red tiles on the map. Click one for its animals and its weekly chance.</div></div>
+        <div class="tile rv"><div class="n grad" id="repNear">51%</div><div class="l">of this week's wildlife sightings were logged within 500 m of a building project</div><div class="note w">Live, from the map above</div></div>
+        <div class="tile rv" style="--d:.06s"><div class="n">220</div><div class="l">pangolin rescues recorded in Singapore from 1996 to mid-2021, many along the fringes of forest</div><div class="note w"><a href="https://doi.org/10.1017/S0030605324000206" target="_blank" rel="noopener">Aziz and others, Oryx, 2024</a></div></div>
+        <div class="tile rv" style="--d:.12s"><div class="n">67%</div><div class="l">of rescued pangolins were treated and returned to the wild, 2015 to 2021</div><div class="note w">Same study. Reporting works.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ LIFE ON SITE (ribbon) ═════════ -->
+<section class="sec" id="life" style="padding-top:0">
+  <div class="wrap">
+    <div class="rare-head">
+      <div><span class="eyebrow rv">Life on site</span><h2 class="rv" style="max-width:none">The people who build Singapore, <span class="grad">on their best day.</span></h2></div>
+      <div><a class="btn go rv" href="heroes.html">Meet the site heroes <span>›</span></a></div>
+    </div>
+  </div>
+  <a class="lfr rv" href="heroes.html#life" aria-label="Life on site: open the gallery"><div><figure><img src="assets/img/life-dinner.jpg" alt="" loading="lazy"><figcaption>They shared dinner. The pangolin got the quiet.</figcaption></figure><figure><img src="assets/img/life-otters.jpg" alt="" loading="lazy"><figcaption>The lorry can wait.</figcaption></figure><figure><img src="assets/img/life-hornbill.jpg" alt="" loading="lazy"><figcaption>The first one he has ever seen.</figcaption></figure><figure><img src="assets/img/illus-watch-a.jpg" alt="" loading="lazy"><figcaption>He stayed up with it.</figcaption></figure><figure><img src="assets/img/life-lunch.jpg" alt="" loading="lazy"><figcaption>Lunch, with a guest. Nobody moved.</figcaption></figure><figure><img src="assets/img/life-toolbox.jpg" alt="" loading="lazy"><figcaption>Monday's briefing: who to call.</figcaption></figure><figure><img src="assets/img/life-gate.jpg" alt="" loading="lazy"><figcaption>This way. It is still there.</figcaption></figure><figure><img src="assets/img/life-phones.jpg" alt="" loading="lazy"><figcaption>Tonight's story for home.</figcaption></figure><figure><img src="assets/img/life-wash.jpg" alt="" loading="lazy"><figcaption>After the shift, the forest performs.</figcaption></figure><figure><img src="assets/img/life-crane.jpg" alt="" loading="lazy"><figcaption>Eye level with an eagle.</figcaption></figure><figure><img src="assets/img/illus-watch-b.jpg" alt="" loading="lazy"><figcaption>He kept watch until the van came.</figcaption></figure><figure><img src="assets/img/life-dinner.jpg" alt="" loading="lazy"><figcaption>They shared dinner. The pangolin got the quiet.</figcaption></figure><figure><img src="assets/img/life-otters.jpg" alt="" loading="lazy"><figcaption>The lorry can wait.</figcaption></figure><figure><img src="assets/img/life-hornbill.jpg" alt="" loading="lazy"><figcaption>The first one he has ever seen.</figcaption></figure><figure><img src="assets/img/illus-watch-a.jpg" alt="" loading="lazy"><figcaption>He stayed up with it.</figcaption></figure><figure><img src="assets/img/life-lunch.jpg" alt="" loading="lazy"><figcaption>Lunch, with a guest. Nobody moved.</figcaption></figure><figure><img src="assets/img/life-toolbox.jpg" alt="" loading="lazy"><figcaption>Monday's briefing: who to call.</figcaption></figure><figure><img src="assets/img/life-gate.jpg" alt="" loading="lazy"><figcaption>This way. It is still there.</figcaption></figure><figure><img src="assets/img/life-phones.jpg" alt="" loading="lazy"><figcaption>Tonight's story for home.</figcaption></figure><figure><img src="assets/img/life-wash.jpg" alt="" loading="lazy"><figcaption>After the shift, the forest performs.</figcaption></figure><figure><img src="assets/img/life-crane.jpg" alt="" loading="lazy"><figcaption>Eye level with an eagle.</figcaption></figure><figure><img src="assets/img/illus-watch-b.jpg" alt="" loading="lazy"><figcaption>He kept watch until the van came.</figcaption></figure></div></a>
+  <div class="wrap"><p class="note rv" style="margin-top:12px">Illustrations made for this site. They show no real person and no real rescue.</p></div>
+</section>
+
+<!-- ═════════ WHERE NEXT ═════════ -->
+<section class="sec" id="next" style="padding-top:0">
+  <div class="wrap">
+    <div class="go4">
+      <a class="gocard rv" href="why.html"><i class="ph bg-civet"></i><span>Why ACRES</span><b>The skills that build a city can keep a refuge standing.</b><em>Read why ›</em></a>
+      <a class="gocard rv" href="impact.html" style="--d:.06s"><i class="ph bg-works"></i><span>Effective altruism</span><b>Be the hero, for once. Do the most good per hour.</b><em>See the arithmetic ›</em></a>
+      <a class="gocard rv" href="volunteer.html" style="--d:.12s"><i class="ph bg-owl"></i><span>Engineers and contractors</span><b>One machine. One crew. One signature.</b><em>Volunteer your trade ›</em></a>
+      <a class="gocard rv" href="heroes.html" style="--d:.15s"><i class="ph" style="background-image:url(assets/img/illus-watch-a.jpg);background-position:30% 50%"></i><span>Site heroes</span><b>The hero was already on site.</b><em>Read the cases ›</em></a>
+      <a class="gocard rv" href="radar.html" style="--d:.2s"><i class="ph" style="background-image:url(assets/img/life-toolbox.jpg)"></i><span>Clearing radar</span><b>Know which sites meet the forest next.</b><em>Open the radar ›</em></a>
+      <a class="gocard rv" href="give.html" style="--d:.18s"><i class="ph bg-sign"></i><span>Corporate programme</span><b>Bring the whole office. ACRES runs the day.</b><em>Download the deck ›</em></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Giving.sg campaign</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/site.js?v=1201h" defer></script>
+<script src="assets/map.js?v=1201h" defer></script>
+</body>
+</html>

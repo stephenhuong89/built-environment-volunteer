@@ -1,0 +1,9 @@
+# working files that are not part of the public site
+_shots/
+_logo-options/
+directions/
+CONFIRM-WITH-ACRES.md
+__pycache__/
+*.pyc
+*.zip
+.claude/
