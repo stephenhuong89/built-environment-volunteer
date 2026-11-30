@@ -551,3 +551,9 @@ body.beyond .wm-veil2{opacity:0}
   .b-pin i{width:30px;height:30px}
   .b-pin.home i::after{width:14px;height:14px;right:-4px;bottom:-4px;background-size:10px}
 }
+
+/* ── desktop trim, the map banner: the panels laid over the map are drawn a tenth smaller; the map itself is left alone ── */
+@media (min-width:1101px){
+  .wm-status,.wm-ticker,.wm-xbar,.wm-bback,.wm-beyond,.wm-bcard,.wm-tour,.wm-bottom,.wm-panel,.wm-stack,.wm-foot,.wm .rep-big.in-map,.maplibregl-popup-content{zoom:.9}
+  .wm-explore-wrap>*,.wm .pin>*,.b-pin>*{zoom:.9}
+}
