@@ -1379,3 +1379,6 @@ body.explore .snd{bottom:64px}
 .snd{left:auto;right:16px;top:86px;bottom:auto}
 body.explore .snd{right:auto;left:16px;top:auto;bottom:64px}
 @media (max-width:900px){.snd,body.explore .snd{right:auto;left:12px;top:auto;bottom:76px}}
+/* on the globe the left panel runs low: the music button drops under it; on phones it moves to the top right, clear of the bottom sheet */
+body.beyond .snd{bottom:12px}
+@media (max-width:900px){body.beyond .snd{left:auto;right:12px;bottom:auto;top:64px}}
