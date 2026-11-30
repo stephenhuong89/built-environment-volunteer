@@ -1385,3 +1385,29 @@ body.beyond .snd{bottom:12px}
 
 /* radar: the crossing swatch in the map key */
 .rd-key i.x{background:#6cc5ff;border-radius:99px;width:18px;height:5px}
+
+/* radar: 'where it all meets', six signals stacked on every planned site */
+.sk-lead{color:rgba(255,255,255,.84);font-size:18px;line-height:1.45;max-width:44em;margin-top:14px}
+.sk-bars{display:flex;align-items:flex-end;gap:10px;margin-top:26px;min-height:140px}
+.sk-bars div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.sk-bars b{font-size:clamp(18px,2vw,26px);font-weight:650;letter-spacing:-.03em;color:rgba(255,255,255,.75)}
+.sk-bars u{display:block;width:100%;max-width:120px;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.22)}
+.sk-bars span{font-size:12.5px;color:rgba(255,255,255,.66);white-space:nowrap}
+.sk-bars .hot b{color:#ffcf6b}.sk-bars .hot u{background:linear-gradient(180deg,#ffcf6b,#ff7a5c)}
+.sk-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:rgba(255,255,255,.82)}
+.sk-key span{display:inline-flex;align-items:center;gap:7px}.sk-key em{font-style:normal;color:rgba(255,255,255,.5)}
+.sk-key i,.sk-chips i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+.sk-key i.on,.sk-chips i.on{background:var(--c);color:#0d1711}
+.sk-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.skc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:18px;padding:16px;transition:background .25s,transform .25s var(--ease)}
+.skc:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.skc:focus-visible{outline:3px solid #ffcf6b;outline-offset:2px}
+.sk-chips{display:flex;gap:4px}
+.skc b{font-size:17px;font-weight:650;letter-spacing:-.02em;line-height:1.18}
+.skc small{font-size:13px;line-height:1.35;color:rgba(255,255,255,.66)}
+.sk-find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.sk-find div{background:rgba(255,255,255,.07);border-radius:18px;padding:18px}
+.sk-find b{display:block;font-size:clamp(26px,2.8vw,38px);font-weight:650;letter-spacing:-.04em;line-height:1;color:#ffcf6b}
+.sk-find span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.84)}
+@media (max-width:1100px){.sk-list{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.sk-list,.sk-find{grid-template-columns:1fr}.sk-bars{gap:5px}.sk-bars span{font-size:10.5px}}

@@ -67,6 +67,30 @@
     $('#rxList').addEventListener('click', function (e) { var b = e.target.closest('.rdc'); if (!b) return; var x = X.rows[+b.dataset.i];
       $('#top').scrollIntoView({ behavior: 'smooth' }); if (ready) { map.flyTo({ center: xMid(x), zoom: 15.4, speed: 1.2 }); setTimeout(function () { xShow(x); }, 900); } });
   }
+  // six signals per planned site (build_layers.py); flags run in the same order as the radar rows
+  var SIG = { F: ['Forest edge', '#3fd07c'], X: ['Crossing', '#6cc5ff'], W: ['Water', '#4aa3ff'], R: ['Major road', '#c9ced6'], S: ['Wildlife logged', '#ffcf6b'], D: ['Recorded dead', '#ff7a5c'] };
+  function chips(f) { return 'FXWRSD'.split('').map(function (k) { return '<i class="' + (f.indexOf(k) >= 0 ? 'on' : '') + '" style="--c:' + SIG[k][1] + '" title="' + SIG[k][0] + '">' + k + '</i>'; }).join(''); }
+  function stack(L) {
+    if (!L || !$('#skList') || L.flags.length !== D.rows.length) { var s = $('#stack'); if (s) s.style.display = 'none'; return; }
+    var n = L.flags.length, by = L.by_count, top = 0, max = 0, k;
+    for (k = 0; k <= 6; k++) { by[k] = by[k] || 0; if (k >= 4) top += by[k]; if (by[k] > max) max = by[k]; }
+    $('#skTop').textContent = fmt(top);
+    $('#skBars').innerHTML = [0, 1, 2, 3, 4, 5, 6].filter(function (c) { return c < 6 || by[c]; }).map(function (c) {
+      return '<div class="' + (c >= 4 ? 'hot' : '') + '"><b>' + fmt(by[c]) + '</b><u style="height:' + Math.max(3, Math.round(90 * by[c] / max)) + 'px"></u><span>' + (c === 0 ? 'none' : c + (c === 1 ? ' signal' : ' signals')) + '</span></div>'; }).join('');
+    $('#skKey').innerHTML = 'FXWRSD'.split('').map(function (q) { return '<span><i class="on" style="--c:' + SIG[q][1] + '">' + q + '</i>' + SIG[q][0] + ' <em>' + fmt(L.tally[q]) + '</em></span>'; }).join('');
+    var idx = D.rows.map(function (r, i) { return i; }).filter(function (i) { return L.flags[i].length >= 4; }).sort(function (a, b) { return L.flags[b].length - L.flags[a].length || D.rows[a][4] - D.rows[b][4]; });
+    $('#skList').innerHTML = idx.slice(0, 12).map(function (i) { var r = D.rows[i];
+      return '<button type="button" class="skc" data-i="' + i + '"><span class="sk-chips">' + chips(L.flags[i]) + '</span><b>' + what(r) + '</b><small>' + edge(r) + ' · ' + fmt(r[6]) + ' sightings a year</small></button>'; }).join('');
+    $('#skList').addEventListener('click', function (e) { var b = e.target.closest('.skc'); if (!b) return; var r = D.rows[+b.dataset.i];
+      $('#top').scrollIntoView({ behavior: 'smooth' }); if (ready) { map.flyTo({ center: [r[0], r[1]], zoom: 15.2, speed: 1.2 }); setTimeout(function () { show(r); }, 900); } });
+    // three things the stack shows that no single layer does
+    var has = function (q) { return L.flags.filter(function (f) { return f.indexOf(q) >= 0; }); }, S = has('S'), F = has('F');
+    var sd = Math.round(100 * S.filter(function (f) { return f.indexOf('D') >= 0; }).length / Math.max(1, S.length)), dAll = Math.round(100 * L.tally.D / n);
+    $('#skFind').innerHTML =
+      '<div><b>' + fmt(by[0]) + ' of ' + fmt(n) + '</b><span>planned sites carry no signal at all. A third of the list can wait.</span></div>' +
+      '<div><b>' + fmt(F.length) + ' → ' + fmt(top) + '</b><span>Forest edge alone flags ' + fmt(F.length) + ' sites. Asking for four signals narrows it to ' + fmt(top) + '.</span></div>' +
+      '<div><b>' + sd + '% vs ' + dAll + '%</b><span>Where wildlife is logged alive about monthly, ' + sd + '% of sites also have an animal recorded dead nearby, against ' + dAll + '% of all sites.</span></div>';
+  }
   function season() {
     var el = $('#rdSeason'); if (!el || !D.season || !D.season.length) { if (el) el.closest('section').style.display = 'none'; return; }
     var m0 = (new Date(Date.now() + 8 * 3600e3).getUTCMonth() + 1) % 12, next = [m0, (m0 + 1) % 12, (m0 + 2) % 12];
@@ -119,5 +143,5 @@
   }
   var t = '?t=' + Math.floor(Date.now() / 36e5);
   Promise.all([fetch('assets/data/radar.json' + t).then(function (r) { return r.json(); }), fetch('assets/data/forest.json' + t).then(function (r) { return r.json(); })])
-    .then(function (a) { D = a[0]; init(a[1]); fetch('assets/data/corridors.json' + t).then(function (r) { return r.json(); }).then(function (x) { X = x; crossings(); if (ready && map.getSource('cross')) map.getSource('cross').setData(xGeo()); }).catch(function () {}); }).catch(function () { $('#rdList').innerHTML = '<p class="note">The radar data could not be loaded. Please reload.</p>'; });
+    .then(function (a) { D = a[0]; init(a[1]); fetch('assets/data/layers.json' + t).then(function (r) { return r.json(); }).then(stack).catch(function () { stack(null); }); fetch('assets/data/corridors.json' + t).then(function (r) { return r.json(); }).then(function (x) { X = x; crossings(); if (ready && map.getSource('cross')) map.getSource('cross').setData(xGeo()); }).catch(function () {}); }).catch(function () { $('#rdList').innerHTML = '<p class="note">The radar data could not be loaded. Please reload.</p>'; });
 })();

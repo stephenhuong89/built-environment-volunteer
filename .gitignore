@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 *.zip
 .claude/
+assets/data/_roads_raw.json
+assets/data/_water_raw.json
