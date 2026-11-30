@@ -20,7 +20,7 @@ var SPEC=[], Q={p50:1,p90:20}, YEAR_USED=0;
 function chance(s){ return 1-Math.exp(-(s[5]||0)/52); }
 function tend(s){ var c=chance(s); return c>=.9?3:(c>=.5?2:(c>=.1?1:0)); }
 var TCOL=['#59616a','#ffffff','#ffd166','#ff5a3c'], TLAB=['Low','Some','High','Very high'];
-function showProj(){ return !beyond&&(!explore||(F.view!=='wild'&&F.view!=='next')); }
+function showProj(){ return !beyond&&(!explore||(F.view!=='wild'&&F.view!=='next'&&F.view!=='sea')); }
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var phone=function(){return innerWidth<900}, beyond=false;
 var NOW=function(){return SHOT? new Date('2026-11-30T17:05:00+08:00') : new Date();};
@@ -95,10 +95,10 @@ var tw={};
 function tween(el,to){ var id=el.id, from=tw[id]||0; tw[id]=to; if(SHOT||from===to){el.textContent=fmt(to);return;}
   var t0=performance.now(); (function step(t){ var k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(from+(to-from)*e)); if(k<1)requestAnimationFrame(step); })(t0); }
 function applyView(){ if(!ready) return; var v=beyond?'beyond':(explore?F.view:'home'), vis=function(id,on){ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',on?'visible':'none'); };
-  vis('heat',v==='home'||v==='wild'); vis('glow',v==='home'||v==='wild'); vis('clash',v==='meet'); var nx=v==='next', by=v==='beyond'; vis('dots',v!=='sites'&&!nx&&!by); vis('icons',v!=='sites'&&!nx&&!by); vis('ring',v!=='sites'&&!nx&&!by); vis('spot',!by); vis('forest',nx); vis('forest-l',nx); vis('rdr-h',nx); vis('rdr',nx);
+  vis('heat',v==='home'||v==='wild'); vis('glow',v==='home'||v==='wild'); vis('clash',v==='meet'); var nx=v==='next', by=v==='beyond', se=v==='sea'; vis('dots',v!=='sites'&&!nx&&!by&&!se); vis('icons',v!=='sites'&&!nx&&!by&&!se); vis('ring',v!=='sites'&&!nx&&!by&&!se); vis('sea-h',se); vis('sea',se); vis('seaw',se); vis('spot',!by); vis('forest',nx); vis('forest-l',nx); vis('rdr-h',nx); vis('rdr',nx);
   $('#top').setAttribute('data-view',v); }
 function placeNear(s){ var best=null, bd=900; cur.forEach(function(o){ if(!o.p||/^(Singapore|SG|Central|East|West|North|South|North[- ]?east|Central Region)$/i.test(area(o.p))) return; var d=dist(o.y,o.x,s[1],s[0]); if(d<bd){ bd=d; best=o; } }); return best?' near '+esc(area(best.p)):''; }
-function topList(b){ var el=$('#xTop'); if(F.view==='next'){ return nextList(b,el); } if(F.view!=='meet'){ el.innerHTML=''; return; }
+function topList(b){ var el=$('#xTop'); if(F.view==='next'){ return nextList(b,el); } if(F.view==='sea'){ return seaList(el); } if(F.view!=='meet'){ el.innerHTML=''; return; }
   var c=[], out=[]; sites.forEach(function(s,i){ if((s[5]||0)>0&&b.contains([s[0],s[1]])) c.push(i); });
   c.sort(function(p,q){return sites[q][5]-sites[p][5];});
   for(var k=0;k<c.length&&out.length<5;k++){ var s=sites[c[k]]; if(out.some(function(o){return dist(s[1],s[0],sites[o][1],sites[o][0])<600;})) continue; out.push(c[k]); }
@@ -115,6 +115,7 @@ function inView(){
     wild:'<b>'+fmt(n)+'</b> animal sightings · <b>'+fmt(Object.keys(sp).length)+'</b> species in view.<small>Logged by the public in the last 7 days. Pick a group above, or click any animal.</small>',
     sites:'<b>'+fmt(np)+'</b> building projects in view.<small>From public tender and planning records, shown without names. Each tile shows its weekly chance of wildlife nearby:</small>'+KEY};
   T.next=nextText(b);
+  T.sea='<b>The sea.</b> Sea animals logged in Singapore’s waters, with the marine works beside them.<small>Three years of public records, not the last 7 days. Orange: otters and turtles. Blue: fish. Green: crabs, clams and corals. White rings: marine works. Click a dot or a ring.</small>';
   $('#inview').innerHTML=T[F.view]; topList(b);
 }
 
@@ -254,6 +255,9 @@ function popProj(i){
 }
 map.on('click',function(e){ if(!ready) return;
   var box=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]], L=['dots'].concat(map.getLayer('icons')?['icons']:[]);
+  if(explore&&F.view==='sea'){ var sq=map.getLayer('sea')&&map.queryRenderedFeatures(box,{layers:['seaw','sea']})[0]; if(sq){ var sp=sq.properties;
+    if(sq.layer.id==='seaw'){ var w=SEA.works[sp.i]; show([w[0],w[1]],'<div class="pop"><small>'+(w[3]==='planned'?'Planned, not started':'Under way')+'</small><b>'+esc(w[2])+'</b><span>'+esc(w[4])+' project, shown without its name.</span><a class="pop-cta" href="sea.html#crew">What a marine crew should do ›</a></div>'); }
+    else show(sq.geometry.coordinates.slice(),'<div class="pop"><small>'+esc(SEA.kinds[sp.k][0])+'</small><b>'+esc(sp.n)+'</b><span>Logged '+esc(sp.t)+' by a member of the public.</span></div>'); } return; }
   if(explore&&F.view==='next'){ var q=map.getLayer('rdr')&&map.queryRenderedFeatures(box,{layers:['rdr']})[0]; if(q) popRdr(q.properties.i); return; }
   var f=map.queryRenderedFeatures(box,{layers:L})[0];
   if(f) return popObs(f.properties,f.geometry.coordinates.slice());
@@ -295,6 +299,26 @@ $('#xReport').addEventListener('click',toReport);
 var RDR=null, rdrBusy=false, RCOL=['','#ffffff','#ffd166','#ff5a3c'], RLAB=['','Near the forest','At the forest edge','Touching the forest'];
 function rdrWhat(r){ return (r[10]?'House rebuild':(SECTOR[r[2]]||'Building')+' project')+(r[8]?' near '+esc(r[8]):''); }
 function rdrEdge(r){ var ha=(r[5]>=20?fmt(Math.round(r[5])):String(r[5]))+' ha'; return r[4]===0?'Inside a '+ha+' forest':r[4]+' m from a '+ha+' forest'; }
+/* ── the sea: three years of sea animals and the marine works beside them (assets/data/sea.json, build_sea.py) ── */
+var SEA=null, seaBusy=false, SEACOL={m:'#ff8a5c',f:'#6cc5ff',i:'#3ddbb0'};
+function loadSea(){ if(SEA||seaBusy||!ready) return; seaBusy=true;
+  fetch('assets/data/sea.json'+DV).then(function(r){return r.json();}).then(function(d){ SEA=d;
+    map.addSource('sea',{type:'geojson',data:{type:'FeatureCollection',features:d.pts.map(function(p){return {type:'Feature',geometry:{type:'Point',coordinates:[p[0],p[1]]},properties:{f:d.kinds[p[2]][1],k:p[2],n:p[3],t:p[4]}};})}});
+    map.addSource('seaw',{type:'geojson',data:{type:'FeatureCollection',features:d.works.map(function(w,i){return {type:'Feature',geometry:{type:'Point',coordinates:[w[0],w[1]]},properties:{i:i,s:w[3]}};})}});
+    var col=['match',['get','f'],'m',SEACOL.m,'f',SEACOL.f,SEACOL.i];
+    map.addLayer({id:'sea-h',type:'circle',source:'sea',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,8,15,20],'circle-color':col,'circle-opacity':.2,'circle-blur':.8}});
+    map.addLayer({id:'sea',type:'circle',source:'sea',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,3.4,15,7],'circle-color':col,'circle-stroke-color':'#05090a','circle-stroke-width':1.2}});
+    map.addLayer({id:'seaw',type:'circle',source:'seaw',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,6,15,11],'circle-color':['match',['get','s'],'planned','#ffffff','rgba(255,255,255,0)'],'circle-stroke-color':'#ffffff','circle-stroke-width':2.2}});
+    seaBusy=false; applyView(); inView();
+  }).catch(function(){ seaBusy=false; }); }
+function seaList(el){
+  if(!SEA){ el.innerHTML='<b class="th">Loading…</b>'; return; }
+  var tot=SEA.kinds.reduce(function(a,k){return a+k[2];},0), on=SEA.kinds.reduce(function(a,k){return a+k[3];},0);
+  el.innerHTML='<b class="th">The sea, three years of records</b>'+
+    '<button disabled><span class="rk" style="background:'+SEACOL.i+';color:#111">●</span><span><b>'+fmt(tot)+'</b> sea animals logged<small>'+fmt(on)+' on the map · '+fmt(tot-on)+' with the place hidden (turtles, otters, other threatened animals)</small></span></button>'+
+    SEA.kinds.filter(function(k){return k[2];}).sort(function(a,b){return b[2]-a[2];}).slice(0,5).map(function(k){ return '<button disabled><span class="rk" style="background:'+SEACOL[k[1]]+';color:#111">●</span><span><b>'+fmt(k[2])+'</b> · '+esc(k[0])+'<small>'+esc(k[4])+'</small></span></button>'; }).join('')+
+    '<button disabled><span class="rk" style="background:#fff;color:#111">○</span><span><b>'+fmt(SEA.works.length)+'</b> marine works<small>reclamation, jetties and sea walls; filled ring = not started</small></span></button>'+
+    '<a class="more" href="sea.html">Open the sea page: all nine kinds, and what a marine crew should do ›</a>'; }
 function loadRadar(){ if(RDR||rdrBusy||!ready) return; rdrBusy=true;
   Promise.all([fetch('assets/data/radar.json'+DV).then(function(r){return r.json();}),fetch('assets/data/forest.json'+DV).then(function(r){return r.json();})]).then(function(a){
     RDR=a[0];
@@ -327,7 +351,7 @@ function popRdr(i){ var r=RDR.rows[i], names=(r[7]||[]).map(function(k){return R
     (names.length?'<span>Most logged: '+names.map(esc).join(', ')+'</span>':'')+
     '<a href="poster.html">Brief this crew: print the poster ›</a><a class="rp" href="#report" data-loc="'+r[1]+','+r[0]+'">Found one here? What to do ›</a></div></div>'); }
 $('#xTop').addEventListener('click',function(e){ var b=e.target.closest('button[data-r]'); if(!b||!RDR) return; var r=RDR.rows[+b.dataset.r]; map.jumpTo({center:[r[0],r[1]],zoom:Math.max(map.getZoom(),14.6)}); popRdr(+b.dataset.r); });
-$$('#fView button').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.view==='next') loadRadar(); }); });
+$$('#fView button').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.view==='next') loadRadar(); if(b.dataset.view==='sea'){ loadSea(); if(ready&&!SHOT) map.easeTo({center:[103.84,1.255],zoom:phone()?9.8:10.9,pitch:40,duration:1200}); } }); });
 
 /* ── Beyond Singapore: the map zooms out to the region as if from orbit. Fifteen places, each with one animal, one number,
       and who to tell about wildlife crime there. Facts and channels were read at source on 30 Nov 2026; 'ok' marks confirmed hotlines.

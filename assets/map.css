@@ -606,3 +606,7 @@ body.beyond .wm-veil2{opacity:0}
 body.replay .wm-bottom,body.replay .wm-stack,body.replay #xTop,body.replay .wm-tourbox{display:none}
 #xReplay[aria-pressed=true]{background:#ffb21a;color:#17120a}
 @media (max-width:900px){.wm-replay{bottom:150px;zoom:.9}}
+
+/* the sea as a view inside the live map */
+.wm[data-view=sea] .wm-top{display:flex}
+.wm-top button[disabled]{cursor:default;opacity:1}
