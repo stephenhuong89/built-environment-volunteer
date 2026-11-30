@@ -582,3 +582,8 @@ body.beyond .wm-veil2{opacity:0}
   .wm-explore-wrap .wm-explore .go{font-size:17px}
   .wm-explore-wrap .wm-explore i{inset:-4px}
 }
+
+/* the banner says what the big number is made of (1 Dec 2026) */
+.wm-ver.wm-mix{margin-top:12px}
+.wm-ver.wm-mix+.wm-ver{margin-top:5px}
+.wm-ver.wm-mix span{text-wrap:balance}

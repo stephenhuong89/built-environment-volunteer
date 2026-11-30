@@ -42,7 +42,14 @@ def sightings():
                 dropped["no open licence"] += 1
             elif (t.get("iconic_taxon_name") or "Animalia") not in ANIMAL:
                 dropped["not an animal"] += 1
+            elif "domestic" in (t.get("preferred_common_name") or "").lower():
+                dropped["pet or farm animal"] += 1   # pet cats, dogs and chickens that were logged as if wild
             else:
+                # the species this sighting belongs to (0 when it was only named to a broader group such as "Mammals"),
+                # so the page counts true species and not every distinct label
+                sp = 0
+                if t.get("rank_level") is not None and t["rank_level"] <= 10:
+                    sp = t.get("min_species_taxon_id") or int((t.get("min_species_ancestry") or str(t.get("id") or 0)).split(",")[-1])
                 y, x = map(float, o["location"].split(","))
                 ph = None
                 p = (o.get("photos") or [None])[0]
@@ -51,14 +58,14 @@ def sightings():
                 rows.append([o["id"], round(x, 5), round(y, 5), (t.get("iconic_taxon_name") or "Animalia")[:3],
                              t.get("preferred_common_name") or t.get("name") or "Unidentified",
                              o.get("time_observed_at") or o.get("observed_on"), (o.get("place_guess") or "")[:60],
-                             1 if o.get("quality_grade") == "research" else 0, ph])
+                             1 if o.get("quality_grade") == "research" else 0, ph or 0, sp])
     # keep photo cards only for the newest mammals, birds, reptiles and amphibians
     keep = {r[0] for r in [r for r in rows if r[3] in ("Mam", "Ave", "Rep", "Amp") and r[8]][-90:]}
-    rows = [r if r[0] in keep else r[:8] for r in rows]
+    rows = [r if r[0] in keep else r[:8] + [0, r[9]] for r in rows]
     json.dump({"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "since": d1,
                "last_id": last, "dropped": dropped, "obs": rows},
               open(OUT / "sightings.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print("sightings:", len(rows), "| species confirmed:", sum(r[7] for r in rows), "| left off:", dict(dropped))
+    print("sightings:", len(rows), "| species confirmed:", sum(r[7] for r in rows), "| true species:", len({r[9] for r in rows if r[9]}), "| left off:", dict(dropped))
 
 
 def sites(radar):

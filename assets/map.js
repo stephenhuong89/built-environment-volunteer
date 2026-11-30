@@ -41,16 +41,17 @@ function square(lng,lat,half){ var dy=half/110574, dx=half/111320; return [[[lng
 
 /* ── numbers for the banner (always the full week), then the map (filtered) ── */
 function refresh(){
-  var now=NOW(), week=now-7*864e5, day=now-864e5, near=0, nDay=0, nVer=0, species={};
+  var now=NOW(), week=now-7*864e5, day=now-864e5, near=0, nDay=0, nVer=0, nWarm=0, nIns=0, species={};
   hitCount=new Uint16Array(sites.length);
   cur=obs.filter(function(o){return o.d && o.d>=week && o.d<=+now+36e5;});
-  cur.forEach(function(o){ species[o.n]=1; if(o.d>=day) nDay++; if(o.q) nVer++;
+  cur.forEach(function(o){ if(o.s) species[o.s]=1; if(o.d>=day) nDay++; if(o.q) nVer++; if(CLS[o.g]) nWarm++; else if(o.g==='Ins') nIns++;
     var ns=nearSites(o.y,o.x,500); if(ns.length){ near++; ns.forEach(function(i){hitCount[i]++;}); } });
   var nHit=0; for(var i=0;i<hitCount.length;i++) if(hitCount[i]) nHit++;
   tween($('#bigN'),cur.length); tween($('#sVer'),nVer); tween($('#sDay'),nDay); tween($('#sSp'),Object.keys(species).length); var nHigh=sites.filter(function(s){return tend(s)>=2;}).length; tween($('#sSites'),nHigh);
   var rh=$('#repHigh'); if(rh){ rh.textContent=fmt(nHigh); }
   if(!YEAR_USED){ tw.sSites=0; $('#sSites').textContent='…'; if(rh) rh.textContent='…'; }   // ratings not built yet
   $('#sNear').textContent=cur.length? Math.round(100*near/cur.length)+'%':'0%';
+  var sw=$('#sWarm'); if(sw){ sw.textContent=fmt(nWarm); $('#sIns').textContent=cur.length? Math.round(100*nIns/cur.length)+'%':'0%'; }
   $('#nAll').textContent=fmt(cur.length);
   var rn=$('#repNear'); if(rn) rn.textContent=$('#sNear').textContent;
   ticker();
@@ -123,10 +124,11 @@ $('#card').addEventListener('click',function(){ if(!cardNow||!ready) return; if(
 
 /* ── data in ── */
 function add(rows){ rows.forEach(function(r){ if(seen[r[0]]) return; seen[r[0]]=1;
-  obs.push({i:r[0],x:r[1],y:r[2],g:r[3],n:r[4],d:parseT(r[5]),p:r[6],q:r[7]?1:0,ph:r[8]||null}); if(r[0]>lastId) lastId=r[0]; }); }
-function fromApi(o){ if(!o.location||o.obscured||!o.license_code) return null; var t=o.taxon||{}, ll=o.location.split(','), ph=null, p=(o.photos||[])[0];
+  obs.push({i:r[0],x:r[1],y:r[2],g:r[3],n:r[4],d:parseT(r[5]),p:r[6],q:r[7]?1:0,ph:r[8]||null,s:r[9]||0}); if(r[0]>lastId) lastId=r[0]; }); }
+function fromApi(o){ if(!o.location||o.obscured||!o.license_code) return null; if(/domestic/i.test((o.taxon||{}).preferred_common_name||'')) return null;   // pets logged as if wild
+  var t=o.taxon||{}, sp=(t.rank_level!=null&&t.rank_level<=10)?(t.min_species_taxon_id||+String(t.min_species_ancestry||t.id||0).split(',').pop()||0):0, ll=o.location.split(','), ph=null, p=(o.photos||[])[0];
   if(p&&p.license_code&&p.url) ph=[p.url.replace('square','small'),p.attribution||''];
-  return [o.id,+(+ll[1]).toFixed(5),+(+ll[0]).toFixed(5),(t.iconic_taxon_name||'Animalia').slice(0,3),t.preferred_common_name||t.name||'Unidentified',o.time_observed_at||o.observed_on,(o.place_guess||'').slice(0,60),o.quality_grade==='research'?1:0,ph]; }
+  return [o.id,+(+ll[1]).toFixed(5),+(+ll[0]).toFixed(5),(t.iconic_taxon_name||'Animalia').slice(0,3),t.preferred_common_name||t.name||'Unidentified',o.time_observed_at||o.observed_on,(o.place_guess||'').slice(0,60),o.quality_grade==='research'?1:0,ph||0,sp]; }
 function clock(d){ try{ return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Singapore'}).format(d);}catch(e){return d.toTimeString().slice(0,8);} }
 function poll(){
   nextAt=Date.now()+5*60000; $('#chk').textContent=clock(NOW()).slice(0,5);
