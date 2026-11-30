@@ -36,3 +36,4 @@ All photographs are ACRES' own, taken from the ACRES CSR Deck 2026 or from acres
 - `illus-crew-call-pangolin.jpg`, `illus-crew-call-owl.jpg`, `illus-crew-call-monitor.jpg`: generated 30 Nov 2026 for the on-site report section. No real people, no real rescue. Always captioned as an illustration.
 
 - `life-edge.jpg`, `life-tea.jpg`, `life-videocall.jpg`, `life-cricket.jpg`, `life-sketch.jpg`, `life-trench.jpg`, `life-junglefowl.jpg`, `life-mentor.jpg`, `life-sunrise.jpg`, `life-stop.jpg`, `life-hotline.jpg`: generated 30 Nov 2026 (second set of site-life pictures, `gen_life.py`). No real people, no real event. `talk.jpg` (a real ACRES photo, listed above) replaced a generated picture on the home page the same day.
+- `life-seven.jpg`, `life-standstill.jpg`: generated 1 Dec 2026. The first replaced the ACRES talk photo on the home page (the user did not like how that photo looked); `talk.jpg` is no longer shown anywhere.

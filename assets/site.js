@@ -439,3 +439,42 @@
     });
   });
 })();
+
+
+/* Phones: the volunteer form opens one step at a time and folds the rest away. On wider screens the wrappers are invisible
+   (display:contents) and the form is the same two-column sheet as before. */
+(function () {
+  var form = document.getElementById('form'); if (!form) return;
+  function box(id) { var el = document.getElementById(id); return el && el.closest('.f'); }
+  var first = ['name', 'company', 'role'].map(box), second = ['email', 'mobile'].map(box), msg = document.getElementById('msg');
+  var third = [].slice.call(form.children).filter(function (k) { return first.indexOf(k) < 0 && second.indexOf(k) < 0 && k !== msg && !k.classList.contains('hp'); });
+  var defs = [['About you', first], ['How to reach you', second], ['What you can offer', third]], steps = [];
+  defs.forEach(function (d, i) {
+    var st = document.createElement('div'), h = document.createElement('button'), b = document.createElement('div');
+    st.className = 'fstep'; b.className = 'fstep-b'; h.type = 'button'; h.className = 'fstep-h'; h.setAttribute('aria-expanded', 'false');
+    h.innerHTML = '<i>' + (i + 1) + '</i><b>' + d[0] + '</b><em></em><span aria-hidden="true">+</span>';
+    d[1].forEach(function (el) { if (el) b.appendChild(el); });
+    if (i < 2) { var n = document.createElement('button'); n.type = 'button'; n.className = 'btn go fstep-next'; n.innerHTML = 'Next <span>›</span>'; b.appendChild(n);
+      n.addEventListener('click', function () { if (ok(i, true)) open(i + 1, true); }); }
+    st.appendChild(h); st.appendChild(b); form.insertBefore(st, msg);
+    h.addEventListener('click', function () { open(st.classList.contains('open') ? -1 : i, false); });
+    steps.push({ el: st, h: h, b: b });
+  });
+  function bad(i) { return [].slice.call(steps[i].b.querySelectorAll('input[required],select[required]')).filter(function (x) { return x.type === 'checkbox' ? !x.checked : !x.checkValidity(); })[0]; }
+  function ok(i, say) { var x = bad(i); if (x && say) { x.focus(); if (x.reportValidity) x.reportValidity(); } return !x; }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function sums() {
+    var n = form.querySelectorAll('input[name=offer]:checked').length;
+    var t = [[val('name'), val('company')].filter(Boolean).join(' · '), val('email'), n ? n + ' chosen' : ''];
+    steps.forEach(function (s, i) { s.h.querySelector('em').textContent = t[i]; s.el.classList.toggle('done', !bad(i) && !!t[i]); });
+  }
+  function open(i, scroll) {
+    steps.forEach(function (s, k) { var on = k === i; s.el.classList.toggle('open', on); s.h.setAttribute('aria-expanded', on ? 'true' : 'false'); s.h.querySelector('span').textContent = on ? '–' : '+'; });
+    sums();
+    if (scroll && i >= 0 && matchMedia('(max-width:640px)').matches) steps[i].el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  form.addEventListener('input', sums); form.addEventListener('change', sums);
+  /* sending with something missing in a folded step: unfold that step first, so the message has somewhere to point */
+  form.addEventListener('submit', function () { for (var i = 0; i < steps.length; i++) if (bad(i)) { open(i, false); break; } }, true);
+  open(0, false);
+})();

@@ -569,3 +569,16 @@ body.beyond .wm-veil2{opacity:0}
   body:not(.explore) .wm-stack .wm-card .im{display:none}      /* a compact card, so it does not cover the map button */
   .wm-legend{display:none}                                       /* the key is repeated inside the map view */
 }
+
+/* ── phone trim, the map banner: panels over the map a tenth smaller, a compact map button ── */
+@media (max-width:640px){
+  .wm-panel,.wm-status,.wm-ticker,.wm-xbar,.wm-bback,.wm-beyond,.wm-bcard,.wm-tour,.wm-bottom,.wm-stack,.wm-foot{zoom:.9}
+  .wm-panel{padding-top:calc((58svh - 40px) / .9)}
+  .wm-big b{font-size:54px}
+  .wm-explore-wrap .wm-explore{padding:5px 11px 5px 5px;gap:7px}
+  .wm-explore-wrap .wm-explore .ic{width:28px;height:28px}.wm-explore-wrap .wm-explore .ic svg{width:16px;height:16px}
+  .wm-explore-wrap .wm-explore .tx b{font-size:12.5px}
+  .wm-explore-wrap .wm-explore .tx small{display:none}
+  .wm-explore-wrap .wm-explore .go{font-size:17px}
+  .wm-explore-wrap .wm-explore i{inset:-4px}
+}
