@@ -1353,3 +1353,13 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--green2);outli
   .co-acts .btn{flex:1 1 auto;justify-content:center}
   .co-note textarea{font-size:16px;min-height:300px}
 }
+
+/* the Sound button: off by default, bottom left, out of the way of the phone's bottom button */
+.snd{position:fixed;left:16px;bottom:56px;z-index:70;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 11px;border:0;border-radius:99px;cursor:pointer;font-family:var(--font);font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:#fff;background:rgba(13,23,17,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 22px rgba(13,23,17,.28),inset 0 0 0 1px rgba(255,255,255,.16);transition:background .25s,transform .25s var(--ease)}
+.snd:hover{transform:scale(1.04)}
+.snd svg{width:20px;height:20px;flex:none}
+.snd .w{display:none}
+.snd[aria-pressed=true]{background:#1d6540}
+.snd[aria-pressed=true] .w{display:block}.snd[aria-pressed=true] .x{display:none}
+@media (max-width:900px){.snd{bottom:76px;left:12px;height:38px;padding:0 11px}.snd span{display:none}}
+@media print{.snd{display:none}}

@@ -545,3 +545,38 @@
   form.addEventListener('submit', function () { for (var i = 0; i < steps.length; i++) if (bad(i)) { open(i, false); break; } }, true);
   open(0, false);
 })();
+
+
+/* Sound. Off until the visitor presses the button; nothing is fetched before that. Two themes:
+   piano and strings on the pages, drums while the Beyond Singapore globe is open (the map adds the class "beyond" to the body).
+   Tracks are from Pixabay under its Content License; see assets/audio/SOURCES.md. */
+(function () {
+  if (document.documentElement.classList.contains('shot') || !window.Audio) return;
+  var VOL = 0.45, on = false, tracks = null, timer = null;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.id = 'sndBtn'; btn.className = 'snd'; btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Sound</span>';
+  function label() { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound'; }
+  function make(src) { var a = new Audio(); a.preload = 'none'; a.loop = true; a.volume = 0; a.src = src; return a; }
+  function want() { return document.body.classList.contains('beyond') ? 1 : 0; }
+  function mix() {                                   // fade each track towards its target, a step every 60 ms
+    clearInterval(timer);
+    timer = setInterval(function () {
+      var w = want(), busy = false;
+      tracks.forEach(function (a, i) {
+        var goal = on && i === w ? VOL : 0, v = a.volume, step = 0.03;
+        if (goal > 0 && a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+        if (Math.abs(v - goal) > step) { a.volume = v + (goal > v ? step : -step); busy = true; }
+        else { a.volume = goal; if (!goal && !a.paused) a.pause(); }
+      });
+      if (!busy) clearInterval(timer);
+    }, 60);
+  }
+  btn.addEventListener('click', function () {
+    if (!tracks) tracks = [make('assets/audio/piano-and-strings.mp3'), make('assets/audio/jungle-drums.mp3')];
+    on = !on; label(); mix();
+  });
+  if (window.MutationObserver) new MutationObserver(function () { if (on && tracks) mix(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', function () { if (!tracks || !on) return; if (document.hidden) tracks.forEach(function (a) { a.pause(); }); else mix(); });
+  label(); document.body.appendChild(btn);
+})();
