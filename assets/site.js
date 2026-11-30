@@ -547,7 +547,7 @@
 })();
 
 
-/* Sound. Off until the visitor presses the button; nothing is fetched before that. Two themes:
+/* Sound. On by default; the button turns it off. Two themes:
    piano and strings on the pages, drums while the Beyond Singapore globe is open (the map adds the class "beyond" to the body).
    Tracks are from Pixabay under its Content License; see assets/audio/SOURCES.md. */
 (function () {
@@ -572,11 +572,27 @@
       if (!busy) clearInterval(timer);
     }, 60);
   }
-  btn.addEventListener('click', function () {
-    if (!tracks) tracks = [make('assets/audio/piano-and-strings.mp3'), make('assets/audio/jungle-drums.mp3')];
-    on = !on; label(); mix();
-  });
+  function ensure() { if (!tracks) tracks = [make('assets/audio/piano-and-strings.mp3'), make('assets/audio/jungle-drums.mp3')]; }
+  function saved() { try { return sessionStorage.getItem('bevSound'); } catch (e) { return null; } }
+  function save(v) { try { sessionStorage.setItem('bevSound', v); } catch (e) {} }
+  btn.addEventListener('click', function () { ensure(); on = !on; save(on ? 'on' : 'off'); label(); mix(); });
+  /* On by default, until the visitor turns it off (remembered for this visit only). Browsers refuse sound before the
+     visitor has touched the page, so when the first try is refused the music starts on their first click, tap or key. */
+  function arm() {
+    var go = function (e) {
+      if (e.target && e.target.closest && e.target.closest('#sndBtn')) return;
+      ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.removeEventListener(k, go, true); });
+      if (on) mix();
+    };
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.addEventListener(k, go, true); });
+  }
+  function boot() {
+    if (saved() === 'off') return;
+    ensure(); on = true; label();
+    var p; try { p = tracks[want()].play(); } catch (e) { arm(); return; }
+    if (p && p.then) p.then(mix, arm); else mix();
+  }
   if (window.MutationObserver) new MutationObserver(function () { if (on && tracks) mix(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', function () { if (!tracks || !on) return; if (document.hidden) tracks.forEach(function (a) { a.pause(); }); else mix(); });
-  label(); document.body.appendChild(btn);
+  label(); document.body.appendChild(btn); boot();
 })();

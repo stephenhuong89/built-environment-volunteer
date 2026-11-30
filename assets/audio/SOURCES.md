@@ -7,4 +7,4 @@ They were re-encoded at 96 kbps with a short fade at each end. Nothing else was 
 - `piano-and-strings.mp3`: "Piano And Strings" by AtlasAudio. https://pixabay.com/music/modern-classical-piano-and-strings-625724/
 - `jungle-drums.mp3`: "Ethnic Tribal Jungle Music" by MondaMusic. https://pixabay.com/music/world-ethnic-tribal-jungle-music-597218/
 
-The music never starts by itself: it plays only after the visitor presses the Sound button.
+The music is on by default and the button turns it off. Browsers block sound until the visitor first clicks, taps or presses a key, so it starts at that moment.
