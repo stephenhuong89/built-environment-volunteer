@@ -559,12 +559,15 @@ function rare(d){ RARE=d;
   var date=function(s){ if(!s) return 'unknown'; var a=s.split('-'); return (+a[2])+' '+mon[+a[1]-1]+' '+a[0]; };
   $('#rWeek').textContent=fmt(d.week);
   $('#rGrid').innerHTML=d.species.map(function(s,i){
-    return '<a class="sp" href="spot.html#t'+s.id+'" style="--d:'+(i%6*.06)+'s"><div class="im" style="background-image:url('+esc(s.photo[0])+')"><span class="pill '+s.st+'">'+esc(s.status)+'</span></div><div class="tx">'+
+    return '<a class="sp'+(i>=12?' sp-x':'')+'" href="spot.html#t'+s.id+'" style="--d:'+(i%6*.06)+'s"><div class="im" style="background-image:url('+esc(s.photo[0])+')"><span class="pill '+s.st+'">'+esc(s.status)+'</span></div><div class="tx">'+
       '<h3>'+esc(s.name)+'</h3><span class="sci">'+esc(s.sci)+'</span>'+
       '<div class="n"><b>'+fmt(s.year)+'</b><span>logged in Singapore<br>in '+d.year+'</span></div>'+
       '<div class="meta"><b>'+fmt(s.all)+'</b> on record in all · last on <b>'+date(s.last)+'</b></div>'+
       '<div class="cr">'+esc(s.auth.replace(/^THE SINGAPORE RED DATA BOOK$/,'Singapore Red Data Book'))+' · Photo '+esc(s.photo[1].replace('some rights reserved ','').replace(/,?\s*uploaded by.*$/,''))+'</div><span class="more">How to spot one ›</span></div></a>'; }).join('');
-  $('#rFine').innerHTML='<b>About these cards.</b> The twelve most threatened native animals with records in Singapore on iNaturalist, out of '+fmt(d.species_total)+' threatened native species logged here. Status is as listed by the authority named on each card. Snapshot of '+date(d.built)+'; '+fmt(d.ytd)+' such sightings logged in '+d.year+' so far.';
+  var rest=d.species.length-12, rb=$('#rAll');
+  if(rest>0&&rb){ rb.hidden=false; rb.innerHTML='Show '+rest+' more threatened animals <span>›</span>';
+    rb.addEventListener('click',function(){ $('#rGrid').classList.add('all'); $$('.sp-x').forEach(function(el){el.classList.add('in');}); rb.hidden=true; }); }
+  $('#rFine').innerHTML='<b>About these cards.</b> The '+d.species.length+' most threatened native animals with records in Singapore on iNaturalist, out of '+fmt(d.species_total)+' threatened native species logged here. Status is as listed by the authority named on each card. Snapshot of '+date(d.built)+'; '+fmt(d.ytd)+' such sightings logged in '+d.year+' so far.';
   if('IntersectionObserver' in window&&!SHOT){ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15}); $$('.sp').forEach(function(el){io.observe(el);}); }
   else $$('.sp').forEach(function(el){el.classList.add('in');});
   if(SHOT) return; var d7=new Date(Date.now()-7*864e5).toISOString().slice(0,10);

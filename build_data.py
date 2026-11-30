@@ -79,6 +79,7 @@ def sites(radar):
 RANK = {"cr": 0, "en": 1, "vu": 2}
 STATUS = {"cr": "Critically endangered", "en": "Endangered", "vu": "Vulnerable"}
 # iNaturalist lists these as native to Singapore, but the animals seen here are released pets or escapes
+ESCAPED_PETS = ["Hermann's Tortoise", 'Tricolor Sharkminnow', 'Siamese Fighting Fish', 'Giant Red Tail Gourami']   # pets and aquarium fish logged once or twice; listed as threatened elsewhere, not wildlife here
 NOT_NATIVE_HERE = {39950, 112325}  # Chinese stripe-necked turtle, Asian arowana
 
 
@@ -92,7 +93,7 @@ def photo(t):
     return None
 
 
-def rare(n=12, per_group=4):
+def rare(n=36, per_group=10):   # the page shows twelve and unfolds the rest
     year = datetime.date.today().year
     d7 = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
     base = f"place_id={PLACE}&threatened=true&native=true&verifiable=true&taxon_id=1"  # native only: leaves out introduced birds such as the Javan myna
@@ -109,7 +110,7 @@ def rare(n=12, per_group=4):
     for _, _, x, st, auth in cand:
         t = x["taxon"]
         g = t.get("iconic_taxon_name") or "Animalia"
-        if used[g] >= per_group or t["id"] in NOT_NATIVE_HERE:
+        if used[g] >= per_group or t["id"] in NOT_NATIVE_HERE or (t.get("preferred_common_name") or "") in ESCAPED_PETS:
             continue
         ph = photo(t)
         if not ph:

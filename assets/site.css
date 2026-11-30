@@ -1411,3 +1411,8 @@ body.beyond .snd{bottom:12px}
 .sk-find span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.84)}
 @media (max-width:1100px){.sk-list{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.sk-list,.sk-find{grid-template-columns:1fr}.sk-bars{gap:5px}.sk-bars span{font-size:10.5px}}
+
+/* rare animals: twelve cards first, the rest unfold */
+.rgrid:not(.all) .sp-x{display:none}
+.rall{margin-top:16px}
+.rall[hidden]{display:none}
