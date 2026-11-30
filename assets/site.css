@@ -1416,3 +1416,73 @@ body.beyond .snd{bottom:12px}
 .rgrid:not(.all) .sp-x{display:none}
 .rall{margin-top:16px}
 .rall[hidden]{display:none}
+
+/* ── 'What the data says' (insights.html): four sets of small multiples on dark panels, one colour each ── */
+.pw.ins{margin-top:16px;--ins:#ffcf6b;--ins-dim:rgba(255,207,107,.5);--ins-ink:rgba(255,255,255,.66)}
+.pw.ins h2{max-width:none}
+.ins-sub{color:rgba(255,255,255,.8);font-size:17px;line-height:1.45;max-width:46em;margin-top:12px}
+.ins-say{margin-top:20px;font-size:clamp(18px,1.7vw,22px);line-height:1.4;color:rgba(255,255,255,.9);max-width:44em;border-left:3px solid var(--ins);padding-left:16px}
+.ins-say b{color:#fff;font-weight:650}
+.ins-dials,.ins-strips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.ins-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.ins-dial,.ins-strip,.ins-col{margin:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:20px;padding:16px 16px 14px}
+.ins-dial svg,.ins-strip svg,.ins-col svg{display:block;width:100%;height:auto;overflow:visible}
+.ins figcaption{margin-top:10px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.ins figcaption b{font-size:17px;font-weight:650;letter-spacing:-.02em;flex-basis:100%}
+.ins figcaption span{font-size:14px;color:rgba(255,255,255,.84)}
+.ins figcaption em{font-style:normal;font-size:13px;color:var(--ins-ink)}
+.ins .night{fill:rgba(120,150,255,.16)}
+.ins .rim{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1}
+.ins .wedge,.ins .bar{fill:var(--ins-dim);transition:fill .15s;outline:none;cursor:default}
+.ins .wedge.peak,.ins .bar.peak{fill:var(--ins)}
+.ins .wedge.hot,.ins .bar.hot,.ins .wedge:focus-visible,.ins .bar:focus-visible{fill:#fff}
+.ins .bar.part{fill:none;stroke:var(--ins-dim);stroke-width:1.5;stroke-dasharray:4 3}
+.ins .base{stroke:rgba(255,255,255,.22);stroke-width:1}
+.ins .tick{font:500 10px var(--font);fill:var(--ins-ink)}
+.ins .val{font:600 12px var(--font);fill:rgba(255,255,255,.9)}
+.ins-key{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:13.5px;color:rgba(255,255,255,.84)}
+.ins-key span{display:inline-flex;align-items:center;gap:7px}
+.ins-key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.ins-bars{display:grid;gap:14px;margin-top:16px}
+.ins-bar>b{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:650;margin-bottom:6px}
+.ins-bar>b span{font-size:13px;font-weight:500;color:var(--ins-ink)}
+.ins-bar .ins-track{display:flex;gap:2px;height:44px}
+.ins-bar .ins-track i{flex:1 1 0;min-width:3px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:13.5px;font-weight:650;outline:none;transition:filter .15s}
+.ins-bar .ins-track i.hot,.ins-bar .ins-track i:focus-visible{filter:brightness(1.25)}
+.ins .b0{background:#e3f7b4;color:#12210f}.ins .b1{background:#b5e08a;color:#12210f}.ins .b2{background:#82c46b;color:#0f1d0e}
+.ins .b3{background:#559f5a;color:#fff}.ins .b4{background:#35774b;color:#fff}.ins .b5{background:#27503c;color:#e6f2df}
+.ins-table{margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.ins-table summary{cursor:pointer;color:#a8d78a;font-weight:600;width:max-content}
+.ins-table div{overflow-x:auto;margin-top:10px}
+.ins-table table{border-collapse:collapse;min-width:420px;font-variant-numeric:tabular-nums}
+.ins-table th,.ins-table td{padding:5px 14px 5px 0;text-align:right;border-bottom:1px solid rgba(255,255,255,.1);font-weight:500}
+.ins-table th:first-child{text-align:left}.ins-table thead th{color:rgba(255,255,255,.6);font-weight:600}
+.ins-tip{position:fixed;z-index:300;pointer-events:none;background:#0b100d;color:rgba(255,255,255,.86);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 14px 34px -10px rgba(0,0,0,.7);max-width:240px}
+.ins-tip[hidden]{display:none}
+.ins-tip b{display:block;color:#fff;font-weight:650}.ins-tip span{display:block;color:rgba(255,255,255,.6);font-size:12px}
+@media (max-width:1100px){.ins-dials,.ins-strips{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ins-cols{grid-template-columns:1fr}.ins-dials,.ins-strips{gap:8px}.ins-dial,.ins-strip,.ins-col{padding:12px}.ins-bar .ins-track{height:38px}.ins-bar .ins-track i{font-size:12px}.ins figcaption b{font-size:15.5px}}
+
+/* guide cards without hand-written notes */
+.gs-about{font-size:16.5px;line-height:1.5;color:var(--sub);margin-top:6px}
+.gs-about a{color:var(--green2)}
+.gs-gen{font-size:12.5px;color:var(--faint);margin-top:10px}
+
+/* ── the Sea page (sea.html) ── */
+#smap{position:absolute;inset:0}#smap.nomap{background:#0d1711}
+.rd-key i.wk1{background:#fff}.rd-key i.wk2{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.sea-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.seak{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;background:var(--card);border-radius:var(--r);padding:18px 20px;transition:transform .25s var(--ease),box-shadow .25s}
+.seak:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(23,32,26,.45)}
+.seak:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
+.seak[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--green2)}
+.seak i{width:12px;height:12px;border-radius:50%}
+.seak b{font-size:18px;font-weight:650;letter-spacing:-.02em}
+.seak .n{font-size:clamp(26px,2.6vw,36px);font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.seak small{grid-column:1/-1;font-size:13.5px;color:var(--sub)}
+.seak em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--faint)}
+.sea-say{margin-top:20px;font-size:clamp(18px,1.7vw,22px);line-height:1.42;color:var(--sub);max-width:48em;border-left:3px solid var(--green2);padding-left:16px}
+.sea-say b{color:var(--ink);font-weight:650}
+.sea-do{margin-bottom:16px}
+@media (max-width:900px){.sea-kinds{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.sea-kinds{grid-template-columns:1fr}}

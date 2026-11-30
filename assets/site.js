@@ -399,7 +399,9 @@
       }
       var adv = st.sk === 'young' ? T('young') : T('stop') + (st.sk === 'trapped' ? ' ' + T('nopull') : '');
       o.innerHTML = '<div class="radv help">' + adv + ' ' + T('plan') + '</div>' + (note ? '<p class="rnote">' + note + '</p>' : '') +
-        '<a class="btn call" href="tel:+6597837782">' + T('call') + '</a>' +
+        (window.bevAfterHours && window.bevAfterHours()
+          ? '<a class="btn call" href="tel:18004761600">' + ({ bn: 'এখনই NParks-কে ফোন করুন: 1800-476-1600', ta: 'இப்போதே NParks-ஐ அழையுங்கள்: 1800-476-1600', zh: '立即致电 NParks：1800-476-1600', my: 'NParks ကို ယခုပင် ဖုန်းခေါ်ပါ - 1800-476-1600' }[lang] || 'ACRES is closed until 7am. Call NParks now: 1800-476-1600') + '</a>'
+          : '<a class="btn call" href="tel:+6597837782">' + T('call') + '</a>') +
         '<a class="btn wa" href="' + wa() + '" target="_blank" rel="noopener">' + T('btn') + ' <span>›</span></a>' +
         '<p class="note">' + T('after') + '</p>' + eng;
     }
@@ -614,4 +616,28 @@
     if (p && p.then) p.then(mix, arm); else mix();
   });
   label(); document.body.appendChild(btn); boot();
+})();
+
+
+/* After hours. ACRES' rescue hotline runs 7am to 1am. From 1am to 7am Singapore time the pages put NParks' 24-hour
+   Animal Response Centre first, and switch back by themselves at 7am. Nothing is sent anywhere; it only reads the clock. */
+(function () {
+  var NP = '1800-476-1600', TEL = 'tel:18004761600', kept = [], state = null;
+  function sgHour() { try { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Singapore' }).format(new Date()) % 24; } catch (e) { return (new Date().getUTCHours() + 8) % 24; } }
+  var force = /[?&]hours=(night|day)/.exec(location.search);
+  window.bevAfterHours = function () { if (force) return force[1] === 'night'; var h = sgHour(); return h >= 1 && h < 7; };
+  function put(el, html) { if (!el) return; kept.push([el, el.innerHTML, el.getAttribute('href')]); el.innerHTML = html; }
+  function apply() {
+    var c = window.bevAfterHours(); if (c === state) return; state = c;
+    document.body.classList.toggle('after-hours', c);
+    if (!c) { kept.forEach(function (k) { k[0].innerHTML = k[1]; if (k[2]) k[0].setAttribute('href', k[2]); }); kept = []; return; }
+    var q = function (s) { return document.querySelector(s); };
+    put(q('.wm-foot .hot'), 'Found a wild animal in trouble on site? ACRES’ hotline reopens at 7am. <b>Call NParks now: ' + NP + '</b>, 24 hours. <a href="duty.html">Rescue team? Open the duty board ›</a>');
+    put(q('.rhot'), '<a href="' + TEL + '">' + NP + '</a><span>NParks Animal Response Centre, 24 hours. ACRES’ hotline reopens at 7am.</span>');
+    var f = document.querySelector('footer a[href="tel:+6597837782"]');
+    if (f) put(f.parentNode, 'ACRES’ rescue hotline (9783 7782) is closed until 7am. Right now call NParks’ Animal Response Centre: <a href="' + TEL + '">' + NP + '</a>, 24 hours.');
+    var b = q('.b4 a[href="tel:+6597837782"]');
+    if (b) { put(b, b.innerHTML.replace('Call ACRES.', 'Call NParks until 7am.')); b.setAttribute('href', TEL); }
+  }
+  apply(); setInterval(apply, 60000);
 })();

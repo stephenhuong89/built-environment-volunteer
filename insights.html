@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the data says · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="Four readings of Singapore's public wildlife records: when animals are out, which months, how far from forest they are found, and how fast the record is growing.">
+<meta property="og:title" content="What the data says · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="When animals are out, which months, how far from forest, and how fast the record is growing. Four pictures from public records.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/insights.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1203n">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html" aria-current="page">What the data says</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="phero dark" id="top">
+  <div class="ph bg-night" style="background-position:50% 45%"></div>
+  <div class="wrap">
+    <span class="eyebrow">What the data says</span>
+    <h1>Four pictures of the wildlife <span class="grad">around your site.</span></h1>
+  </div>
+  <span class="cap">The ACRES sanctuary at night. Photo: ACRES</span>
+</section>
+
+<section class="sec" id="ins">
+  <div class="wrap">
+    <p class="lead rv" style="max-width:40em">Hundreds of thousands of public sightings, read four ways. Each picture answers one question a site team should ask before work starts.</p>
+
+    <div class="pw ins rv" id="clock">
+      <span class="eyebrow">1 · When</span>
+      <h2>Every animal keeps <span class="grad">its own hours.</span></h2>
+      <p class="ins-sub">Each dial is a 24-hour clock, midnight at the top. The longer the wedge, the larger the share of that group's sightings in that hour. The shaded half is night, 7pm to 7am.</p>
+      <div class="ins-dials" id="insClock"></div>
+      <p class="ins-say" id="insClockSay"></p>
+      <div id="insClockTable"></div>
+    </div>
+
+    <div class="pw ins rv" id="months">
+      <span class="eyebrow">2 · Which months</span>
+      <h2>The year has <span class="grad">a busy season.</span></h2>
+      <p class="ins-sub">Twelve bars, January to December. Each bar is that month's share of the group's sightings across all years. The brightest bar is the peak.</p>
+      <div class="ins-strips" id="insMonth"></div>
+      <p class="ins-say" id="insMonthSay"></p>
+      <div id="insMonthTable"></div>
+    </div>
+
+    <div class="pw ins rv" id="forest">
+      <span class="eyebrow">3 · How far from forest</span>
+      <h2>They do not stay <span class="grad">behind the tree line.</span></h2>
+      <p class="ins-sub">Every mammal, reptile and frog sighting of the past year, measured to the nearest forest patch of 2 hectares or more. Each bar adds up to 100%.</p>
+      <div class="ins-key" id="insForestKey"></div>
+      <div class="ins-bars" id="insForest"></div>
+      <p class="ins-say" id="insForestSay"></p>
+      <div id="insForestTable"></div>
+    </div>
+
+    <div class="pw ins rv" id="years">
+      <span class="eyebrow">4 · How much we know</span>
+      <h2>More people are looking <span class="grad">every year.</span></h2>
+      <p class="ins-sub">Left, animal sightings logged in Singapore each year. Right, the number of people who logged at least one. The last bar is the year so far.</p>
+      <div class="ins-cols" id="insYear"></div>
+      <p class="ins-say" id="insYearSay"></p>
+      <div id="insYearTable"></div>
+    </div>
+
+    <p class="note rv" style="margin-top:18px"><b>Read these as patterns in the record, not a census.</b> A sighting is one person logging one animal with a photo on iNaturalist. More sightings at a certain hour, month or place can mean more animals, or simply more people out with a camera then. Hours and months use all years on record; distance from forest uses the past year and OpenStreetMap's forest outlines; threatened species with hidden locations are left out of the distance picture. Worked out by CVC Engineers; not an ACRES product. Data read on <span id="insBuilt"></span>.</p>
+  </div>
+</section>
+
+<section class="sec next">
+  <div class="wrap"><a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a><a class="btn light edge" href="talk.html">Toolbox talk card <span>›</span></a><a class="btn light edge" href="volunteer.html#pledge">Pledge your site <span>›</span></a><a class="link" href="index.html">Live map <span>›</span></a><a class="link" href="spot.html">Spotter's guide <span>›</span></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Giving.sg campaign</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/insights.js?v=1203n" defer></script>
+<script src="assets/site.js?v=1203n" defer></script>
+</body>
+</html>
