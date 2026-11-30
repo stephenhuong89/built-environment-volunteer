@@ -569,6 +569,7 @@
         if (Math.abs(v - goal) > step) { a.volume = v + (goal > v ? step : -step); busy = true; }
         else { a.volume = goal; if (!goal && !a.paused) a.pause(); }
       });
+      btn.dataset.now = tracks.filter(function (a) { return !a.paused && a.volume > 0; }).map(function (a) { return a.src.split('/').pop(); }).join(',');
       if (!busy) clearInterval(timer);
     }, 60);
   }
@@ -605,5 +606,12 @@
   }
   if (window.MutationObserver) new MutationObserver(function () { if (on && tracks) mix(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', function () { if (!tracks || !on) return; if (document.hidden) tracks.forEach(function (a) { a.pause(); }); else mix(); });
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    if (saved() === 'off') { on = false; label(); if (tracks) mix(); return; }
+    ensure(); on = true; label();
+    var p; try { p = tracks[want()].play(); } catch (err) { arm(); return; }
+    if (p && p.then) p.then(mix, arm); else mix();
+  });
   label(); document.body.appendChild(btn); boot();
 })();
