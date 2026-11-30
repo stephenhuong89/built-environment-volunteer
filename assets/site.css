@@ -1382,3 +1382,6 @@ body.explore .snd{right:auto;left:16px;top:auto;bottom:64px}
 /* on the globe the left panel runs low: the music button drops under it; on phones it moves to the top right, clear of the bottom sheet */
 body.beyond .snd{bottom:12px}
 @media (max-width:900px){body.beyond .snd{left:auto;right:12px;bottom:auto;top:64px}}
+
+/* radar: the crossing swatch in the map key */
+.rd-key i.x{background:#6cc5ff;border-radius:99px;width:18px;height:5px}

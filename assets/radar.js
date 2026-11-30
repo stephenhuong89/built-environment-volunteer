@@ -7,7 +7,7 @@
   var SECTOR = { housing: 'Housing', building: 'Building', water: 'Water and drainage', health: 'Healthcare', road: 'Road', school: 'School', park: 'Park and public space', land: 'Land preparation', rail: 'Rail' };
   var COL = ['', '#ffffff', '#ffd166', '#ff5a3c'], LAB = ['', 'Near the forest', 'At the forest edge', 'Touching the forest'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var D = null, F = 'big', map = null, pop = null, ready = false;
+  var D = null, X = null, F = 'big', map = null, pop = null, ready = false;
   // row: [lng, lat, sector, stage, metres, patch ha, sightings a year, [species], place, class 1-3, single house 0/1, records at this spot]
   function what(r) { return (r[10] ? 'House rebuild' : (SECTOR[r[2]] || 'Building') + ' project') + (r[8] ? ' near ' + esc(r[8]) : ''); }
   function ha(h) { return (h >= 20 ? fmt(Math.round(h)) : String(h)) + ' ha'; }
@@ -45,6 +45,28 @@
   }
   function geo(rs) { return { type: 'FeatureCollection', features: rs.map(function (r) { return { type: 'Feature', geometry: { type: 'Point', coordinates: [r[0], r[1]] }, properties: { i: D.rows.indexOf(r), c: r[9], s: r[10] } }; }) }; }
 
+  // crossing: [[[lng,lat],[lng,lat]], gap m, ha one side, ha other side, only link 0/1, ha left hanging, [[place, sector, stage, sightings]]]
+  function xMid(x) { return [(x[0][0][0] + x[0][1][0]) / 2, (x[0][0][1] + x[0][1][1]) / 2]; }
+  function xWhat(x) { var s = x[6][0]; return 'Crossing near ' + esc(s[0]); }
+  function xSites(x) { var s = x[6][0]; return (SECTOR[s[1]] || 'Building') + ' project planned within 150 m' + (x[6].length > 1 ? ', and ' + (x[6].length - 1) + ' more' : ''); }
+  function xHtml(x) {
+    return '<div class="rdp"><small style="color:' + (x[4] ? '#ff5a3c' : '#b98300') + '">' + (x[4] ? 'Only link' : 'One of several links') + '</small><b>' + xWhat(x) + '</b>' +
+      '<span>A ' + x[1] + ' m gap between ' + ha(x[2]) + ' and ' + ha(x[3]) + ' of forest.</span><span>' + xSites(x) + '.</span>' +
+      (x[4] ? '<span>The map shows no other gap of 400 m or less tying ' + ha(x[5]) + ' of forest to the rest.</span>' : '') +
+      '<a href="talk.html">Brief the crew: toolbox talk card ›</a></div>';
+  }
+  function xShow(x) { if (pop) pop.remove(); pop = new maplibregl.Popup({ closeButton: true, maxWidth: '320px', offset: 12 }).setLngLat(xMid(x)).setHTML(xHtml(x)).addTo(map); }
+  function xGeo() { return { type: 'FeatureCollection', features: (X ? X.rows : []).map(function (x, i) { return { type: 'Feature', geometry: { type: 'LineString', coordinates: x[0] }, properties: { i: i, b: x[4] } }; }) }; }
+  function crossings() {
+    if (!X || !$('#rxList')) return;
+    $('#rxN').textContent = fmt(X.rows.length); $('#rxLinks').textContent = fmt(X.links);
+    $('#rxList').innerHTML = X.rows.map(function (x, i) {
+      return '<button type="button" class="rdc k' + (x[4] ? 3 : 2) + '" data-i="' + i + '"><i>' + (i + 1) + '</i><small>' + (x[4] ? 'Only link' : 'One of several links') + '</small><b>' + xWhat(x) + '</b>' +
+        '<span class="e">' + x[1] + ' m gap between ' + ha(x[2]) + ' and ' + ha(x[3]) + ' of forest</span><span class="w">' + xSites(x) + '</span><em>Show on the map ›</em></button>';
+    }).join('');
+    $('#rxList').addEventListener('click', function (e) { var b = e.target.closest('.rdc'); if (!b) return; var x = X.rows[+b.dataset.i];
+      $('#top').scrollIntoView({ behavior: 'smooth' }); if (ready) { map.flyTo({ center: xMid(x), zoom: 15.4, speed: 1.2 }); setTimeout(function () { xShow(x); }, 900); } });
+  }
   function season() {
     var el = $('#rdSeason'); if (!el || !D.season || !D.season.length) { if (el) el.closest('section').style.display = 'none'; return; }
     var m0 = (new Date(Date.now() + 8 * 3600e3).getUTCMonth() + 1) % 12, next = [m0, (m0 + 1) % 12, (m0 + 2) % 12];
@@ -79,6 +101,12 @@
       map.addSource('forest', { type: 'geojson', data: forest });
       map.addLayer({ id: 'forest', type: 'fill', source: 'forest', paint: { 'fill-color': '#3fd07c', 'fill-opacity': 0.42 } });
       map.addLayer({ id: 'forest-l', type: 'line', source: 'forest', paint: { 'line-color': '#8cf0a6', 'line-width': 1, 'line-opacity': 0.7 } });
+      map.addSource('cross', { type: 'geojson', data: xGeo() });
+      map.addLayer({ id: 'cross-c', type: 'line', source: 'cross', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#0b0f0d', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 5, 15, 11] } });
+      map.addLayer({ id: 'cross', type: 'line', source: 'cross', layout: { 'line-cap': 'round' }, paint: { 'line-color': ['match', ['get', 'b'], 1, '#ff5a3c', '#6cc5ff'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 7] } });
+      map.on('click', 'cross', function (e) { xShow(X.rows[e.features[0].properties.i]); });
+      map.on('mouseenter', 'cross', function () { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'cross', function () { map.getCanvas().style.cursor = ''; });
       map.addSource('pts', { type: 'geojson', data: geo(rows()) });
       map.addLayer({ id: 'halo', type: 'circle', source: 'pts', filter: ['>=', ['get', 'c'], 2], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'c'], 3, 13, 9], 15, 30], 'circle-color': ['match', ['get', 'c'], 3, '#ff5a3c', '#ffd166'], 'circle-opacity': 0.22, 'circle-blur': 0.7 } });
       map.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'c'], 3, 5.5, 2, 4.5, 3], 15, ['match', ['get', 'c'], 3, 11, 2, 9, 7]],
@@ -91,5 +119,5 @@
   }
   var t = '?t=' + Math.floor(Date.now() / 36e5);
   Promise.all([fetch('assets/data/radar.json' + t).then(function (r) { return r.json(); }), fetch('assets/data/forest.json' + t).then(function (r) { return r.json(); })])
-    .then(function (a) { D = a[0]; init(a[1]); }).catch(function () { $('#rdList').innerHTML = '<p class="note">The radar data could not be loaded. Please reload.</p>'; });
+    .then(function (a) { D = a[0]; init(a[1]); fetch('assets/data/corridors.json' + t).then(function (r) { return r.json(); }).then(function (x) { X = x; crossings(); if (ready && map.getSource('cross')) map.getSource('cross').setData(xGeo()); }).catch(function () {}); }).catch(function () { $('#rdList').innerHTML = '<p class="note">The radar data could not be loaded. Please reload.</p>'; });
 })();

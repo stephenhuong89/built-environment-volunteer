@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1202z">
+<link rel="stylesheet" href="assets/site.css?v=1203b">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
@@ -64,7 +64,7 @@
     <div class="rd-filter" id="rdFilter" role="group" aria-label="Which works to show">
       <button type="button" data-f="big" aria-pressed="true">Larger works</button><button type="button" data-f="all" aria-pressed="false">All, with house rebuilds</button><button type="button" data-f="soon" aria-pressed="false">Out to tender now</button>
     </div>
-    <p class="rd-key"><i style="background:#ff5a3c"></i>Touching <i style="background:#ffd166"></i>At the edge <i style="background:#fff"></i>Near <i class="f"></i>Forest of 2 ha or more</p>
+    <p class="rd-key"><i style="background:#ff5a3c"></i>Touching <i style="background:#ffd166"></i>At the edge <i style="background:#fff"></i>Near <i class="f"></i>Forest of 2 ha or more <i class="x"></i>Crossing</p>
   </div>
   <div class="rd-foot">Click a dot for the site. Click the map to zoom with the wheel. Projects: public tender, budget and planning records, without names. Forest: © OpenStreetMap contributors. Imagery © Esri, Maxar, Earthstar Geographics. Built <span id="rdBuilt"></span>.</div>
 </section>
@@ -76,6 +76,17 @@
       <div><p class="lead rv">Of <b id="rdAll">0</b> projects yet to start, <b id="rdGround">0</b> will break ground. These are the ones closest to forest, ranked by distance, then by how much wildlife is logged beside them.</p></div>
     </div>
     <div class="rd-list" id="rdList"></div>
+  </div>
+</section>
+
+<section class="sec" id="cross" style="padding-top:0">
+  <div class="wrap">
+    <div class="rare-head">
+      <div><span class="eyebrow rv">Crossings</span><h2 class="rv" style="max-width:none"><span id="rxN">0</span> gaps between forests <span class="grad">with a site planned beside them.</span></h2></div>
+      <div><p class="lead rv">Animals move between patches of forest across the narrowest gaps. Of <b id="rxLinks">0</b> gaps of 400 m or less, these have a planned site within 150 m. Those crews should expect animals crossing.</p></div>
+    </div>
+    <div class="rd-list" id="rxList"></div>
+    <p class="note rv" style="margin-top:16px"><b>A screening, not a survey.</b> A gap is the shortest straight line between two forest or woodland patches of 2 hectares or more on OpenStreetMap; it ignores roads, canals and walls, so an animal may not be able to use it. "Only link" means the map shows no other gap of 400 m or less tying that patch to the rest. Nothing here has been checked on the ground or against NParks' own plans. Worked out by CVC Engineers; not an ACRES product.</p>
   </div>
 </section>
 
@@ -117,7 +128,7 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/radar.js?v=1202z" defer></script>
-<script src="assets/site.js?v=1202z" defer></script>
+<script src="assets/radar.js?v=1203b" defer></script>
+<script src="assets/site.js?v=1203b" defer></script>
 </body>
 </html>
