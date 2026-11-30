@@ -555,8 +555,8 @@
   var VOL = 0.45, on = false, tracks = null, timer = null;
   var btn = document.createElement('button');
   btn.type = 'button'; btn.id = 'sndBtn'; btn.className = 'snd'; btn.setAttribute('aria-pressed', 'false');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Sound</span>';
-  function label() { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound'; }
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Play music</span>';
+  function label() { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); btn.querySelector('span').textContent = on ? 'Music on' : 'Play music'; }
   function make(src) { var a = new Audio(); a.preload = 'none'; a.loop = true; a.volume = 0; a.src = src; return a; }
   function want() { return document.body.classList.contains('beyond') ? 1 : 0; }
   function mix() {                                   // fade each track towards its target, a step every 60 ms
