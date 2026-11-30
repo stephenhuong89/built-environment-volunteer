@@ -1360,6 +1360,9 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--green2);outli
 .snd svg{width:20px;height:20px;flex:none}
 .snd .w{display:none}
 .snd[aria-pressed=true]{background:#1d6540}
+/* above the full-screen map (z-index 100), below the photo viewer */
+.snd{z-index:150}
+body.explore .snd{bottom:64px}
 /* made easy to find (1 Dec 2026): gold when off, with a slow pulse; green once playing */
 .snd{background:#ffb21a;color:#17120a;font-size:14.5px;font-weight:650;height:44px;padding:0 18px 0 13px;box-shadow:0 8px 26px rgba(13,23,17,.4)}
 .snd[aria-pressed=true]{animation:sndPulse 2.6s ease-in-out infinite}
