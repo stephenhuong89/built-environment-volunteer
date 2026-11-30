@@ -256,8 +256,8 @@ function popProj(i){
 map.on('click',function(e){ if(!ready) return;
   var box=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]], L=['dots'].concat(map.getLayer('icons')?['icons']:[]);
   if(explore&&F.view==='sea'){ var sq=map.getLayer('sea')&&map.queryRenderedFeatures(box,{layers:['seaw','sea']})[0]; if(sq){ var sp=sq.properties;
-    if(sq.layer.id==='seaw'){ var w=SEA.works[sp.i]; show([w[0],w[1]],'<div class="pop"><small>'+(w[3]==='planned'?'Planned, not started':'Under way')+'</small><b>'+esc(w[2])+'</b><span>'+esc(w[4])+' project, shown without its name.</span><a class="pop-cta" href="sea.html#crew">What a marine crew should do ›</a></div>'); }
-    else show(sq.geometry.coordinates.slice(),'<div class="pop"><small>'+esc(SEA.kinds[sp.k][0])+'</small><b>'+esc(sp.n)+'</b><span>Logged '+esc(sp.t)+' by a member of the public.</span></div>'); } return; }
+    if(sq.layer.id==='seaw'){ var w=SEA.works[sp.i]; show([w[0],w[1]],'<div class="pp"><div class="tx"><small>'+(w[3]==='planned'?'Planned, not started':'Under way')+'</small><b>'+esc(w[2])+'</b><span>'+esc(w[4])+' project, shown without its name.</span><a href="sea.html#crew">What a marine crew should do ›</a></div></div>'); }
+    else show(sq.geometry.coordinates.slice(),'<div class="pp"><div class="tx"><small>'+esc(SEA.kinds[sp.k][0])+'</small><b>'+esc(sp.n)+'</b><span>Logged in '+esc(seaWhen(sp.t))+' by a member of the public.</span><a href="sea.html#crew">What a marine crew should do ›</a></div></div>'); } return; }
   if(explore&&F.view==='next'){ var q=map.getLayer('rdr')&&map.queryRenderedFeatures(box,{layers:['rdr']})[0]; if(q) popRdr(q.properties.i); return; }
   var f=map.queryRenderedFeatures(box,{layers:L})[0];
   if(f) return popObs(f.properties,f.geometry.coordinates.slice());
@@ -300,6 +300,7 @@ var RDR=null, rdrBusy=false, RCOL=['','#ffffff','#ffd166','#ff5a3c'], RLAB=['','
 function rdrWhat(r){ return (r[10]?'House rebuild':(SECTOR[r[2]]||'Building')+' project')+(r[8]?' near '+esc(r[8]):''); }
 function rdrEdge(r){ var ha=(r[5]>=20?fmt(Math.round(r[5])):String(r[5]))+' ha'; return r[4]===0?'Inside a '+ha+' forest':r[4]+' m from a '+ha+' forest'; }
 /* ── the sea: three years of sea animals and the marine works beside them (assets/data/sea.json, build_sea.py) ── */
+function seaWhen(s){ var a=String(s||'').split('-'), M=['January','February','March','April','May','June','July','August','September','October','November','December']; return a.length>1?M[+a[1]-1]+' '+a[0]:'the past three years'; }
 var SEA=null, seaBusy=false, SEACOL={m:'#ff8a5c',f:'#6cc5ff',i:'#3ddbb0'};
 function loadSea(){ if(SEA||seaBusy||!ready) return; seaBusy=true;
   fetch('assets/data/sea.json'+DV).then(function(r){return r.json();}).then(function(d){ SEA=d;
