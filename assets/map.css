@@ -557,3 +557,15 @@ body.beyond .wm-veil2{opacity:0}
   .wm-status,.wm-ticker,.wm-xbar,.wm-bback,.wm-beyond,.wm-bcard,.wm-tour,.wm-bottom,.wm-panel,.wm-stack,.wm-foot,.wm .rep-big.in-map,.maplibregl-popup-content{zoom:.9}
   .wm-explore-wrap>*,.wm .pin>*,.b-pin>*{zoom:.9}
 }
+
+/* short laptop screens: the latest-sighting card sits clear of the footnote under it */
+@media (min-width:1101px) and (max-height:860px){.wm-foot .src{max-width:30em;font-size:11px}body:not(.explore) .wm-stack{bottom:118px}}
+
+/* tablets and small laptops (901 to 1100 wide): the footnote runs along the bottom instead of standing under the sighting card */
+@media (min-width:901px) and (max-width:1100px){
+  .wm-foot{flex-direction:column;align-items:flex-start;gap:6px}
+  .wm-foot .src{text-align:left;max-width:none;font-size:10.5px}
+  body:not(.explore) .wm-stack{bottom:92px;width:220px}
+  body:not(.explore) .wm-stack .wm-card .im{display:none}      /* a compact card, so it does not cover the map button */
+  .wm-legend{display:none}                                       /* the key is repeated inside the map view */
+}

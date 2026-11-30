@@ -11,6 +11,7 @@ TOP = [("index.html", "Live map"), ("why.html", "Why ACRES"), None, ("index.html
 SUB = [("volunteer.html", "What your trade can do"), ("impact.html", "Effective altruism"), ("heroes.html", "Site heroes")]
 # While the site is a demo awaiting ACRES' agreement, every page asks search engines not to list it.
 # Set this to False (and delete the tag from the pages) when the site is ready to be found.
+BASE = "https://stephenhuong89.github.io/built-environment-volunteer/"   # where the site is published; change it if the address changes
 DEMO_NOINDEX = True
 NOINDEX = '<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->'
 
@@ -37,6 +38,14 @@ for f in sorted(glob.glob("*.html")):
         s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
     if DEMO_NOINDEX and 'name="robots"' not in s2:
         s2 = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + chr(10) + NOINDEX, s2, count=1)
+    # link previews (WhatsApp, LinkedIn): these need full addresses, a relative picture path shows nothing
+    if 'property="og:image"' in s2:
+        s2 = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sassets/img/og-card.jpg">' % BASE, s2, count=1)
+        if 'property="og:url"' not in s2:
+            s2 = s2.replace('<meta property="og:image"', '<meta property="og:url" content="%s%s">\n<meta property="og:type" content="website">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta property="og:image"' % (BASE, "" if f == "index.html" else f), 1)
+        t = re.search(r"<title>(.*?)</title>", s2, re.S)
+        if t and f != "index.html":
+            s2 = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: '<meta property="og:title" content="%s">' % t.group(1).strip().replace('"', "&quot;"), s2, count=1)
     if s2 != s:
         open(f, "w", encoding="utf-8").write(s2)
     n += k
