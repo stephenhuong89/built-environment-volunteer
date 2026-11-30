@@ -573,8 +573,8 @@
     }, 60);
   }
   /* each page has its own piece; the globe on the home page keeps its drums */
-  var PAGE = { 'why.html': 'solo-piano', 'volunteer.html': 'inspirational', 'heroes.html': 'emotional-cinematic', 'impact.html': 'emotional',
-               'give.html': 'ambient-documentary', 'company.html': 'ambient-documentary', 'radar.html': 'solo-piano', 'duty.html': 'solo-piano', 'spot.html': 'inspirational' };
+  var PAGE = { 'why.html': 'warm-guitar', 'volunteer.html': 'energetic-drums', 'heroes.html': 'heroic-orchestra', 'impact.html': 'chill-lofi',
+               'give.html': 'corporate-ambient', 'company.html': 'corporate-ambient', 'radar.html': 'warm-guitar', 'duty.html': 'chill-lofi', 'spot.html': 'warm-guitar' };
   var mine = PAGE[location.pathname.split('/').pop()] || 'piano-and-strings';
   function ensure() { if (!tracks) tracks = [make('assets/audio/' + mine + '.mp3'), make('assets/audio/jungle-drums.mp3')]; }
   function saved() { try { return localStorage.getItem('bevSound'); } catch (e) { return null; } }
