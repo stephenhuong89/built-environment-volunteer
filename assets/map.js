@@ -60,21 +60,37 @@ function refresh(){
   draw();
 }
 function draw(){
-  var now=NOW(), from=now-F.win*864e5, feats=[], fresh=[];
-  shown=cur.filter(function(o){return o.d>=from && (F.g==='all'||cls(o)===F.g) && (!F.ver||o.q);});
+  var now=RP?RP.t:NOW(), from=RP?RP.t0:now-F.win*864e5, feats=[], fresh=[], lit=RP?2.5*36e5:6*36e5;   // in a replay 'now' is the replay clock
+  shown=cur.filter(function(o){return o.d>=from && o.d<=+now+(RP?0:36e5) && (F.g==='all'||cls(o)===F.g) && (!F.ver||o.q);});
   var topIds={}; shown.filter(function(o){return F.g!=='all'||cls(o)!=='bug';}).sort(function(a,b){return b.d-a.d;}).slice(0,14).forEach(function(o){topIds[o.i]=1;});
   shown.forEach(function(o){ var c=cls(o), pr=c==='mam'?0:c==='rep'?1:c==='ave'?2:3;
     var f={type:'Feature',geometry:{type:'Point',coordinates:[o.x,o.y]},properties:{i:o.i,k:'ic-'+c,c:COL[c],w:pr<2?1:(pr===2?.8:.45),sk:pr*1e6+(now-o.d)/6e4,n:o.n,p:o.p||'',t:+o.d,g:o.g,q:o.q,top:topIds[o.i]?1:0}};
-    feats.push(f); if(o.d>=now-6*36e5) fresh.push(f); });
+    feats.push(f); if(o.d>=now-lit) fresh.push(f); });
   if(!ready) return;
   map.getSource('obs').setData({type:'FeatureCollection',features:feats});
   map.getSource('fresh').setData({type:'FeatureCollection',features:fresh});
+  if(RP) return;   // a replay only moves the sightings; the projects stay as they are
   map.getSource('proj').setData({type:'FeatureCollection',features:!showProj()?[]:sites.map(function(s,i){
     return {type:'Feature',geometry:{type:'Polygon',coordinates:square(s[0],s[1],phone()?120:70)},properties:{i:i,h:(18+(s[4]-5)*22)*[1,1,1.6,2.4][tend(s)],col:TCOL[tend(s)]}}; })});
   map.getSource('clash').setData({type:'FeatureCollection',features:sites.filter(function(s){return (s[5]||0)>0;}).map(function(s){return {type:'Feature',geometry:{type:'Point',coordinates:[s[0],s[1]]},properties:{w:chance(s)}};})});
   applyView();
   inView();
 }
+/* ── replay the week: the clock runs from seven days ago to now, and each sighting appears when it was logged ── */
+var RP=null;
+function rpFmt(t,o){ try{ return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Asia/Singapore'},o)).format(new Date(t)); }catch(e){ return ''; } }
+function rpClock(){ if(!RP) return; var hr=+rpFmt(RP.t,{hour:'2-digit',hour12:false}), night=hr<7||hr>=19;
+  $('#rpDay').textContent=rpFmt(RP.t,{weekday:'short',day:'numeric',month:'short'}); $('#rpTime').textContent=rpFmt(RP.t,{hour:'2-digit',minute:'2-digit',hour12:false});
+  var s=$('#rpSun'); s.textContent=night?'Night':'Day'; s.className='rp-sun'+(night?' n':''); $('#rpN').textContent=fmt(shown.length); $('#rpFill').style.width=(100*(RP.t-RP.t0)/(RP.end-RP.t0)).toFixed(1)+'%'; }
+function replayStop(){ if(!RP) return; RP=null; document.body.classList.remove('replay'); $('#xClock').hidden=true; var b=$('#xReplay'); b.setAttribute('aria-pressed','false'); b.textContent='▶ Replay the week'; draw(); }
+function replayStart(){ if(!ready||RP||beyond) return; if(pop) pop.remove(); tourEnd(); if(!explore) enter(true);
+  F.view='wild'; press('#fView','view','wild'); F.g='all'; var end=+NOW(), t0=end-7*864e5, all=cur.filter(function(o){return o.d>=t0&&o.d<=end;}).length;
+  RP={t0:t0,t:t0,end:end,last:0}; document.body.classList.add('replay'); $('#xClock').hidden=false; $('#rpAll').textContent=fmt(all);
+  var b=$('#xReplay'); b.setAttribute('aria-pressed','true'); b.textContent='■ Stop replay'; draw(); rpClock();
+  var start=performance.now(), DUR=RM?4000:34000;
+  (function step(ts){ if(!RP) return; var k=Math.min(1,Math.max(0,(ts-start)/DUR)); RP.t=t0+k*(end-t0);
+    if(ts-RP.last>90||k===1){ RP.last=ts; draw(); rpClock(); }
+    if(k<1) requestAnimationFrame(step); else setTimeout(replayStop,3000); })(start); }
 var tw={};
 function tween(el,to){ var id=el.id, from=tw[id]||0; tw[id]=to; if(SHOT||from===to){el.textContent=fmt(to);return;}
   var t0=performance.now(); (function step(t){ var k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(from+(to-from)*e)); if(k<1)requestAnimationFrame(step); })(t0); }
@@ -254,13 +270,16 @@ function enter(quiet){
   inView();
 }
 function leave(){
-  if(beyond) leaveBeyond(true); closeDrawer(); tourEnd(); explore=false; document.body.classList.remove('explore'); map.scrollZoom.disable(); if(pop) pop.remove(); map.resize();
+  replayStop(); if(beyond) leaveBeyond(true); closeDrawer(); tourEnd(); explore=false; document.body.classList.remove('explore'); map.scrollZoom.disable(); if(pop) pop.remove(); map.resize();
   F.g='all'; F.view='meet'; press('#fGroup','g','all'); press('#fView','view','meet'); draw();
   map.easeTo(Object.assign({duration:SHOT?0:1400},HOME())); spin=true;
 }
 function press(sel,key,val){ $$(sel+' button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset[key]===val);}); }
 $('#xGo').addEventListener('click',function(){enter();});
 $('#xBack').addEventListener('click',leave);
+$('#xReplay').addEventListener('click',function(){ if(RP) replayStop(); else replayStart(); });
+$('#rpStop').addEventListener('click',replayStop);
+$$('#fView button').forEach(function(b){ b.addEventListener('click',replayStop,true); });
 /* In the explore view the report steps open as a drawer over the map: the visitor stays where they were looking. */
 var repHome=null;
 function openDrawer(){ var card=$('#repCard'); if(!card) return false; tourEnd();
@@ -378,7 +397,7 @@ function bPins(){ bMarks.forEach(function(mk){ mk.remove(); }); bMarks=[];
     var an={r:'left',l:'right',t:'bottom',b:'top'}[r.side||'r'], off={r:[-17,0],l:[17,0],t:[0,17],b:[0,-17]}[r.side||'r'];
     bMarks.push(new maplibregl.Marker({element:el,anchor:an,offset:off}).setLngLat(r.ll).addTo(map)); }); }
 var bWait=0;
-function enterBeyond(){ if(beyond) return;
+function enterBeyond(){ if(beyond) return; replayStop();
   if(!ready){ if(!bWait) bWait=setInterval(function(){ if(ready){ clearInterval(bWait); bWait=0; enterBeyond(); } },200); return; } if(!explore) enter(true); tourEnd(); closeDrawer(); if(pop) pop.remove(); beyond=true; bIdx=-1; document.body.classList.add('beyond');
   map.setMaxBounds(null); map.setMinZoom(1);
   try{ if(map.setProjection) map.setProjection({type:'globe'}); }catch(e){}

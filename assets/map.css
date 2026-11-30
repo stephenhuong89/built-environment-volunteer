@@ -587,3 +587,22 @@ body.beyond .wm-veil2{opacity:0}
 .wm-ver.wm-mix{margin-top:12px}
 .wm-ver.wm-mix+.wm-ver{margin-top:5px}
 .wm-ver.wm-mix span{text-wrap:balance}
+
+/* ── replay the week: the clock card at the bottom of the full-screen map ── */
+.wm-replay{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:7;width:min(440px,calc(100% - 24px));box-sizing:border-box;padding:16px 18px 14px;border-radius:22px;color:#fff;background:rgba(8,13,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px -18px rgba(0,0,0,.8)}
+.wm-replay[hidden]{display:none}
+.rp-top{display:flex;align-items:baseline;gap:10px}
+.rp-top b{font-size:22px;font-weight:650;letter-spacing:-.03em}
+.rp-top em{font-style:normal;font-size:22px;font-weight:650;letter-spacing:-.03em;color:#ffcf6b;font-variant-numeric:tabular-nums;margin-left:auto}
+.rp-sun{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:#ffcf6b;color:#17120a;align-self:center}
+.rp-sun.n{background:#27386b;color:#cfe0ff}
+.rp-bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden;display:flex}
+.rp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#3ddbb0,#ffcf6b)}
+.rp-bar u{flex:1;border-right:1px solid rgba(8,13,11,.7);position:relative;z-index:1}
+.rp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:rgba(255,255,255,.84)}
+.rp-row b{color:#fff;font-weight:650;font-variant-numeric:tabular-nums}
+.rp-row button{font:600 13px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+.wm-replay small{display:block;margin-top:8px;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.6)}
+body.replay .wm-bottom,body.replay .wm-stack,body.replay #xTop,body.replay .wm-tourbox{display:none}
+#xReplay[aria-pressed=true]{background:#ffb21a;color:#17120a}
+@media (max-width:900px){.wm-replay{bottom:150px;zoom:.9}}

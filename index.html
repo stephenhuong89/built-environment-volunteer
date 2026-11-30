@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1203d">
-<link rel="stylesheet" href="assets/map.css?v=1203d">
+<link rel="stylesheet" href="assets/site.css?v=1203e">
+<link rel="stylesheet" href="assets/map.css?v=1203e">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -75,6 +75,7 @@
         <button data-view="next" aria-pressed="false">Next to start</button>
       </div>
       <button class="wm-glass wm-back" id="xLoc">◎ Near me</button>
+      <button class="wm-glass wm-back" id="xReplay" aria-pressed="false">▶ Replay the week</button>
       <button class="wm-glass wm-back" id="xReport">Found an animal?</button>
       <button class="wm-orbit-s" id="xBeyond"><span class="orb"><i></i></span><span>Beyond Singapore</span><em>15 places</em><b>›</b></button>
     </div>
@@ -119,6 +120,12 @@
   </div>
   <div class="wm-bcard" id="beyondCard" hidden></div>
   <div class="wm-tour" id="tour" hidden></div>
+  <div class="wm-replay" id="xClock" hidden aria-live="off">
+    <div class="rp-top"><span class="rp-sun" id="rpSun">Day</span><b id="rpDay">Mon 24 Nov</b><em id="rpTime">00:00</em></div>
+    <div class="rp-bar"><i id="rpFill"></i><u></u><u></u><u></u><u></u><u></u><u></u></div>
+    <div class="rp-row"><span><b id="rpN">0</b> of <span id="rpAll">0</span> sightings so far</span><button type="button" id="rpStop">Stop</button></div>
+    <small>Each flash is one sighting, shown at the time it was logged. Sightings are not tracked animals.</small>
+  </div>
   <div class="wm-bottom"><button class="wm-explore" id="xTour"><i></i><i></i><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11.300-6.800a1 1 0 0 0 0-1.72L9.500 4.34A1 1 0 0 0 8 5.2z"/></svg></span><span class="tx"><b>Take the tour</b><small>Ten stops. One question at each.</small></span><span class="go">›</span></button><span class="wm-glass wm-hint2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l5 15 2.2-6.3L18.5 9.5z"/></svg>Click a tile or an animal</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg>Scroll to zoom</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Drag to move</span></span></div>
 
   <div class="wm-explore-wrap" id="xGoWrap"><button class="wm-explore" id="xGo"><i></i><i></i><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="tx"><b>Check what lives near your site</b><small>Open the live map</small></span><span class="go">›</span></button></div>
@@ -366,7 +373,7 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1203d" defer></script>
-<script src="assets/map.js?v=1203d" defer></script>
+<script src="assets/site.js?v=1203e" defer></script>
+<script src="assets/map.js?v=1203e" defer></script>
 </body>
 </html>
