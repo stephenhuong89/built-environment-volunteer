@@ -29,7 +29,7 @@ All photographs are ACRES' own, taken from the ACRES CSR Deck 2026 or from acres
 | group.jpg | ACRES CSR Deck 2026, p7 (800 px original, upscaled) |
 | sheeting.jpg | ACRES CSR Deck 2026, p6 (800 px original, upscaled) |
 | civet-scale.jpg | ACRES CSR Deck 2026, p6 (800 px original, upscaled) |
-| talk.jpg | ACRES CSR Deck 2026, p11 (800 px original, upscaled) |
+| talk.jpg | ACRES CSR Deck 2026, p11 (800 px original). Enlarged to 2000 px on 1 Dec 2026 with an upscaler for sharper edges; every visible face and every readable word was kept from the plain enlargement of the original, so nothing about the people or the signs is invented. |
 | owl-nila.jpg | ACRES Annual Report FY2024-25, p34 ("Nila, the scops owl with clipped wings"), 450 px original |
 
 ## Computer-generated (not ACRES photographs)
