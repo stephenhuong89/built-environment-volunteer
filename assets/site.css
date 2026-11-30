@@ -814,11 +814,11 @@ a.pw-tile:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
 .gs details summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .gs details p{margin-top:8px;line-height:1.5}.gs details a{color:var(--green2)}
 .gs .cr{display:block;font-size:11.5px;color:var(--faint);margin-top:12px}
-.lb{position:fixed;inset:0;z-index:200;background:rgba(6,11,8,.93);display:grid;place-items:center;padding:3vmin;cursor:zoom-out}
-.lb[hidden]{display:none}
-.lb img{max-width:100%;max-height:88vh;border-radius:14px;object-fit:contain}
-.lb span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;color:rgba(255,255,255,.8)}
-.lb button{position:absolute;right:18px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(6,11,8,.93);display:grid;place-items:center;padding:3vmin;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:88vh;border-radius:14px;object-fit:contain}
+#lb span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;color:rgba(255,255,255,.8)}
+#lb button{position:absolute;right:18px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 @media (max-width:1000px){.px{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
   .px,.px-t.open,.gs,.gs-two{grid-template-columns:1fr}
@@ -1203,3 +1203,28 @@ video.ph{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animati
 @media (max-width:760px){.d-grid{grid-template-columns:1fr}.d-clock{text-align:left}}
 
 .flinks{display:block;margin-top:8px}.flinks a{color:inherit;font-weight:600}
+
+/* ── phones: checked 30 Nov 2026 at 360 to 390 px wide ── */
+@media (max-width:640px){
+  /* the night-watch band: picture on top, the three words below it, nothing clipped */
+  .hx-band{display:block;min-height:0}
+  .hx-band img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;z-index:0;display:block}
+  .hx-band::before{display:none}
+  .hx-band>div{max-width:none;width:auto;padding:18px 18px 22px;background:#0b1410}
+  .hx-band .illus{bottom:auto;top:12px;left:12px}
+  .hx-band li{font-size:40px}
+  /* the 'where next' tiles: one to a row, so the words are not squeezed over the picture */
+  .go4{grid-template-columns:1fr}.go4 .gocard{min-height:150px}
+  /* footer and small text links: room for a thumb */
+  footer a,.flinks a{display:inline-block;padding:6px 0}
+  /* figures in two-up cards shrink instead of being cut off */
+  .tile .n{font-size:clamp(30px,9.4vw,46px)}
+  .tile:has(.ledger){grid-column:1/-1}
+  .ledger .r{grid-template-columns:6.4em 1fr auto;gap:10px;font-size:14.5px}
+  /* a caption that sat on top of a heading; a button with words run up against it */
+  .rmore{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .givecard{padding-top:56px}.givecard .cap{right:16px;left:16px;top:14px;font-size:11.5px}
+}
+
+.rmore{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+@media (max-width:640px){.rmore{flex-direction:column;align-items:flex-start;gap:10px}}

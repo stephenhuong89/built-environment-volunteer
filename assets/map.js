@@ -362,10 +362,11 @@ function bCard(i,auto){ var r=REPORT[i], el=$('#beyondCard'), d=bData(r.c), f=d&
     (r.src?'<em>Source: '+esc(r.src)+'. Read 30 Nov 2026; check before you rely on it.</em>':'<em>Looked for on 30 Nov 2026.</em>')+'</div>'+bLife(r.c)+
     '<div class="b-nav"><button data-b="prev" aria-label="Previous place">‹</button><span>'+(i+1)+' of '+REPORT.length+(bAuto?' · playing':'')+'</span><button data-b="next" class="go">Next ›</button></div></div>';
   var nx=bData(REPORT[(i+1)%REPORT.length].c); if(nx&&nx.flag&&nx.flag.photo){ new Image().src=nx.flag.photo; new Image().src=nx.flag.large||nx.flag.photo; }
+  el.classList.remove('is-msg'); document.body.classList.add('bcard');
   el.hidden=false; el.scrollTop=0; bMarks.forEach(function(mk,k){ mk.getElement().classList.toggle('on',k===i); });
   if(!auto) map.easeTo({center:r.ll,zoom:bZoom(),pitch:0,bearing:0,duration:900,padding:bPad()}); }
-function bZoom(){ return phone()?1.9:3.35; }
-function bPad(){ return phone()?{top:0,bottom:0,left:0,right:0}:{top:0,bottom:0,left:Math.min(470,innerWidth*.3),right:Math.min(400,innerWidth*.24)}; }
+function bZoom(){ return phone()?2.3:3.35; }
+function bPad(){ return phone()?{top:60,bottom:Math.round(innerHeight*.5),left:0,right:0}:{top:0,bottom:0,left:Math.min(470,innerWidth*.3),right:Math.min(400,innerWidth*.24)}; }
 function bStop(){ if(bAuto){ clearInterval(bAuto); bAuto=null; } }
 function bPlay(){ bStop(); bAuto=setInterval(function(){ if(!beyond){ bStop(); return; } bCard((bIdx+1)%REPORT.length,true); },6500); bCard(bIdx<0?0:bIdx,true); }
 function bPins(){ bMarks.forEach(function(mk){ mk.remove(); }); bMarks=[];
@@ -382,11 +383,11 @@ function enterBeyond(){ if(beyond) return;
   try{ if(map.setSky) map.setSky({'sky-color':'#04070c','horizon-color':'#11405c','fog-color':'#04070c','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.4,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0]}); }catch(e){}
   map.setPaintProperty('sat','raster-saturation',-.08); map.setPaintProperty('sat','raster-brightness-max',.92); map.setPaintProperty('sat','raster-contrast',.06);
   applyView(); draw();
-  map.flyTo({center:[106,9],zoom:bZoom(),pitch:0,bearing:0,padding:bPad(),duration:SHOT?0:5200,essential:true});
+  map.flyTo({center:phone()?[100.5,10]:[106,9],zoom:bZoom(),pitch:0,bearing:0,padding:bPad(),duration:SHOT?0:5200,essential:true});
   var go=function(){ bPins(); bLines(); setTimeout(function(){ if(beyond&&bIdx<0) bPlay(); },SHOT?0:5600); };
   if(BEY) go(); else fetch('assets/data/beyond.json'+DV).then(function(x){return x.json();}).then(function(j){ BEY=j; }).catch(function(){}).then(go);
   $('#beyondPanel').hidden=false; $('#xHome').hidden=false; }
-function leaveBeyond(quiet){ if(!beyond) return; bStop(); bLinesOff(); beyond=false; document.body.classList.remove('beyond'); $('#beyondPanel').hidden=true; $('#beyondCard').hidden=true; $('#xHome').hidden=true;
+function leaveBeyond(quiet){ if(!beyond) return; bStop(); bLinesOff(); beyond=false; document.body.classList.remove('beyond','bcard'); $('#beyondPanel').hidden=true; $('#beyondCard').hidden=true; $('#xHome').hidden=true;
   bMarks.forEach(function(mk){ mk.remove(); }); bMarks=[];
   map.setPaintProperty('sat','raster-saturation',-.72); map.setPaintProperty('sat','raster-brightness-max',.56); map.setPaintProperty('sat','raster-contrast',.16);
   var home=function(){ try{ if(map.setProjection) map.setProjection({type:'mercator'}); }catch(e){} map.setMinZoom(9); map.setMaxBounds(SGB); applyView(); draw(); inView(); };
@@ -451,10 +452,11 @@ function bMsg(){ bStop(); var el=$('#beyondCard'), t=MSG[mLang][1];
     '<ul class="m-no"><li><b>Do not confront</b> anyone.</li><li><b>Do not buy it</b> to save it.</li><li><b>Do not post it</b> online.</li></ul>'+
     '<p class="m-fine">Can write? <a href="'+mail+'">Email cites@nparks.gov.sg</a>. Family can also report at home: tap their place on the globe for the number. This page sends nothing and stores nothing; you send it yourself, from your own phone. A call or message is not anonymous unless the service says so.</p>'+
     '<div class="b-nav"><button data-b="resume">‹ Back to the places</button><span></span></div></div>';
+  el.classList.add('is-msg'); document.body.classList.add('bcard');
   el.hidden=false; el.scrollTop=0; bMarks.forEach(function(mk){ mk.getElement().classList.remove('on'); }); }
 $('#beyondCard').addEventListener('click',function(e){ var l=e.target.closest('[data-ml]'); if(l){ mLang=l.dataset.ml; var y=this.scrollTop; bMsg(); this.scrollTop=y; return; }
   var b=e.target.closest('[data-b]'); if(!b) return; var k=b.dataset.b; bStop();
-  if(k==='x'){ this.hidden=true; bMarks.forEach(function(mk){ mk.getElement().classList.remove('on'); }); }
+  if(k==='x'){ this.hidden=true; document.body.classList.remove('bcard'); bMarks.forEach(function(mk){ mk.getElement().classList.remove('on'); }); }
   else if(k==='msg') bMsg(); else if(k==='resume') bCard(bIdx<0?0:bIdx);
   else if(k==='next') bCard((bIdx+1)%REPORT.length); else if(k==='prev') bCard((bIdx-1+REPORT.length)%REPORT.length); });
 $('#beyondPanel').addEventListener('click',function(e){ if(e.target.closest('[data-b=play]')) bPlay(); else if(e.target.closest('[data-b=msg]')) bMsg(); });
