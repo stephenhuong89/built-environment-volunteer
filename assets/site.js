@@ -198,6 +198,73 @@
 
   })();
 
+  /* ── directors' page: size a gift to a project or a headcount, and a note to send on ──
+     The note opens in the visitor's own email or WhatsApp. Nothing is sent or kept by this page. */
+  (function () { if (!$('#coAmt')) return;
+  var SUMS = [1, 2, 5, 10, 20, 50, 100, 200], RATES = [0.01, 0.02, 0.05, 0.1];       // contract sum in $ million; share in %
+  var HEADS = [10, 20, 50, 100, 200, 300, 500, 1000], PER = [1, 2, 5, 10];            // people; $ per person per month
+  var SUBJECT = 'Five minutes: what our company could do for ACRES';
+  var mode = 'job', a = $('#coA'), b = $('#coB'), text = $('#coText'), figure = '';
+  var perAnimal = SPEND_3Y / RESCUED_3Y, perHour = OPEX_MONTH / HOURS_MONTH;
+  var here = location.href.split(/[?#]/)[0];
+  function money(n) { return '$' + fmt(n, n % 1 ? 2 : 0); }
+  function calc() {
+    var i = +a.value, j = +b.value, gift, how, line;
+    if (mode === 'job') {
+      gift = Math.round(SUMS[i] * 1e6 * RATES[j] / 100);
+      $('#coAL').textContent = 'Contract sum'; $('#coAV').textContent = '$' + SUMS[i] + ' million';
+      $('#coBL').textContent = 'Share of the contract'; $('#coBV').textContent = RATES[j] + '%';
+      how = 'once for the project: $1 in every $' + fmt(100 / RATES[j]) + ' of a $' + SUMS[i] + ' million contract';
+      line = RATES[j] + '% of a $' + SUMS[i] + ' million contract is ' + money(gift);
+    } else {
+      gift = HEADS[i] * PER[j] * 12;
+      $('#coAL').textContent = 'People on the payroll or the site'; $('#coAV').textContent = fmt(HEADS[i]);
+      $('#coBL').textContent = 'Per person, per month'; $('#coBV').textContent = '$' + PER[j];
+      how = 'a year: $' + PER[j] + ' a month for each of ' + fmt(HEADS[i]) + ' people';
+      line = '$' + PER[j] + ' a month for each of our ' + fmt(HEADS[i]) + ' people is ' + money(gift) + ' a year';
+    }
+    var net = gift * (1 - TAX * DEDUCTION), hours = gift / perHour, share = gift / perAnimal;
+    $('#coAmt').textContent = money(gift); $('#coAmtL').textContent = how;
+    $('#coNet').textContent = money(Math.round(net));
+    $('#coOps').textContent = hours < 48 ? fmt(hours, 1) + ' hours' : fmt(hours / 24, 1) + ' days';
+    $('#coAni').textContent = fmt(share, share < 10 ? 1 : 0) + '×';
+    figure = 'One option I worked out: ' + line + ', about ' + money(Math.round(net)) + ' after tax with the 250% deduction.';
+  }
+  function note(withFigure) {
+    return ['Hi,', '',
+      'Wild animals turn up on building sites, and ACRES, the wildlife rescue charity, is asking our industry for help. There is a one-page summary for directors here:',
+      here, '',
+      'Four things a company can do, from free upwards:',
+      '1. Put the rescue hotline poster on our hoarding (free).',
+      '2. Lend skilled staff time to the sanctuary’s building works.',
+      '3. Donate to the sanctuary expansion (250% tax deduction).',
+      '4. Book an ACRES talk or volunteering day ($1,000 to $5,000).', '']
+      .concat(withFigure ? [figure, ''] : [])
+      .concat(['Could we talk about it this week?', '', 'Thanks']).join('\n');
+  }
+  $$('#size .seg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      mode = btn.dataset.mode;
+      $$('#size .seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn); });
+      a.value = 4; b.value = 0; calc();
+    });
+  });
+  a.addEventListener('input', calc); b.addEventListener('input', calc); calc();
+  text.value = note(false);
+  $('#coUse').addEventListener('click', function () {
+    text.value = note(true);
+    $('#send').scrollIntoView({ behavior: SHOT ? 'auto' : 'smooth', block: 'center' });
+  });
+  $('#coMail').addEventListener('click', function () { this.href = 'mailto:?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(text.value); });
+  $('#coWa').addEventListener('click', function () { this.href = 'https://wa.me/?text=' + encodeURIComponent(text.value); });
+  $('#coCopy').addEventListener('click', function () {
+    var btn = this, done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the note'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.value).then(done, function () { text.select(); });
+    else { text.select(); try { doc.execCommand('copy'); done(); } catch (e) {} }
+  });
+
+  })();
+
   /* ── on-site report: three taps, then ACRES' own WhatsApp hotline ── */
   /* ── open-and-close tiles (engineers, by discipline): one open at a time, morphing where the browser can ── */
   (function () { var px = $('#px'); if (!px) return;
