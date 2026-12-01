@@ -22,8 +22,8 @@
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1209q">
-<link rel="stylesheet" href="assets/map.css?v=1209q">
+<link rel="stylesheet" href="assets/site.css?v=1209v">
+<link rel="stylesheet" href="assets/map.css?v=1209v">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -79,6 +79,7 @@
     <span class="hide">iNaturalist checked <b id="chk">--:--</b></span>
     <span class="hide">Next check in <b id="nxt">--:--</b></span>
     <span class="hide"><b id="nAll">0</b> animal sightings on the map</span>
+    <a class="wm-wl" id="wlChip" href="#watch" hidden>Watch level 1 · <b id="wlChipN">0</b> sites</a>
   </div>
   <div class="wm-ticker" aria-hidden="true"><div id="ticker"></div></div>
 
@@ -210,6 +211,24 @@
       </footer>
       <div class="mb-band">Unclassified · share it with every crew</div>
     </article>
+  </div>
+</section>
+
+<!-- ═════════ WATCH LEVELS: which planned sites to brief first ═════════ -->
+<section class="wl" id="watch">
+  <div class="wrap">
+    <div class="wl-head">
+      <div><span class="wl-eye">Watch levels</span><h2><span id="wlHead">0</span> sites at level 1 <span class="g">today.</span></h2>
+        <p>Every planned project near forest, <b id="wlAll">0</b> of them, graded 1 to 4 by how many of six separate signals agree. A project with tenders out moves up one level, because there is less time left to brief it.</p></div>
+      <p class="wl-moved" id="wlMoved" aria-live="polite"></p>
+    </div>
+    <div class="wl-board" id="wlBoard" role="group" aria-label="Watch levels"></div>
+    <div class="wl-panel">
+      <h3 id="wlTitle">Level 1</h3>
+      <ol class="wl-list" id="wlList"></ol>
+    </div>
+    <div class="wl-key" id="wlKey" aria-label="The six signals and how many sites carry each"></div>
+    <p class="wl-note"><b>How a level is worked out.</b> Four or more signals = level 1. Three = level 2. One or two = level 3. None = level 4. At tender stage, up one. The signals: forest edge (within 200 m of a patch of 2 ha or more), a crossing between two patches, water within 100 m, a major road within 100 m, a mammal, reptile or frog logged alive within 500 m, and an animal recorded dead nearby. Any one of them can mislead; where several agree, look first. A level is a prompt to brief a crew, not a finding about the site. The levels are CVC Engineers&rsquo; reading of public records, not an assessment by ACRES or any agency. Projects already under way are on the map above. Forest, water and roads © OpenStreetMap contributors; sightings from iNaturalist.</p>
   </div>
 </section>
 
@@ -413,8 +432,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1209q" defer></script>
-<script src="assets/brief.js?v=1209q" defer></script>
-<script src="assets/map.js?v=1209q" defer></script>
+<script src="assets/site.js?v=1209v" defer></script>
+<script src="assets/watch.js?v=1209v" defer></script>
+<script src="assets/brief.js?v=1209v" defer></script>
+<script src="assets/map.js?v=1209v" defer></script>
 </body>
 </html>
