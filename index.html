@@ -22,8 +22,8 @@
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1210s">
-<link rel="stylesheet" href="assets/map.css?v=1210s">
+<link rel="stylesheet" href="assets/site.css?v=1210t">
+<link rel="stylesheet" href="assets/map.css?v=1210t">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -78,7 +78,7 @@
     <span class="hide">iNaturalist checked <b id="chk">--:--</b></span>
     <span class="hide">Next check in <b id="nxt">--:--</b></span>
     <span class="hide"><b id="nAll">0</b> animal sightings on the map</span>
-    <button type="button" class="wm-wl" id="wlChip" hidden><i></i><b id="wlChipN">0</b> crews to brief this week ›</button>
+    <button type="button" class="wm-wl" id="wlChip" hidden><i></i><b id="wlChipN">0</b> sites very likely to meet wildlife this week ›</button>
   </div>
   <div class="wm-ticker" aria-hidden="true"><div id="ticker"></div></div>
 
@@ -88,7 +88,7 @@
       <div class="wm-glass wm-seg" id="fView" role="group" aria-label="Show">
         <button data-view="meet" aria-pressed="true">Where they meet</button>
         <button data-view="wild" aria-pressed="false">Wildlife</button>
-        <button data-view="sites" aria-pressed="false">This week&rsquo;s orders</button>
+        <button data-view="sites" aria-pressed="false">This week&rsquo;s forecast</button>
         <button data-view="next" aria-pressed="false">Next to start</button>
         <button data-view="sea" aria-pressed="false">The sea</button>
         <button data-view="ally" aria-pressed="false">Allies</button>
@@ -159,7 +159,7 @@
       <div><b id="sDay">0</b><span>in the last 24 hours</span></div>
       <div><b id="sSp">0</b><span>species this week</span></div>
       <div><b class="hi" id="sNear">0</b><span>birds, reptiles, mammals and frogs logged within 200 m of a building project</span></div>
-      <div><b class="hi" id="sSites">0</b><span>projects on this week&rsquo;s brief or watch list</span></div>
+      <div><b class="hi" id="sSites">0</b><span>projects with a medium or high chance of wildlife this week</span></div>
     </div>
     <div class="wm-legend">
       <span><i class="heat"></i>More animals logged</span>
@@ -167,8 +167,8 @@
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6cc5ff" stroke="#fff" stroke-width="1.6"/><use href="#g-ave" transform="translate(4.2 4.2) scale(.65)"/></svg>Birds</span>
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f58fc4" stroke="#fff" stroke-width="1.6"/><use href="#g-rep" transform="translate(4.2 4.2) scale(.65)"/></svg>Reptiles</span>
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3ddbb0" stroke="#fff" stroke-width="1.6"/><use href="#g-bug" transform="translate(4.2 4.2) scale(.65)"/></svg>Insects and others</span>
-      <span>Building projects this week:</span>
-      <span><i class="sq" style="background:#ff5a3c"></i>Brief</span><span><i class="sq" style="background:#ffd166"></i>Watch</span><span><i class="sq" style="background:#59616a"></i>Routine</span>
+      <span>Chance of wildlife at building projects this week:</span>
+      <span><i class="sq" style="background:#ff5a3c"></i>High</span><span><i class="sq" style="background:#ffd166"></i>Medium</span><span><i class="sq" style="background:#59616a"></i>Low</span>
     </div>
     <div class="wm-cta">
       <a class="wm-btn" href="volunteer.html#join">Volunteer</a>
@@ -197,8 +197,8 @@
 <section class="fc" id="brief">
   <div class="wrap">
     <div class="fc-head">
-      <div><span class="fc-eye">Morning brief · <span id="mbDay"></span></span><h2><span id="fcHead">0</span> <span id="fcHeadA">crews to brief</span> <span class="g" id="fcHeadB">this week.</span></h2></div>
-      <div class="fc-side"><span class="fc-mini" id="fcMini"></span><button type="button" class="fc-openbtn" id="fcOpen" aria-expanded="false" aria-controls="fcMore"><span>Open the brief</span><i aria-hidden="true"></i></button></div>
+      <div><span class="fc-eye">Wildlife forecast for building sites · <span id="mbDay"></span></span><h2><span id="fcHead">0</span> <span id="fcHeadA">sites very likely to meet wildlife</span> <span class="g" id="fcHeadB">this week.</span></h2></div>
+      <div class="fc-side"><span class="fc-mini" id="fcMini"></span><button type="button" class="fc-openbtn" id="fcOpen" aria-expanded="false" aria-controls="fcMore"><span>See the forecast</span><i aria-hidden="true"></i></button></div>
     </div>
     <div class="fc-more" id="fcMore" hidden>
     <div class="fc-top">
@@ -206,9 +206,9 @@
       <p class="fc-stamp" id="fcStamp"></p>
       <div class="fc-wx" id="fcWx" hidden></div>
     </div>
-    <div class="fc-tiers" id="fcTiers" role="group" aria-label="The three orders"></div>
+    <div class="fc-tiers" id="fcTiers" role="group" aria-label="Three levels of chance"></div>
     <div class="fc-panel">
-      <div class="fc-ph"><h3 id="fcTitle">Brief</h3><button type="button" class="fc-go" id="fcGo">See them on the live map ›</button></div>
+      <div class="fc-ph"><h3 id="fcTitle">High chance</h3><button type="button" class="fc-go" id="fcGo">See them on the live map ›</button></div>
       <ol class="fc-list" id="fcList"></ol>
     </div>
     <div id="mbBody" class="fc-seenbox"></div>
@@ -239,65 +239,22 @@
       <ol id="fcLedger"></ol>
     </div>
     <details class="fc-how">
-      <summary>How the orders are worked out, and what they are not</summary>
-      <p><b>This week.</b> For every project under way, a forecast that somebody logs at least one mammal, reptile or amphibian on iNaturalist within 500 m in the seven days after issue. Brief: 80% and up. Watch: 45 to 80%. Routine: under 45%. It is a forecast of records, not of animals: sightings follow where people look, and threatened species are missing because their locations are hidden at source. Routine never means no wildlife.</p>
-      <p><b>Next up.</b> For every planned project near forest, a count of six separate signals: forest edge within 200 m, a crossing between two forest patches, water within 100 m, a major road within 100 m, wildlife logged alive within 500 m, and an animal recorded dead nearby. Four or more is brief, three is watch, fewer is routine; a project with tenders out moves up one. Any one signal can mislead; where several agree, look first.</p>
+      <summary>How the forecast is worked out, and what it is not</summary>
+      <p><b>This week.</b> For every project under way, a forecast that somebody logs at least one mammal, reptile or amphibian on iNaturalist within 500 m in the seven days after issue. High: 80% and up. Medium: 45 to 80%. Low: under 45%. It is a forecast of records, not of animals: sightings follow where people look, and threatened species are missing because their locations are hidden at source. Low never means no wildlife.</p>
+      <p><b>Next up.</b> For every planned project near forest, a count of six separate signals: forest edge within 200 m, a crossing between two forest patches, water within 100 m, a major road within 100 m, wildlife logged alive within 500 m, and an animal recorded dead nearby. Four or more is high, three is medium, fewer is low; a project with tenders out moves up one. Any one signal can mislead; where several agree, look first.</p>
       <p><b>The method and the test.</b> Two numbers per site, the share of the past 52 weeks and of the past 8 weeks with a sighting nearby, blended with a weight set by a back-test on two years of sightings. The weight was tuned on the older 26 weeks; every figure on the scorecard comes from the newer 26, which the method had not seen. A forecast uses only sightings uploaded before it was issued. <span id="fcOld"></span></p>
       <p><b>The words.</b> The seven-word scale is the one the United States intelligence community uses (Intelligence Community Directive 203): almost no chance 1 to 5%, very unlikely 5 to 20%, unlikely 20 to 45%, roughly even chance 45 to 55%, likely 55 to 80%, very likely 80 to 95%, almost certain 95 to 99%.</p>
       <p><b>The marking.</b> A week is marked the morning after it closes and again seven days later, because people upload late. Marks are never rewritten.</p>
       <p><b>The weather.</b> <span id="fcWxNote">The days ahead are the National Environment Agency&rsquo;s forecast.</span> Forecast: National Environment Agency through data.gov.sg. Rain records: Meteorological Service Singapore.</p>
-      <p><b>How sure.</b> High confidence: the counts, because they are records. Moderate: nearness to a project, because site positions are approximate. Low: absence, because a quiet area may only be unwatched. The brief is written by this page from public records each time it opens; no person edits it.</p>
-      <p><b>Whose it is.</b> The brief and its orders are CVC Engineers&rsquo; reading of public records. This is not an ACRES bulletin. They are not an assessment by ACRES, NParks or any agency. Sightings from iNaturalist contributors; projects from public tender and planning records, shown without names; forest, water and roads &copy; OpenStreetMap contributors.</p>
+      <p><b>How sure.</b> High confidence: the counts, because they are records. Moderate: nearness to a project, because site positions are approximate. Low: absence, because a quiet area may only be unwatched. This section is written by the page from public records each time it opens; no person edits it.</p>
+      <p><b>Whose it is.</b> The forecast is CVC Engineers&rsquo; reading of public records. This is not an ACRES bulletin. They are not an assessment by ACRES, NParks or any agency. Sightings from iNaturalist contributors; projects from public tender and planning records, shown without names; forest, water and roads &copy; OpenStreetMap contributors.</p>
     </details>
     </div>
   </div>
 </section>
 
-<!-- ═════════ TWO DOORS: SITE AND COMPANY ═════════ -->
-<section class="sec" id="doors" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="doors">
-      <article class="door rv">
-        <div class="ph" style="background-image:url(assets/img/door-site.jpg)"></div>
-        <span class="cap">Illustration</span>
-        <span class="eyebrow">I work on site</span>
-        <h2>You will see it first. <span>Know what to do.</span></h2>
-        <p>Engineers, supervisors, operators, crews. Learn when to call, put the hotline on your hoarding, or lend your trade to the sanctuary.</p>
-        <div class="cta"><a class="btn gold" href="volunteer.html">What your trade can do <span>›</span></a><a class="link w" href="#report">Found an animal? <span>›</span></a><a class="link w" href="poster.html">Poster and toolbox card <span>›</span></a></div>
-      </article>
-      <article class="door rv" style="--d:.08s">
-        <div class="ph" style="background-image:url(assets/img/door-office.jpg)"></div>
-        <span class="cap">Illustration</span>
-        <span class="eyebrow">I run the company</span>
-        <h2>Four ways to help. <span>The first is free.</span></h2>
-        <p>Directors and owners. What each option costs, what comes back in tax, and who to call at ACRES, on one page.</p>
-        <div class="cta"><a class="btn gold" href="company.html">The whole ask on one page <span>›</span></a><a class="link w" href="company.html#size">Size a gift <span>›</span></a><a class="link w" href="give.html">Book an ACRES day <span>›</span></a></div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- ═════════ RARE SIGHTINGS ═════════ -->
-<!-- ═════════ SPOTLIGHT: ENGINEERS AND CONTRACTORS ═════════ -->
-<section class="sec" id="spot" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="pw rv">
-      <div class="pw-head">
-        <div>
-          <span class="eyebrow">Engineers and contractors</span>
-          <h2>You bring what <span class="grad">no other volunteer can.</span></h2>
-        </div>
-        <div class="cta"><a class="btn gold" href="volunteer.html">See what your trade can do <span>›</span></a><a class="btn ghostw" href="volunteer.html#join">Volunteer <span>›</span></a><a class="btn ghostw" href="heroes.html">Meet the site heroes <span>›</span></a></div>
-      </div>
-      <div class="pw-grid">
-        <a class="pw-tile" href="volunteer.html#power"><span class="k">One excavator</span><div class="n">1,470×</div><p>A 20-tonne excavator is rated near 110 kW. A person with a spade sustains about 75 W. One machine, one operator: the digging of some 1,470 people.</p></a>
-        <a class="pw-tile" href="volunteer.html#power"><span class="k">One crew of 100, one day</span><div class="n">800 h</div><p>More than half of every volunteer hour ACRES logs in an average month, delivered in a single shift.</p></a>
-        <a class="pw-tile" href="volunteer.html#disc"><span class="k">One signature</span><div class="n">1</div><p>A building cannot open without a qualified person's signature. No number of willing hands adds up to one.</p></a>
-      </div>
-      <p class="wk">CVC estimates, with the working shown on the Engineers and contractors page. ACRES has not measured them.</p>
-    </div>
-  </div>
-</section>
+<!-- ═════════ SEE: RARE SIGHTINGS ═════════ -->
 
 <section class="sec" id="rare">
   <div class="wrap">
@@ -405,11 +362,56 @@
       </div>
       <p class="rmore rv" style="margin-top:14px"><a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a><span>Which projects that have not started yet sit at the forest edge.</span></p>
       <div class="rep-stats four">
-        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects are on this week&rsquo;s brief or watch list</div><div class="note w">Gold and red tiles on the map. Click one for its animals and this week&rsquo;s forecast.</div></div>
+        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects have a medium or high chance of wildlife this week</div><div class="note w">Gold and red tiles on the map. Click one for its animals and this week&rsquo;s forecast.</div></div>
         <div class="tile rv"><div class="n grad" id="repNear">0</div><div class="l">birds, reptiles, mammals and frogs were logged within 200 m of a building project this week</div><div class="note w">Live, from the map above</div></div>
         <div class="tile rv" style="--d:.06s"><div class="n">220</div><div class="l">pangolin rescues recorded in Singapore from 1996 to mid-2021, many along the fringes of forest</div><div class="note w"><a href="https://doi.org/10.1017/S0030605324000206" target="_blank" rel="noopener">Aziz and others, Oryx, 2024</a></div></div>
         <div class="tile rv" style="--d:.12s"><div class="n">67%</div><div class="l">of rescued pangolins were treated and returned to the wild, 2015 to 2021</div><div class="note w">Same study. Reporting works.</div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TWO DOORS: SITE AND COMPANY ═════════ -->
+<section class="sec" id="doors" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="doors">
+      <article class="door rv">
+        <div class="ph" style="background-image:url(assets/img/door-site.jpg)"></div>
+        <span class="cap">Illustration</span>
+        <span class="eyebrow">I work on site</span>
+        <h2>You will see it first. <span>Know what to do.</span></h2>
+        <p>Engineers, supervisors, operators, crews. Learn when to call, put the hotline on your hoarding, or lend your trade to the sanctuary.</p>
+        <div class="cta"><a class="btn gold" href="volunteer.html">What your trade can do <span>›</span></a><a class="link w" href="#report">Found an animal? <span>›</span></a><a class="link w" href="poster.html">Poster and toolbox card <span>›</span></a></div>
+      </article>
+      <article class="door rv" style="--d:.08s">
+        <div class="ph" style="background-image:url(assets/img/door-office.jpg)"></div>
+        <span class="cap">Illustration</span>
+        <span class="eyebrow">I run the company</span>
+        <h2>Four ways to help. <span>The first is free.</span></h2>
+        <p>Directors and owners. What each option costs, what comes back in tax, and who to call at ACRES, on one page.</p>
+        <div class="cta"><a class="btn gold" href="company.html">The whole ask on one page <span>›</span></a><a class="link w" href="company.html#size">Size a gift <span>›</span></a><a class="link w" href="give.html">Book an ACRES day <span>›</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ JOIN: ENGINEERS AND CONTRACTORS ═════════ -->
+<section class="sec" id="spot">
+  <div class="wrap">
+    <div class="pw rv">
+      <div class="pw-head">
+        <div>
+          <span class="eyebrow">Engineers and contractors</span>
+          <h2>You bring what <span class="grad">no other volunteer can.</span></h2>
+        </div>
+        <div class="cta"><a class="btn gold" href="volunteer.html">See what your trade can do <span>›</span></a><a class="btn ghostw" href="volunteer.html#join">Volunteer <span>›</span></a><a class="btn ghostw" href="heroes.html">Meet the site heroes <span>›</span></a></div>
+      </div>
+      <div class="pw-grid">
+        <a class="pw-tile" href="volunteer.html#power"><span class="k">One excavator</span><div class="n">1,470×</div><p>A 20-tonne excavator is rated near 110 kW. A person with a spade sustains about 75 W. One machine, one operator: the digging of some 1,470 people.</p></a>
+        <a class="pw-tile" href="volunteer.html#power"><span class="k">One crew of 100, one day</span><div class="n">800 h</div><p>More than half of every volunteer hour ACRES logs in an average month, delivered in a single shift.</p></a>
+        <a class="pw-tile" href="volunteer.html#disc"><span class="k">One signature</span><div class="n">1</div><p>A building cannot open without a qualified person's signature. No number of willing hands adds up to one.</p></a>
+      </div>
+      <p class="wk">CVC estimates, with the working shown on the Engineers and contractors page. ACRES has not measured them.</p>
     </div>
   </div>
 </section>
@@ -453,9 +455,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1210s" defer></script>
-<script src="assets/forecast.js?v=1210s" defer></script>
-<script src="assets/brief.js?v=1210s" defer></script>
-<script src="assets/map.js?v=1210s" defer></script>
+<script src="assets/site.js?v=1210t" defer></script>
+<script src="assets/forecast.js?v=1210t" defer></script>
+<script src="assets/brief.js?v=1210t" defer></script>
+<script src="assets/map.js?v=1210t" defer></script>
 </body>
 </html>

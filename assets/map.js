@@ -22,7 +22,7 @@ var FC=null;
 function chance(s){ return s[7]!=null? s[7] : 1-Math.exp(-(s[5]||0)/52); }
 // three orders, the same everywhere: brief (80% and up), watch (45 to 80%), routine (under 45%)
 function tend(s){ var c=chance(s); return c>=.8?3:(c>=.45?2:0); }
-var TCOL=['#59616a','#59616a','#ffd166','#ff5a3c'], TLAB=['Routine','Routine','Watch','Brief'], ORD=[0,0,1,2], ONAME=['Routine','Watch','Brief'], OCOL=['#c9d3cc','#ffd166','#ff5a3c'], OACT=['Carry on. Keep the hotline on the board.','Remind the supervisor on Monday.','Brief the crew before work starts.'];
+var TCOL=['#59616a','#59616a','#ffd166','#ff5a3c'], TLAB=['Low','Low','Medium','High'], ORD=[0,0,1,2], ONAME=['Low','Medium','High'], OCOL=['#c9d3cc','#ffd166','#ff5a3c'], OACT=['Carry on. Keep the hotline on the board.','Remind the supervisor on Monday.','Tell the crew what to do before work starts.'];
 function showProj(){ return !beyond&&(!explore||(F.view!=='wild'&&F.view!=='next'&&F.view!=='sea'&&F.view!=='ally')); }
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var phone=function(){return innerWidth<900}, beyond=false;
@@ -108,7 +108,7 @@ function topList(b){ var el=$('#xTop'); if(F.view==='ally'){ return allyList(el)
   var c=[], out=[], od=F.view==='sites'; sites.forEach(function(s,i){ if(od? (s[3]==='now'&&(F.ord==null||ORD[tend(s)]===F.ord)&&b.contains([s[0],s[1]])) : ((s[5]||0)>0&&b.contains([s[0],s[1]]))) c.push(i); });
   c.sort(function(p,q){return (chance(sites[q])-chance(sites[p]))||(sites[q][5]-sites[p][5]);});
   for(var k=0;k<c.length&&out.length<5;k++){ var s=sites[c[k]]; if(out.some(function(o){return dist(s[1],s[0],sites[o][1],sites[o][0])<600;})) continue; out.push(c[k]); }
-  el.innerHTML=out.length?'<b class="th">'+(od&&F.ord!=null?ONAME[F.ord]+' first, in view':'Highest chance in view')+'</b>'+out.map(function(ix,r){ var s=sites[ix], names=(s[6]||[]).slice(0,2).map(function(k){return SPEC[k];}).filter(Boolean);
+  el.innerHTML=out.length?'<b class="th">'+(od&&F.ord!=null?ONAME[F.ord]+' chance, in view':'Highest chance in view')+'</b>'+out.map(function(ix,r){ var s=sites[ix], names=(s[6]||[]).slice(0,2).map(function(k){return SPEC[k];}).filter(Boolean);
     return '<button data-i="'+ix+'"><span class="rk">'+(r+1)+'</span><span><b>'+Math.round(chance(s)*100)+(FC?'% this week':'% of weeks')+'</b> · '+(SECTOR[s[2]]||'Building')+' project'+placeNear(s)+'<small>'+fmt(s[5])+' sightings a year'+(names.length?' · '+names.map(esc).join(', '):'')+'</small></span></button>'; }).join('')
     :'<b class="th">'+(YEAR_USED?'No rated projects in view':'Site ratings are still being built')+'</b>';
 }
@@ -116,10 +116,10 @@ function inView(){
   if(!ready||!explore) return; var b=map.getBounds(), sp={}, n=0, np=0, nh=0;
   shown.forEach(function(o){ if(b.contains([o.x,o.y])){ n++; sp[o.n]=1; } });
   var no=[0,0,0]; sites.forEach(function(s){ if(b.contains([s[0],s[1]])){ np++; if(tend(s)>=2) nh++; if(s[3]==='now') no[ORD[tend(s)]]++; } });
-  var KEY='<span class="key"><span><i style="background:#ff5a3c"></i>Brief</span><span><i style="background:#ffd166"></i>Watch</span><span><i style="background:#59616a"></i>Routine</span></span>';
-  var T={meet:'<b>Where wildlife and building sites meet.</b> The brighter the glow, the more animals are logged right beside a project.<small><b>'+fmt(nh)+'</b> of '+fmt(np)+' projects in view are on this week’s brief or watch list. Each tile shows its order:</small>'+KEY,
+  var KEY='<span class="key"><span><i style="background:#ff5a3c"></i>High</span><span><i style="background:#ffd166"></i>Medium</span><span><i style="background:#59616a"></i>Low</span></span>';
+  var T={meet:'<b>Where wildlife and building sites meet.</b> The brighter the glow, the more animals are logged right beside a project.<small><b>'+fmt(nh)+'</b> of '+fmt(np)+' projects in view have a medium or high chance of wildlife this week. Each tile shows its chance:</small>'+KEY,
     wild:'<b>'+fmt(n)+'</b> animal sightings · <b>'+fmt(Object.keys(sp).length)+'</b> species in view.<small>Logged by the public in the last 7 days. Pick a group above, or click any animal.</small>',
-    sites:'<b>This week’s orders.</b> Every project under way'+(FC?', forecast for '+FC.w:'')+'.<span class="ordb">'+[2,1,0].map(function(k){ return '<button type="button" data-ord="'+k+'" aria-pressed="'+(F.ord===k)+'" style="--c:'+OCOL[k]+'"><i class="o'+k+'"></i>'+ONAME[k]+'<b>'+fmt(no[k])+'</b></button>'; }).join('')+'</span><small>'+(F.ord==null?'Tap an order to show only those sites. Tap a site for its forecast.':OACT[F.ord])+' <a href="#forecast">How the forecast scores ›</a></small>'};
+    sites:'<b>This week’s forecast.</b> The chance that each project under way meets wildlife'+(FC?', '+FC.w:'')+'.<span class="ordb">'+[2,1,0].map(function(k){ return '<button type="button" data-ord="'+k+'" aria-pressed="'+(F.ord===k)+'" style="--c:'+OCOL[k]+'"><i class="o'+k+'"></i>'+ONAME[k]+'<b>'+fmt(no[k])+'</b></button>'; }).join('')+'</span><small>'+(F.ord==null?'Tap a level to show only those sites. Tap a site for its forecast.':OACT[F.ord])+' <a href="#forecast">How the forecast scores ›</a></small>'};
   T.ally='<b>Who else works for the wild.</b> ACRES and fourteen others that NParks and ACRES themselves name.<small>Four have a door: they are the pins. The rest work on an animal: tap one and the map shows where it was logged this week.</small>';
   T.next=nextText(b);
   T.sea='<b>The sea.</b> Sea animals logged in Singapore’s waters, with the marine works beside them.<small>Three years of public records, not the last 7 days. Orange: otters and turtles. Blue: fish. Green: crabs, clams and corals. White rings: marine works. Click a dot or a ring.</small>';
@@ -306,7 +306,7 @@ function popProj(i){
   var s=sites[i], from=NOW()-F.win*864e5, near=cur.filter(function(o){return o.d>=from&&dist(o.y,o.x,s[1],s[0])<=500;}), t=tend(s);
   var names=(s[6]||[]).map(function(k){return SPEC[k];}).filter(Boolean);
   show([s[0],s[1]],'<div class="pp"><div class="tx"><small>'+(SECTOR[s[2]]||'Building')+' project · '+(STAGE[s[3]]||'planned')+'</small>'+
-    '<b>'+TLAB[t]+' this week</b><span class="tbar t'+t+'"><i></i><i></i><i></i><i></i></span>'+
+    '<b>'+TLAB[t]+' chance of wildlife this week</b><span class="tbar t'+t+'"><i></i><i></i><i></i><i></i></span>'+
     (FC?'<span>Forecast for '+FC.w+': a '+Math.round(chance(s)*100)+'% chance that someone logs a mammal or reptile within 500 m of this project. <a href="#forecast" style="margin:0;display:inline;font-size:inherit">How the forecast scores ›</a></span>':'<span>In about '+Math.round(chance(s)*100)+'% of weeks, someone logs a mammal or reptile within 500 m of this project.</span>')+
     '<span>'+fmt(s[5]||0)+' mammal, reptile and amphibian sightings within 500 m in the past year. '+near.length+' animals of all kinds in the '+(F.win===1?'last 24 hours':'last 7 days')+'.</span>'+
     (names.length?'<span>Most logged here: '+names.map(esc).join(', ')+'.</span>':'')+

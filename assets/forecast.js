@@ -11,14 +11,14 @@
   var tiers = $('#fcTiers'); if (!tiers) return;
   var SECTOR = { housing: 'Housing', building: 'Building', water: 'Water and drainage', health: 'Healthcare', road: 'Road', school: 'School', park: 'Park', land: 'Land works', rail: 'Rail' };
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MONU = MON.map(function (m) { return m.toUpperCase(); });
-  var COL = ['#7d8a82', '#ffd166', '#ff5a3c'], KEY = ['routine', 'watch', 'brief'], NAME = ['Routine', 'Watch', 'Brief'];
+  var COL = ['#7d8a82', '#ffd166', '#ff5a3c'], KEY = ['routine', 'watch', 'brief'], NAME = ['Low', 'Medium', 'High'];
   var HZ = {
-    week: { head: ['crews to brief', 'this week.'], unit: 'under way', view: 'sites',
+    week: { head: ['sites very likely to meet wildlife', 'this week.'], unit: 'under way', view: 'sites',
       why: ['Unlikely or lower. It never means no wildlife.', 'Likely, or an even chance.', 'Very likely or almost certain.'],
-      act: ['Carry on. Keep the hotline on the board.', 'Remind the supervisor on Monday.', 'Brief the crew before work starts.'] },
-    next: { head: ['sites to brief', 'before they start.'], unit: 'not started', view: 'next',
+      act: ['Carry on. Keep the hotline on the board.', 'Remind the supervisor on Monday.', 'Tell the crew what to do before work starts.'] },
+    next: { head: ['planned sites most likely to meet wildlife', 'when work starts.'], unit: 'not started', view: 'next',
       why: ['Two signals or fewer.', 'Three signals agree, or fewer with tenders out.', 'Four or more signals agree, or three with tenders out.'],
-      act: ['Keep it on the list.', 'Brief before the crew mobilises.', 'Brief the contractor before the fence goes up.'] } };
+      act: ['Keep it on the list.', 'Tell the crew before they move in.', 'Tell the contractor before the fence goes up.'] } };
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fmt(n) { return Number(n || 0).toLocaleString('en-SG'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -33,7 +33,7 @@
 
   /* the brief is one line until it is asked for: a click on its head, or any link that points into it */
   var sec = $('#brief'), more = $('#fcMore'), ob = $('#fcOpen');
-  function openBrief(on, jump) { if (!more) return; var was = !more.hidden; more.hidden = !on; sec.classList.toggle('fc-open', on); ob.setAttribute('aria-expanded', on ? 'true' : 'false'); ob.firstElementChild.textContent = on ? 'Close the brief' : 'Open the brief';
+  function openBrief(on, jump) { if (!more) return; var was = !more.hidden; more.hidden = !on; sec.classList.toggle('fc-open', on); ob.setAttribute('aria-expanded', on ? 'true' : 'false'); ob.firstElementChild.textContent = on ? 'Close' : 'See the forecast';
     if (on && !was) { more.classList.remove('fc-zoom'); void more.offsetWidth; more.classList.add('fc-zoom'); }
     try { sessionStorage.setItem('bevBrief', on ? '1' : '0'); } catch (e) {}
     if (jump) { var el = document.querySelector(jump); if (el) setTimeout(function () { el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }, 80); } }
@@ -67,7 +67,7 @@
   function horizon(h) { hz = h; rows = DS[h]; var Z = HZ[h], by = [0, 0, 0]; rows.forEach(function (x) { by[x.t]++; });
     Array.prototype.forEach.call($('#fcHz').children, function (b) { b.setAttribute('aria-selected', b.dataset.h === h ? 'true' : 'false'); });
     $('#fcHead').textContent = fmt(by[2]); $('#fcHeadA').textContent = Z.head[0]; $('#fcHeadB').textContent = Z.head[1];
-    $('#fcMini').innerHTML = [2, 1, 0].map(function (k) { return '<span><i class="fc-mk fc-mk' + k + '"></i><b>' + fmt(by[k]) + '</b>' + NAME[k] + '</span>'; }).join('');
+    $('#fcMini').innerHTML = [2, 1, 0].map(function (k) { return '<span><i class="fc-mk fc-mk' + k + '"></i><b>' + fmt(by[k]) + '</b>' + NAME[k].toLowerCase() + '</span>'; }).join('');
     var di = cur.issued.split('-'); $('#fcStamp').innerHTML = h === 'week' ? '<b>Issued ' + di[2] + ' ' + MONU[+di[1] - 1] + ' ' + di[0].slice(2) + '</b>Valid ' + day(cur.from) + ' to ' + day(cur.to, 1) : '<b>Signals laid ' + day(built, 1) + '</b>Six signals per site';
     tiers.innerHTML = [2, 1, 0].map(function (k) { return '<button type="button" class="fc-t fc-' + KEY[k] + '" data-t="' + k + '" aria-pressed="false"><i class="fc-gl"></i><b>' + NAME[k] + '</b><em>' + fmt(by[k]) + '</em><span class="fc-bar"><i style="width:' + (rows.length ? by[k] / rows.length * 100 : 0) + '%"></i></span><u>' + Z.act[k] + '</u><small>' + Z.why[k] + '</small></button>'; }).join('');
     pick(by[2] ? 2 : (by[1] ? 1 : 0)); }
@@ -77,7 +77,7 @@
     var xs = rows.filter(function (x) { return x.t === k; }), by = {};
     xs.forEach(function (x) { (by[x.place] = by[x.place] || []).push(x); });
     groups = Object.keys(by).map(function (n) { return { n: n, xs: by[n].sort(function (p, q) { return q.p - p.p; }) }; }).sort(function (p, q) { return (q.xs.length - p.xs.length) || (q.xs[0].p - p.xs[0].p); });
-    $('#fcTitle').textContent = NAME[k] + ' · ' + fmt(xs.length) + (xs.length === 1 ? ' site' : ' sites') + ' in ' + fmt(groups.length) + (groups.length === 1 ? ' place' : ' places');
+    $('#fcTitle').textContent = NAME[k] + ' chance · ' + fmt(xs.length) + (xs.length === 1 ? ' site' : ' sites') + ' in ' + fmt(groups.length) + (groups.length === 1 ? ' place' : ' places');
     $('#fcGo').textContent = 'See ' + (xs.length === 1 ? 'it' : 'all ' + fmt(xs.length)) + ' on the live map ›'; $('#fcGo').style.setProperty('--c', COL[k]);
     $('#fcList').innerHTML = groups.slice(0, 6).map(function (g, gi) { var kinds = {}, sp = {}; g.xs.forEach(function (x) { kinds[x.kind] = 1; x.sp.slice(0, 2).forEach(function (q) { sp[q] = 1; }); });
       return '<li tabindex="0" role="button" data-g="' + gi + '" title="Open the live map at ' + esc(g.n) + '">' + bars(g.xs[0]) + '<div><b>' + esc(g.n) + '</b><small>' + esc(Object.keys(kinds).slice(0, 3).join(', ')) + (Object.keys(sp).length ? ' · expect ' + esc(Object.keys(sp).slice(0, 2).join(', ')) : '') + '</small></div><em>' + g.xs.length + '<small>' + (g.xs.length === 1 ? 'site' : 'sites') + '</small></em></li>'; }).join('') +
