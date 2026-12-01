@@ -22,8 +22,8 @@
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1209k">
-<link rel="stylesheet" href="assets/map.css?v=1209k">
+<link rel="stylesheet" href="assets/site.css?v=1209p">
+<link rel="stylesheet" href="assets/map.css?v=1209p">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -170,6 +170,7 @@
       <span><i class="sq" style="background:#ff5a3c"></i>over 90%</span><span><i class="sq" style="background:#ffd166"></i>50 to 90%</span><span><i class="sq" style="background:#fff"></i>10 to 50%</span><span><i class="sq" style="background:#59616a"></i>under 10%</span>
     </div>
     <div class="wm-cta">
+      <a class="wm-btn ghost" href="#brief">Morning brief</a>
       <a class="wm-btn" href="volunteer.html#join">Volunteer</a>
       <a class="wm-btn ghost" href="volunteer.html#pledge">Pledge your site</a>
       <a class="wm-btn ghost" href="https://www.giving.sg/acres" target="_blank" rel="noopener">Donate</a>
@@ -191,6 +192,26 @@
   <g id="g-rep" fill="none" stroke="#0a120d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.2c0-3.2 3-3.9 6.3-3.9s6-.9 6-3.9-2.6-3.7-5.3-3.7H9.4"/><circle cx="7.7" cy="6.7" r="1.5" fill="#0a120d" stroke="none"/></g>
   <g id="g-bug" fill="#0a120d"><ellipse cx="7.6" cy="9.4" rx="4.2" ry="3.5" transform="rotate(-22 7.6 9.4)"/><ellipse cx="16.4" cy="9.4" rx="4.2" ry="3.5" transform="rotate(22 16.4 9.4)"/><ellipse cx="8.7" cy="15.6" rx="3" ry="2.6"/><ellipse cx="15.3" cy="15.6" rx="3" ry="2.6"/><rect x="11.2" y="6.2" width="1.6" height="12.4" rx=".8"/></g>
 </defs></svg>
+
+<!-- ═════════ THE MORNING BRIEF: what matters today, written from the same data as the map ═════════ -->
+<section class="mb" id="brief">
+  <div class="wrap">
+    <article class="mb-doc">
+      <div class="mb-band">Unclassified · share it with every crew</div>
+      <header class="mb-head">
+        <div><span class="mb-eye">Morning brief</span><h2>What matters <span>on site today.</span></h2></div>
+        <div class="mb-stamp"><b id="mbDtg">------H --- --</b><span id="mbDay"></span><small id="mbAsOf">Reading the overnight data…</small></div>
+      </header>
+      <div id="mbBody"><p class="mb-bluf"><span>Bottom line</span>Reading the overnight data…</p></div>
+      <footer class="mb-foot">
+        <div class="mb-conf"><span class="hi">High confidence</span>the counts: they are records<span class="md">Moderate</span>nearness to a project: site positions are approximate<span class="lo">Low</span>absence: a quiet area may only be unwatched</div>
+        <div class="mb-acts"><button type="button" id="mbCopy">Copy for the crew chat</button><button type="button" id="mbPrint">Print for the toolbox talk</button></div>
+        <p>Written by this page from public records each time it opens: iNaturalist sightings, and public tender and planning records for the projects. No person edits it. Sightings are what people logged, not everything that is there. This is not an ACRES bulletin.</p>
+      </footer>
+      <div class="mb-band">Unclassified · share it with every crew</div>
+    </article>
+  </div>
+</section>
 
 <!-- ═════════ TWO DOORS: SITE AND COMPANY ═════════ -->
 <section class="sec" id="doors" style="padding-bottom:0">
@@ -392,7 +413,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1209k" defer></script>
-<script src="assets/map.js?v=1209k" defer></script>
+<script src="assets/site.js?v=1209p" defer></script>
+<script src="assets/brief.js?v=1209p" defer></script>
+<script src="assets/map.js?v=1209p" defer></script>
 </body>
 </html>
