@@ -1795,3 +1795,10 @@ form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;
 .fc-acts small{font-size:12px;color:rgba(255,255,255,.5);margin-left:auto}
 .fc-eye span{color:rgba(255,255,255,.6)}
 @media (max-width:760px){.fc-items{grid-template-columns:minmax(0,1fr)}.fc-acts small{margin-left:0;width:100%}}
+/* order cards on tablets and phones: one slim row each, not three tall blocks */
+@media (max-width:1000px){.fc-t{grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px 16px;border-top-width:0;border-left:6px solid var(--c)}.fc-t:hover{transform:none}
+  .fc-t b{grid-column:2;grid-row:1;font-size:19px}.fc-t u{grid-column:3;grid-row:1;margin:0;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}.fc-t em{grid-column:4;grid-row:1;font-size:38px}
+  .fc-t .fc-gl{grid-column:1;grid-row:1}.fc-t .fc-bar{grid-row:2;margin-top:2px}.fc-t small{grid-row:3}}
+@media (max-width:560px){.fc-t u{grid-column:1/-1;grid-row:3}.fc-t small{display:none}.fc-t b{font-size:21px}}
+/* the brief's dark ground runs up behind the map's rounded corners, so no white shows in the join */
+#brief.fc{margin-top:-32px;padding-top:calc(32px + clamp(44px,6vw,84px))}
