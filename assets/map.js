@@ -20,9 +20,10 @@ var SPEC=[], Q={p50:1,p90:20}, YEAR_USED=0;
 // s[7] is this week's scored forecast (assets/data/forecast.json, build_forecast.py); the yearly figure is only the fallback
 var FC=null;
 function chance(s){ return s[7]!=null? s[7] : 1-Math.exp(-(s[5]||0)/52); }
-function tend(s){ var c=chance(s); return c>=.9?3:(c>=.5?2:(c>=.1?1:0)); }
-var TCOL=['#59616a','#ffffff','#ffd166','#ff5a3c'], TLAB=['Low','Some','High','Very high'];
-function showProj(){ return !beyond&&(!explore||(F.view!=='wild'&&F.view!=='next'&&F.view!=='sea')); }
+// three orders, the same everywhere: brief (80% and up), watch (45 to 80%), routine (under 45%)
+function tend(s){ var c=chance(s); return c>=.8?3:(c>=.45?2:0); }
+var TCOL=['#59616a','#59616a','#ffd166','#ff5a3c'], TLAB=['Routine','Routine','Watch','Brief'], ORD=[0,0,1,2], ONAME=['Routine','Watch','Brief'], OCOL=['#c9d3cc','#ffd166','#ff5a3c'], OACT=['Carry on. Keep the hotline on the board.','Remind the supervisor on Monday.','Brief the crew before work starts.'];
+function showProj(){ return !beyond&&(!explore||(F.view!=='wild'&&F.view!=='next'&&F.view!=='sea'&&F.view!=='ally')); }
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var phone=function(){return innerWidth<900}, beyond=false;
 var NOW=function(){return SHOT? new Date('2026-11-30T17:05:00+08:00') : new Date();};
@@ -63,7 +64,7 @@ function refresh(){
 }
 function draw(){
   var now=RP?RP.t:NOW(), from=RP?RP.t0:now-F.win*864e5, feats=[], fresh=[], lit=RP?2.5*36e5:6*36e5;   // in a replay 'now' is the replay clock
-  shown=cur.filter(function(o){return o.d>=from && o.d<=+now+(RP?0:36e5) && (F.g==='all'||cls(o)===F.g) && (!F.ver||o.q);});
+  shown=cur.filter(function(o){return o.d>=from && o.d<=+now+(RP?0:36e5) && (F.g==='all'||cls(o)===F.g) && (!F.ver||o.q) && (!explore||F.view!=='ally'||F.who==null||whoHit(WHO[F.who],o));});
   var topIds={}; shown.filter(function(o){return F.g!=='all'||cls(o)!=='bug';}).sort(function(a,b){return b.d-a.d;}).slice(0,14).forEach(function(o){topIds[o.i]=1;});
   shown.forEach(function(o){ var c=cls(o), pr=c==='mam'?0:c==='rep'?1:c==='ave'?2:3;
     var f={type:'Feature',geometry:{type:'Point',coordinates:[o.x,o.y]},properties:{i:o.i,k:'ic-'+c,c:COL[c],w:pr<2?1:(pr===2?.8:.45),sk:pr*1e6+(now-o.d)/6e4,n:o.n,p:o.p||'',t:+o.d,g:o.g,q:o.q,top:topIds[o.i]?1:0}};
@@ -74,6 +75,7 @@ function draw(){
   if(RP) return;   // a replay only moves the sightings; the projects stay as they are
   map.getSource('proj').setData({type:'FeatureCollection',features:!showProj()?[]:sites.map(function(s,i){
     return {type:'Feature',geometry:{type:'Polygon',coordinates:square(s[0],s[1],phone()?120:70)},properties:{i:i,h:(18+(s[4]-5)*22)*[1,1,1.6,2.4][tend(s)],col:TCOL[tend(s)]}}; })});
+  if(map.getSource('ord')) map.getSource('ord').setData({type:'FeatureCollection',features:sites.map(function(s,i){ if(s[3]!=='now') return null; var o=ORD[tend(s)]; return {type:'Feature',geometry:{type:'Point',coordinates:[s[0],s[1]]},properties:{i:i,t:o,on:(F.ord==null||F.ord===o)?1:0}}; }).filter(Boolean)});
   map.getSource('clash').setData({type:'FeatureCollection',features:sites.filter(function(s){return (s[5]||0)>0;}).map(function(s){return {type:'Feature',geometry:{type:'Point',coordinates:[s[0],s[1]]},properties:{w:chance(s)}};})});
   applyView();
   inView();
@@ -98,24 +100,27 @@ function tween(el,to){ var id=el.id, from=tw[id]||0; tw[id]=to; if(SHOT||from===
   var t0=performance.now(); (function step(t){ var k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(from+(to-from)*e)); if(k<1)requestAnimationFrame(step); })(t0); }
 function applyView(){ if(!ready) return; var v=beyond?'beyond':(explore?F.view:'home'), vis=function(id,on){ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',on?'visible':'none'); };
   vis('heat',v==='home'||v==='wild'); vis('glow',v==='home'||v==='wild'); vis('clash',v==='meet'); var nx=v==='next', by=v==='beyond', se=v==='sea'; vis('dots',v!=='sites'&&!nx&&!by&&!se); vis('icons',v!=='sites'&&!nx&&!by&&!se); vis('ring',v!=='sites'&&!nx&&!by&&!se); vis('sea-h',se); vis('sea',se); vis('seaw',se); vis('spot',!by); vis('forest',nx); vis('forest-l',nx); vis('rdr-h',nx); vis('rdr',nx);
+  var od=v==='sites'; vis('proj',!od); vis('ord-h',od); vis('ord',od); vis('ord-t',od); vis('coast-l',od);
+  if(!by&&map.getLayer('sat')){ map.setPaintProperty('sat','raster-brightness-max',od?.3:.56); map.setPaintProperty('sat','raster-saturation',od?-1:-.72); }
   $('#top').setAttribute('data-view',v); }
 function placeNear(s){ var best=null, bd=900; cur.forEach(function(o){ if(!o.p||/^(Singapore|SG|Central|East|West|North|South|North[- ]?east|Central Region)$/i.test(area(o.p))) return; var d=dist(o.y,o.x,s[1],s[0]); if(d<bd){ bd=d; best=o; } }); return best?' near '+esc(area(best.p)):''; }
-function topList(b){ var el=$('#xTop'); if(F.view==='next'){ return nextList(b,el); } if(F.view==='sea'){ return seaList(el); } if(F.view!=='meet'){ el.innerHTML=''; return; }
-  var c=[], out=[]; sites.forEach(function(s,i){ if((s[5]||0)>0&&b.contains([s[0],s[1]])) c.push(i); });
-  c.sort(function(p,q){return sites[q][5]-sites[p][5];});
+function topList(b){ var el=$('#xTop'); if(F.view==='ally'){ return allyList(el); } if(F.view==='next'){ return nextList(b,el); } if(F.view==='sea'){ return seaList(el); } if(F.view!=='meet'&&F.view!=='sites'){ el.innerHTML=''; return; }
+  var c=[], out=[], od=F.view==='sites'; sites.forEach(function(s,i){ if(od? (s[3]==='now'&&(F.ord==null||ORD[tend(s)]===F.ord)&&b.contains([s[0],s[1]])) : ((s[5]||0)>0&&b.contains([s[0],s[1]]))) c.push(i); });
+  c.sort(function(p,q){return (chance(sites[q])-chance(sites[p]))||(sites[q][5]-sites[p][5]);});
   for(var k=0;k<c.length&&out.length<5;k++){ var s=sites[c[k]]; if(out.some(function(o){return dist(s[1],s[0],sites[o][1],sites[o][0])<600;})) continue; out.push(c[k]); }
-  el.innerHTML=out.length?'<b class="th">Highest chance in view</b>'+out.map(function(ix,r){ var s=sites[ix], names=(s[6]||[]).slice(0,2).map(function(k){return SPEC[k];}).filter(Boolean);
+  el.innerHTML=out.length?'<b class="th">'+(od&&F.ord!=null?ONAME[F.ord]+' first, in view':'Highest chance in view')+'</b>'+out.map(function(ix,r){ var s=sites[ix], names=(s[6]||[]).slice(0,2).map(function(k){return SPEC[k];}).filter(Boolean);
     return '<button data-i="'+ix+'"><span class="rk">'+(r+1)+'</span><span><b>'+Math.round(chance(s)*100)+(FC?'% this week':'% of weeks')+'</b> · '+(SECTOR[s[2]]||'Building')+' project'+placeNear(s)+'<small>'+fmt(s[5])+' sightings a year'+(names.length?' · '+names.map(esc).join(', '):'')+'</small></span></button>'; }).join('')
     :'<b class="th">'+(YEAR_USED?'No rated projects in view':'Site ratings are still being built')+'</b>';
 }
 function inView(){
   if(!ready||!explore) return; var b=map.getBounds(), sp={}, n=0, np=0, nh=0;
   shown.forEach(function(o){ if(b.contains([o.x,o.y])){ n++; sp[o.n]=1; } });
-  sites.forEach(function(s){ if(b.contains([s[0],s[1]])){ np++; if(tend(s)>=2) nh++; } });
-  var KEY='<span class="key"><span><i style="background:#ff5a3c"></i>over 90%</span><span><i style="background:#ffd166"></i>50 to 90%</span><span><i style="background:#fff"></i>10 to 50%</span><span><i style="background:#59616a"></i>under 10%</span></span>';
-  var T={meet:'<b>Where wildlife and building sites meet.</b> The brighter the glow, the more animals are logged right beside a project.<small><b>'+fmt(nh)+'</b> of '+fmt(np)+' projects in view are more likely than not to have wildlife logged nearby this week. Each tile shows its chance:</small>'+KEY,
+  var no=[0,0,0]; sites.forEach(function(s){ if(b.contains([s[0],s[1]])){ np++; if(tend(s)>=2) nh++; if(s[3]==='now') no[ORD[tend(s)]]++; } });
+  var KEY='<span class="key"><span><i style="background:#ff5a3c"></i>Brief</span><span><i style="background:#ffd166"></i>Watch</span><span><i style="background:#59616a"></i>Routine</span></span>';
+  var T={meet:'<b>Where wildlife and building sites meet.</b> The brighter the glow, the more animals are logged right beside a project.<small><b>'+fmt(nh)+'</b> of '+fmt(np)+' projects in view are on this week’s brief or watch list. Each tile shows its order:</small>'+KEY,
     wild:'<b>'+fmt(n)+'</b> animal sightings · <b>'+fmt(Object.keys(sp).length)+'</b> species in view.<small>Logged by the public in the last 7 days. Pick a group above, or click any animal.</small>',
-    sites:'<b>'+fmt(np)+'</b> building projects in view.<small>From public tender and planning records, shown without names. Each tile shows its weekly chance of wildlife nearby:</small>'+KEY};
+    sites:'<b>This week’s orders.</b> Every project under way'+(FC?', forecast for '+FC.w:'')+'.<span class="ordb">'+[2,1,0].map(function(k){ return '<button type="button" data-ord="'+k+'" aria-pressed="'+(F.ord===k)+'" style="--c:'+OCOL[k]+'"><i class="o'+k+'"></i>'+ONAME[k]+'<b>'+fmt(no[k])+'</b></button>'; }).join('')+'</span><small>'+(F.ord==null?'Tap an order to show only those sites. Tap a site for its forecast.':OACT[F.ord])+' <a href="#forecast">How the forecast scores ›</a></small>'};
+  T.ally='<b>Who else works for the wild.</b> ACRES and fourteen others that NParks and ACRES themselves name.<small>Four have a door: they are the pins. The rest work on an animal: tap one and the map shows where it was logged this week.</small>';
   T.next=nextText(b);
   T.sea='<b>The sea.</b> Sea animals logged in Singapore’s waters, with the marine works beside them.<small>Three years of public records, not the last 7 days. Orange: otters and turtles. Blue: fish. Green: crabs, clams and corals. White rings: marine works. Click a dot or a ring.</small>';
   $('#inview').innerHTML=T[F.view]; topList(b);
@@ -190,6 +195,14 @@ map.on('style.load',function(){
   map.addLayer({id:'dots',type:'circle',source:'obs',paint:{'circle-color':['get','c'],'circle-opacity':['interpolate',['linear'],['zoom'],10.5,.35,12,.9],'circle-radius':['interpolate',['linear'],['zoom'],9,1.2,12,2.6,15,4],'circle-stroke-color':'rgba(5,9,10,.85)','circle-stroke-width':1}});
   map.addLayer({id:'ring',type:'circle',source:'fresh',paint:{'circle-color':'rgba(0,0,0,0)','circle-stroke-color':['get','c'],'circle-stroke-width':1.6,'circle-radius':SHOT?18:8,'circle-stroke-opacity':SHOT?.5:.9}});
   map.addLayer({id:'spot',type:'circle',source:'spot',paint:{'circle-color':'rgba(255,255,255,.14)','circle-stroke-color':'#fff','circle-stroke-width':2,'circle-radius':22}});
+  /* this week's orders: the glowing coastline and the three glyphs of the 'sites' view */
+  map.addSource('ord',{type:'geojson',data:FC}); map.addSource('coast',{type:'geojson',data:FC});
+  map.addLayer({id:'coast-l',type:'line',source:'coast',layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#9be8a4','line-width':1.6,'line-opacity':.85,'line-blur':.6}});
+  map.addLayer({id:'ord-h',type:'circle',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none'},paint:{'circle-color':'#ff5a3c','circle-radius':14,'circle-blur':.6,'circle-opacity':['*',.3,['get','on']]}});
+  map.addLayer({id:'ord',type:'circle',source:'ord',filter:['<',['get','t'],2],layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,['match',['get','t'],1,4.2,2],15,['match',['get','t'],1,9,5]],'circle-color':['match',['get','t'],1,'#ffd166','#c9d3cc'],'circle-stroke-color':'#0b0f0d','circle-stroke-width':1,'circle-opacity':['case',['==',['get','on'],1],1,.18],'circle-stroke-opacity':['case',['==',['get','on'],1],1,.18]}});
+  (function(){ var c=document.createElement('canvas'); c.width=c.height=48; var x=c.getContext('2d'); x.beginPath(); x.moveTo(24,5); x.lineTo(44,41); x.lineTo(4,41); x.closePath(); x.fillStyle='#ff5a3c'; x.fill(); x.lineWidth=4; x.strokeStyle='#0b0f0d'; x.lineJoin='round'; x.stroke(); map.addImage('tri',x.getImageData(0,0,48,48),{pixelRatio:2}); })();
+  map.addLayer({id:'ord-t',type:'symbol',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none','icon-image':'tri','icon-size':['interpolate',['linear'],['zoom'],10,.8,15,1.6],'icon-allow-overlap':true},paint:{'icon-opacity':['case',['==',['get','on'],1],1,.25]}});
+  fetch('assets/data/coast.json').then(function(r){return r.json();}).then(function(c){ map.getSource('coast').setData({type:'FeatureCollection',features:c.rings.map(function(r){return {type:'Feature',geometry:{type:'LineString',coordinates:r},properties:{}};})}); }).catch(function(){});
   var left=4; ['mam','ave','rep','bug'].forEach(function(c){ badge(c,function(){ if(--left) return;
     map.addLayer({id:'icons',type:'symbol',source:'obs',filter:['any',['==',['get','top'],1],['>=',['zoom'],12]],layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],9,.62,12,.7,15,.95],'icon-padding':['interpolate',['linear'],['zoom'],12,14,15,3],'symbol-sort-key':['get','sk'],'icon-allow-overlap':false}},'ring'); applyView(); }); });
   var el=document.createElement('div'); el.className='pin'; el.innerHTML='<div class="lab">ACRES Wildlife Rescue Centre<small>91 Jalan Lekar · where they are taken</small></div><div class="stem"></div><div class="dot"></div>';
@@ -197,11 +210,17 @@ map.on('style.load',function(){
   ALLY.forEach(function(a){ if(a.own) return; var e=document.createElement('button'); e.type='button'; e.className='pin ally'; e.setAttribute('aria-label',a.n+', '+a.a);
     e.innerHTML='<div class="lab">'+a.s+'</div><div class="stem"></div><div class="dot"></div>'; e.addEventListener('click',function(ev){ ev.stopPropagation(); showAlly(a.k); });
     new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(a.ll).addTo(map); });
+  window.BEV_SITE=function(i){ if(!ready||!sites[i]) return; if(beyond) leaveBeyond(true); $('#top').scrollIntoView({behavior:RM?'auto':'smooth'}); if(explore&&F.view!=='meet'&&F.view!=='sites'){ var vb=$('[data-view=meet]'); if(vb) vb.click(); } popProj(i); if(!SHOT) map.easeTo({center:[sites[i][0],sites[i][1]],zoom:Math.max(map.getZoom(),13.2),offset:[0,phone()?40:150],duration:900}); };
+  window.BEV_VIEW=function(v,ord,ll){ if(!ready) return; if(beyond) leaveBeyond(true); $('#top').scrollIntoView({behavior:RM?'auto':'smooth'}); if(!explore) enter(true); if(pop) pop.remove(); if(v==='next') loadRadar();
+    F.view=v; F.ord=(ord==null?null:ord); F.who=null; press('#fView','view',v); draw(); map.easeTo(ll?{center:ll,zoom:13.4,duration:1100}:{center:[103.82,1.352],zoom:phone()?10.2:11.2,duration:1100}); setTimeout(inView,1200); inView(); };
+  $('#xTop').addEventListener('click',function(e){ var w=e.target.closest('button[data-who]'), a=e.target.closest('button[data-ally]'); if(a){ showAlly(a.getAttribute('data-ally')); return; } if(!w) return; var k=+w.getAttribute('data-who'); F.who=(F.who===k?null:k); if(pop) pop.remove(); draw(); inView(); });
+  $('#inview').addEventListener('click',function(e){ var b=e.target.closest('[data-ord]'); if(!b) return; var k=+b.getAttribute('data-ord'); F.ord=(F.ord===k?null:k); draw(); inView(); });
+  window.BEV_GOTO=function(ll){ if(!ready) return; if(beyond) leaveBeyond(true); $('#top').scrollIntoView({behavior:RM?'auto':'smooth'}); if(!explore) enter(true); if(pop) pop.remove(); map.easeTo({center:ll,zoom:13.4,pitch:50,duration:1100}); };
   $$('[data-ally]').forEach(function(b){ b.addEventListener('click',function(){ $('#top').scrollIntoView({behavior:RM?'auto':'smooth'}); showAlly(b.getAttribute('data-ally')); }); });
   ready=true; draw(); card();
   if(!SHOT){
     var t0=performance.now();
-    (function pulse(t){ var k=((t-t0)%2200)/2200; map.setPaintProperty('ring','circle-radius',8+k*18); map.setPaintProperty('ring','circle-stroke-opacity',.9*(1-k)); requestAnimationFrame(pulse); })(t0);
+    (function pulse(t){ var k=((t-t0)%2200)/2200; map.setPaintProperty('ring','circle-radius',8+k*18); map.setPaintProperty('ring','circle-stroke-opacity',.9*(1-k)); if(explore&&F.view==='sites'&&map.getLayer('ord-h')) map.setPaintProperty('ord-h','circle-radius',11+Math.sin(k*6.283)*4+4); requestAnimationFrame(pulse); })(t0);
     ['mousedown','touchstart','wheel'].forEach(function(e){map.getCanvas().addEventListener(e,function(){spin=false;},{passive:true});});
     (function drift(){ if(spin&&!RM&&!explore&&!document.hidden) map.setBearing(map.getBearing()+.012); requestAnimationFrame(drift); })();
     setInterval(function(){ if(!pop||!pop.isOpen()) card(); },5200);
@@ -254,6 +273,14 @@ var WHO=[
   [0,{Rep:1},'Reptile Working Group','On NParks’ list of wildlife working groups.',WG_LIST],
   [0,{Rep:1,Amp:1},'Herpetological Society of Singapore','Enthusiasts who build public respect for Singapore’s reptiles and amphibians.','https://herpsocsg.com/']
 ];
+function whoHit(w,o){ return w[0]? w[0].test(o.n) : !!w[1][o.g]; }
+var WHO2=[['Roadkill Working Group','Animals killed on roads. On NParks’ list of wildlife working groups.',WG_LIST],['Our Wild Neighbours','Living beside wildlife. Core committee: Mandai Nature, ACRES, NParks and the Otter Working Group.','https://www.ourwildneighbours.sg/'],['Jane Goodall Institute (Singapore)','The local chapter of the organisation founded by Dr Jane Goodall.','https://janegoodall.org.sg/']];
+function allyList(el){ var from=NOW()-F.win*864e5, wk=cur.filter(function(o){return o.d>=from;});
+  el.innerHTML='<b class="th">With a door · tap to fly there</b><span class="allyp">'+ALLY.map(function(a){return '<button type="button" data-ally="'+a.k+'">'+a.s+'</button>';}).join('')+'</span>'+
+    '<b class="th">On an animal · tap to see it on the map</b>'+WHO.map(function(w,i){ var n=wk.filter(function(o){return whoHit(w,o);}).length, on=F.who===i;
+      return '<button type="button" data-who="'+i+'" aria-pressed="'+on+'"><span class="rk n">'+fmt(n)+'</span><span><b>'+w[2]+'</b><small>'+w[3]+'</small></span></button>'+(on?'<a class="allyl one" href="'+w[4]+'" target="_blank" rel="noopener">Open their page ›</a>':''); }).join('')+
+    '<b class="th">Everywhere</b>'+WHO2.map(function(w){return '<a class="allyl" href="'+w[2]+'" target="_blank" rel="noopener"><b>'+w[0]+' ›</b><small>'+w[1]+'</small></a>';}).join('')+
+    '<small class="allyn">The number is sightings on the map this week. A zero can mean hidden: threatened animals are kept off the map. Names and members as NParks and ACRES publish them, read 2 Dec 2026. None is a partner of this site.</small>'; }
 function whoBlock(p){ var hit=WHO.filter(function(w){ return w[0]? w[0].test(p.n) : !!w[1][p.g]; }); if(!hit.length) return '';
   return '<div class="site who"><small>Who else works on this animal</small>'+hit.map(function(w){ return '<span><a href="'+w[4]+'" target="_blank" rel="noopener">'+w[2]+' ›</a> '+w[3]+'</span>'; }).join('')+'</div>'; }
 function allyHtml(a){ return '<div class="pp"><div class="tx"><small>'+(a.own?'Where they are taken':'Also works for wildlife')+'</small><b>'+esc(a.n)+'</b><span>'+esc(a.a)+'</span><span>'+esc(a.d)+'</span>'+
@@ -277,7 +304,7 @@ function popProj(i){
   var s=sites[i], from=NOW()-F.win*864e5, near=cur.filter(function(o){return o.d>=from&&dist(o.y,o.x,s[1],s[0])<=500;}), t=tend(s);
   var names=(s[6]||[]).map(function(k){return SPEC[k];}).filter(Boolean);
   show([s[0],s[1]],'<div class="pp"><div class="tx"><small>'+(SECTOR[s[2]]||'Building')+' project · '+(STAGE[s[3]]||'planned')+'</small>'+
-    '<b>'+TLAB[t]+' chance of meeting wildlife</b><span class="tbar t'+t+'"><i></i><i></i><i></i><i></i></span>'+
+    '<b>'+TLAB[t]+' this week</b><span class="tbar t'+t+'"><i></i><i></i><i></i><i></i></span>'+
     (FC?'<span>Forecast for '+FC.w+': a '+Math.round(chance(s)*100)+'% chance that someone logs a mammal or reptile within 500 m of this project. <a href="#forecast" style="margin:0;display:inline;font-size:inherit">How the forecast scores ›</a></span>':'<span>In about '+Math.round(chance(s)*100)+'% of weeks, someone logs a mammal or reptile within 500 m of this project.</span>')+
     '<span>'+fmt(s[5]||0)+' mammal, reptile and amphibian sightings within 500 m in the past year. '+near.length+' animals of all kinds in the '+(F.win===1?'last 24 hours':'last 7 days')+'.</span>'+
     (names.length?'<span>Most logged here: '+names.map(esc).join(', ')+'.</span>':'')+
@@ -292,10 +319,11 @@ map.on('click',function(e){ if(!ready) return; var tg=e.originalEvent&&e.origina
   if(explore&&F.view==='next'){ var q=map.getLayer('rdr')&&map.queryRenderedFeatures(box,{layers:['rdr']})[0]; if(q) popRdr(q.properties.i); return; }
   var f=map.queryRenderedFeatures(box,{layers:L})[0];
   if(f) return popObs(f.properties,f.geometry.coordinates.slice());
+  if(explore&&F.view==='sites'){ var oq=map.getLayer('ord')&&map.queryRenderedFeatures(box,{layers:['ord-t','ord']})[0]; if(oq) popProj(oq.properties.i); return; }
   var g=map.queryRenderedFeatures(e.point,{layers:['proj']})[0];
   if(g) return popProj(g.properties.i);
 });
-map.on('mousemove',function(e){ if(!ready) return; var L=['dots','proj'].concat(map.getLayer('icons')?['icons']:[]);
+map.on('mousemove',function(e){ if(!ready) return; var L=['dots','proj'].concat(map.getLayer('icons')?['icons']:[]).concat(map.getLayer('ord')?['ord','ord-t']:[]);
   map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:L}).length?'pointer':''; });
 
 /* ── explore mode ── */
@@ -306,7 +334,7 @@ function enter(quiet){
 }
 function leave(){
   replayStop(); if(beyond) leaveBeyond(true); closeDrawer(); tourEnd(); explore=false; document.body.classList.remove('explore'); map.scrollZoom.disable(); if(pop) pop.remove(); map.resize();
-  F.g='all'; F.view='meet'; press('#fGroup','g','all'); press('#fView','view','meet'); draw();
+  F.g='all'; F.view='meet'; F.ord=null; F.who=null; press('#fGroup','g','all'); press('#fView','view','meet'); draw();
   map.easeTo(Object.assign({duration:SHOT?0:1400},HOME())); spin=true;
 }
 function press(sel,key,val){ $$(sel+' button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset[key]===val);}); }
@@ -605,7 +633,7 @@ $('#xLoc').addEventListener('click',function(){ var b=this; if(!navigator.geoloc
   }, function(){ b.textContent='Location not available'; }, {timeout:10000}); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&explore) leave(); });
 $$('#fGroup button').forEach(function(b){b.addEventListener('click',function(){F.g=b.dataset.g;press('#fGroup','g',F.g);draw();});});
-$$('#fView button').forEach(function(b){b.addEventListener('click',function(){F.view=b.dataset.view;press('#fView','view',F.view);if(pop)pop.remove();draw();});});
+$$('#fView button').forEach(function(b){b.addEventListener('click',function(){F.view=b.dataset.view;F.ord=null;F.who=null;press('#fView','view',F.view);if(pop)pop.remove();draw();});});
 $('#xTop').addEventListener('click',function(e){ var b=e.target.closest('button[data-i]'); if(!b) return; var i=+b.dataset.i; map.jumpTo({center:[sites[i][0],sites[i][1]],zoom:Math.max(map.getZoom(),14.4)}); popProj(i); });
 $$('#fPlace button').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p.split(',');map.flyTo({center:[+p[0],+p[1]],zoom:+p[2]-(phone()?.6:0),pitch:52,bearing:-10,speed:.8,curve:1.5});});});
 

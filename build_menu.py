@@ -9,7 +9,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CARET = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 TOP = [("index.html", "Live map"), ("why.html", "Why ACRES"), None, ("index.html#report", "Rescue, or not?"), ("give.html", "Corporate programme"), "shop"]
 SHOP = [("shop.html", "La Galerie"), ("unwrapped.html", "Street Unwrapped"), ("angbao.html", "Wild Ang Bao"), ("square.html", "My grandfather's square"), ("kids.html", "Little Towkays"), ("wayhome.html", "Ticket Home"), ("auction.html", "Auction Night"), ("sitewear.html", "Built Different"), ("game.html", "Wild Neighbours GO")]
-SUB = [("volunteer.html", "What your trade can do"), ("impact.html", "Effective altruism"), ("heroes.html", "Site heroes"), ("insights.html", "What the data says"), ("election.html", "Wild Neighbour of the Year (demo)"), ("company.html", "For your director")]
+SUB = [("volunteer.html", "What your trade can do"), ("heroes.html", "Site heroes"), ("insights.html", "What the data says"), ("election.html", "Wild Neighbour of the Year (demo)"), ("company.html", "For your director")]
 # Each shop wears its own small logo in the Shopres menu: (class, lettering). The styles are in site.css (.sm-...).
 LOGO = {"shop.html": ("gal", "La Galerie"), "unwrapped.html": ("uw", "Street <b>Unwrapped</b>"), "angbao.html": ("ab", "Wild <b>Ang Bao</b>"), "square.html": ("sq", "My grandfather's <b>square</b>"), "kids.html": ("kid", "Little <b>Towkays</b>"),
         "wayhome.html": ("home", "Ticket <b>Home</b>"), "auction.html": ("auc", "Auction Night"), "sitewear.html": ("blt", "Built <b>Different</b>"), "game.html": ("go", "Wild Neighbours <b>GO</b>")}
@@ -64,7 +64,7 @@ for f in sorted(glob.glob("*.html")):
     s = open(f, encoding="utf-8").read()
     s2, k = re.subn(r'<ul id="menu">.*?</ul>\s*(?=<button class="menu-btn")', lambda m: menu(f), s, count=1, flags=re.S)
     if ver:
-        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market|sitewear|unwrap|optout|angbao|brief|watch|forecast)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
+        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market|sitewear|unwrap|optout|angbao|brief|forecast)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
     s2 = re.sub(r'<link href="https://fonts.googleapis.com/[^"]*" rel="stylesheet"><!-- sm-face -->\n', "", s2)
     add = "".join(tag + chr(10) for key, tag in FACES if ("family=" + key) not in s2)
     s2 = s2.replace('<link rel="stylesheet" href="assets/site.css', add + '<link rel="stylesheet" href="assets/site.css', 1)

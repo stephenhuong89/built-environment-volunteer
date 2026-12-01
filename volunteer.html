@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1210c">
+<link rel="stylesheet" href="assets/site.css?v=1210k">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -37,7 +37,6 @@
     <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
         <li><a href="volunteer.html" aria-current="page">What your trade can do</a></li>
-        <li><a href="impact.html">Effective altruism</a></li>
         <li><a href="heroes.html">Site heroes</a></li>
         <li><a href="insights.html">What the data says</a></li>
         <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
@@ -109,6 +108,65 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═════════ WHY YOUR HOUR COUNTS FOR MORE (the effective-altruism argument, made once, here) ═════════ -->
+<section class="sec ea" id="worth" style="padding-top:0">
+  <div class="wrap">
+    <div class="pw rv">
+      <span class="eyebrow">Most good per hour</span>
+      <h2>Willing hands matter. <span class="grad">Licensed hands unlock what they cannot.</span></h2>
+    </div>
+    <div class="two">
+      <div class="side rv">
+        <div class="ph bg-dig"><span>Corporate volunteers at ACRES. Photo: ACRES</span></div>
+        <div class="tx">
+          <h3>A willing pair of hands</h3>
+          <dl>
+            <div><dt>Brings</dt><dd>Time and goodwill. In a corporate half-day, <b>1.5 hours of site work</b>: housekeeping, gardening, setting up enclosures.</dd></div>
+            <div><dt>At scale</dt><dd>A team of 20 gives <b>30 person-hours</b>, and their company pays ACRES <b>$3,000</b> for the programme.</dd></div>
+            <div><dt>Limit</dt><dd>Cannot sign a submission, run lifting gear or do licensed work, whatever the headcount.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="vs" aria-hidden="true">+</div>
+      <div class="side pro rv" style="--d:.08s">
+        <div class="ph bg-works" style="background-position:50% 55%"><span>Works at the ACRES sanctuary. Photo: ACRES</span></div>
+        <div class="tx">
+          <h3>The same hands, with a licence</h3>
+          <dl>
+            <div><dt>Brings</dt><dd>What ACRES would otherwise have to buy from our industry: <b>endorsement, inspection, licensed works, machinery.</b></dd></div>
+            <div><dt>At scale</dt><dd><b>One of us, one day a month, does the work of 15 to 25 volunteers</b> that day. <span class="tag c">CVC estimate</span></dd></div>
+            <div><dt>Limit</dt><dd>None that more volunteers can fix. Which is exactly why it matters.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="two-foot rv"><b>Both are needed, side by side.</b> ACRES logged 53,273 volunteer hours in three years, and every one counted. Skilled volunteers do not replace that. They unlock what it cannot reach.</p>
+
+    <div class="calc rv" id="calc">
+      <div>
+        <h3>Work out your own.</h3>
+        <p class="sub">Tell us what you could spare. We will show what it is worth in ordinary volunteer terms.</p>
+        <div class="seg" role="group" aria-label="I am">
+          <button type="button" data-who="eng" aria-pressed="true">Engineer</button>
+          <button type="button" data-who="con" aria-pressed="false">Contractor</button>
+        </div>
+        <div class="ctl"><label for="cDays"><span>Days a month</span><b id="vDays">1</b></label><input type="range" id="cDays" min="1" max="4" step="1" value="1"></div>
+        <div class="ctl" id="crewCtl"><label for="cCrew"><span>Skilled people you bring</span><b id="vCrew">1</b></label><input type="range" id="cCrew" min="1" max="10" step="1" value="1"></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="big"><span id="rVol">15 to 25</span><small id="rVolL">volunteers' worth of work, every month</small></div>
+        <div class="ppl on" id="rPpl" aria-hidden="true"></div>
+        <div class="row">
+          <div><b id="rHrs">1,440 to 2,400</b><span>volunteer-hours a year</span></div>
+          <div><b id="rPct">8% to 14%</b><span>of ACRES' average monthly volunteer hours</span></div>
+        </div>
+        <p class="note" id="rNote"><b>CVC estimate.</b> One skilled day is taken as 15 to 25 volunteer-days (our own ratio), at 8 hours a day, against ACRES' average of 1,480 volunteer hours a month. A signature is not counted here, because nothing converts to it.</p>
+      </div>
+    </div>
+    <p class="note rv" style="margin-top:14px;text-align:center"><b>Read this as an argument, not an audit.</b> The comparisons marked “CVC estimate” are CVC Engineers' own, combined with ACRES' published figures where shown. ACRES has not measured them.</p>
   </div>
 </section>
 
@@ -372,6 +430,6 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1210c" defer></script>
+<script src="assets/site.js?v=1210k" defer></script>
 </body>
 </html>

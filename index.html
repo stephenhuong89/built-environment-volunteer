@@ -22,8 +22,8 @@
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1210c">
-<link rel="stylesheet" href="assets/map.css?v=1210c">
+<link rel="stylesheet" href="assets/site.css?v=1210k">
+<link rel="stylesheet" href="assets/map.css?v=1210k">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -40,7 +40,6 @@
     <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
         <li><a href="volunteer.html">What your trade can do</a></li>
-        <li><a href="impact.html">Effective altruism</a></li>
         <li><a href="heroes.html">Site heroes</a></li>
         <li><a href="insights.html">What the data says</a></li>
         <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
@@ -79,7 +78,7 @@
     <span class="hide">iNaturalist checked <b id="chk">--:--</b></span>
     <span class="hide">Next check in <b id="nxt">--:--</b></span>
     <span class="hide"><b id="nAll">0</b> animal sightings on the map</span>
-    <a class="wm-wl" id="wlChip" href="#watch" hidden>Watch level 1 · <b id="wlChipN">0</b> sites</a>
+    <button type="button" class="wm-wl" id="wlChip" hidden>▲ <b id="wlChipN">0</b> crews to brief this week ›</button>
   </div>
   <div class="wm-ticker" aria-hidden="true"><div id="ticker"></div></div>
 
@@ -89,9 +88,10 @@
       <div class="wm-glass wm-seg" id="fView" role="group" aria-label="Show">
         <button data-view="meet" aria-pressed="true">Where they meet</button>
         <button data-view="wild" aria-pressed="false">Wildlife</button>
-        <button data-view="sites" aria-pressed="false">Building sites</button>
+        <button data-view="sites" aria-pressed="false">This week&rsquo;s orders</button>
         <button data-view="next" aria-pressed="false">Next to start</button>
         <button data-view="sea" aria-pressed="false">The sea</button>
+        <button data-view="ally" aria-pressed="false">Allies</button>
       </div>
       <button class="wm-glass wm-back" id="xLoc">◎ Near me</button>
       <button class="wm-glass wm-back" id="xReplay" aria-pressed="false">▶ Replay the week</button>
@@ -159,7 +159,7 @@
       <div><b id="sDay">0</b><span>in the last 24 hours</span></div>
       <div><b id="sSp">0</b><span>species this week</span></div>
       <div><b class="hi" id="sNear">0</b><span>birds, reptiles, mammals and frogs logged within 200 m of a building project</span></div>
-      <div><b class="hi" id="sSites">0</b><span>projects more likely than not to have a mammal or reptile logged within 500 m this week</span></div>
+      <div><b class="hi" id="sSites">0</b><span>projects on this week&rsquo;s brief or watch list</span></div>
     </div>
     <div class="wm-legend">
       <span><i class="heat"></i>More animals logged</span>
@@ -167,8 +167,8 @@
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6cc5ff" stroke="#fff" stroke-width="1.6"/><use href="#g-ave" transform="translate(4.2 4.2) scale(.65)"/></svg>Birds</span>
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f58fc4" stroke="#fff" stroke-width="1.6"/><use href="#g-rep" transform="translate(4.2 4.2) scale(.65)"/></svg>Reptiles</span>
       <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3ddbb0" stroke="#fff" stroke-width="1.6"/><use href="#g-bug" transform="translate(4.2 4.2) scale(.65)"/></svg>Insects and others</span>
-      <span>Building projects, by weekly chance of wildlife nearby:</span>
-      <span><i class="sq" style="background:#ff5a3c"></i>over 90%</span><span><i class="sq" style="background:#ffd166"></i>50 to 90%</span><span><i class="sq" style="background:#fff"></i>10 to 50%</span><span><i class="sq" style="background:#59616a"></i>under 10%</span>
+      <span>Building projects this week:</span>
+      <span><i class="sq" style="background:#ff5a3c"></i>Brief</span><span><i class="sq" style="background:#ffd166"></i>Watch</span><span><i class="sq" style="background:#59616a"></i>Routine</span>
     </div>
     <div class="wm-cta">
       <a class="wm-btn ghost" href="#brief">Morning brief</a>
@@ -194,53 +194,28 @@
   <g id="g-bug" fill="#0a120d"><ellipse cx="7.6" cy="9.4" rx="4.2" ry="3.5" transform="rotate(-22 7.6 9.4)"/><ellipse cx="16.4" cy="9.4" rx="4.2" ry="3.5" transform="rotate(22 16.4 9.4)"/><ellipse cx="8.7" cy="15.6" rx="3" ry="2.6"/><ellipse cx="15.3" cy="15.6" rx="3" ry="2.6"/><rect x="11.2" y="6.2" width="1.6" height="12.4" rx=".8"/></g>
 </defs></svg>
 
-<!-- ═════════ THE MORNING BRIEF: what matters today, written from the same data as the map ═════════ -->
-<section class="mb" id="brief">
-  <div class="wrap">
-    <article class="mb-doc">
-      <div class="mb-band">Unclassified · share it with every crew</div>
-      <header class="mb-head">
-        <div><span class="mb-eye">Morning brief</span><h2>What matters <span>on site today.</span></h2></div>
-        <div class="mb-stamp"><b id="mbDtg">------H --- --</b><span id="mbDay"></span><small id="mbAsOf">Reading the overnight data…</small></div>
-      </header>
-      <div id="mbBody"><p class="mb-bluf"><span>Bottom line</span>Reading the overnight data…</p></div>
-      <footer class="mb-foot">
-        <div class="mb-conf"><span class="hi">High confidence</span>the counts: they are records<span class="md">Moderate</span>nearness to a project: site positions are approximate<span class="lo">Low</span>absence: a quiet area may only be unwatched</div>
-        <div class="mb-acts"><button type="button" id="mbCopy">Copy for the crew chat</button><button type="button" id="mbPrint">Print for the toolbox talk</button></div>
-        <p>Written by this page from public records each time it opens: iNaturalist sightings, and public tender and planning records for the projects. No person edits it. Sightings are what people logged, not everything that is there. This is not an ACRES bulletin.</p>
-      </footer>
-      <div class="mb-band">Unclassified · share it with every crew</div>
-    </article>
-  </div>
-</section>
-
-<!-- ═════════ THE FORECAST AND ITS SCORECARD: one chance per site for the week ahead, marked in public ═════════ -->
-<section class="fc" id="forecast">
+<!-- ═════════ THE MORNING BRIEF: the week's orders (they drive the live map above), what was seen today, and the forecast's scorecard ═════════ -->
+<section class="fc" id="brief">
   <div class="wrap">
     <div class="fc-head">
-      <div><span class="fc-eye">Sitrep · week-ahead forecast</span><h2><span id="fcHead">0</span> crews to brief <span class="g">this week.</span></h2>
-        <p>Every project under way, graded for the next seven days. Three orders, one map. Issued before the week opens and marked in public when it closes.</p></div>
+      <div><span class="fc-eye">Morning brief · <span id="mbDay"></span></span><h2><span id="fcHead">0</span> <span id="fcHeadA">crews to brief</span> <span class="g" id="fcHeadB">this week.</span></h2></div>
       <p class="fc-stamp" id="fcStamp"></p>
     </div>
-    <div class="fc-room">
-      <div class="fc-theatre">
-        <canvas id="fcMap" role="img" aria-label="Map of Singapore. Each project under way is drawn as a red triangle (brief), an amber dot (watch) or a small grey square (routine)."></canvas>
-        <div class="fc-tip" id="fcTip" hidden></div>
-        <span class="fc-corner fc-tl">Theatre · Singapore</span>
-        <span class="fc-corner fc-tr">Point at a site</span>
-        <span class="fc-corner fc-bl"><i class="fc-k2"></i>Brief<i class="fc-k1"></i>Watch<i class="fc-k0"></i>Routine</span>
-        <span class="fc-corner fc-br"><i id="fcScale"></i>5 km</span>
-      </div>
-      <div class="fc-orders">
-        <div class="fc-tiers" id="fcTiers" role="group" aria-label="Orders for the week"></div>
-        <div class="fc-stripbox"><div class="fc-strip" id="fcStrip" role="img"></div><p><span>Almost no chance</span><span>Almost certain</span></p></div>
-      </div>
+    <div class="fc-top">
+      <div class="fc-hz" id="fcHz" role="tablist" aria-label="Which sites"></div>
+      <div class="fc-wx" id="fcWx" hidden></div>
     </div>
+    <div class="fc-tiers" id="fcTiers" role="group" aria-label="The three orders"></div>
+    <div class="fc-panel">
+      <div class="fc-ph"><h3 id="fcTitle">Brief</h3><button type="button" class="fc-go" id="fcGo">See them on the live map ›</button></div>
+      <ol class="fc-list" id="fcList"></ol>
+    </div>
+    <div id="mbBody" class="fc-seenbox"></div>
+    <div class="fc-acts"><button type="button" id="mbCopy">Copy for the crew chat</button><button type="button" id="mbPrint">Print for the toolbox talk</button><small id="mbAsOf"></small></div>
 
-    <div class="fc-panel"><h3 id="fcTitle">Brief</h3><ol class="fc-list" id="fcList"></ol></div>
-
-    <div class="fc-trusthead"><span class="fc-eye">The scorecard</span><h3>Can you trust it? <span id="fcTest"></span></h3></div>
+    <div class="fc-trusthead" id="forecast"><span class="fc-eye">The scorecard</span><h3>Can you trust it? <span id="fcTest"></span></h3></div>
     <div class="fc-trust">
+      <div class="fc-tt" id="fcTT" hidden></div>
       <div class="fc-card">
         <h4>The headline word</h4>
         <div class="fc-gauge" id="fcGauge"></div>
@@ -256,74 +231,23 @@
         <h4>The 20 sites it named, week by week</h4>
         <div class="fc-hit" id="fcHit" role="img" aria-label="One column per test week; each lit cell is a named site where an animal was logged"></div>
         <p class="fc-cap" id="fcHitSay"></p>
-        <ol class="fc-err" id="fcErr"></ol>
-        <p class="fc-cap" id="fcErrSay"></p>
       </div>
     </div>
-
     <div class="fc-ledger">
       <h4>The ledger · every forecast issued, and its mark</h4>
       <ol id="fcLedger"></ol>
     </div>
     <details class="fc-how">
-      <summary>How the forecast is made, and what it is not</summary>
-      <p><b>What is forecast.</b> That somebody logs at least one mammal, reptile or amphibian on iNaturalist within 500 m of the project during the seven days after issue. It is a forecast of records, not of animals: sightings follow where people look, and threatened species are missing because their locations are hidden at source. Routine never means no wildlife.</p>
-      <p><b>The three orders.</b> Brief: very likely or almost certain (80% and up). Watch: likely or a roughly even chance (45 to 80%). Routine: unlikely or lower (under 45%).</p>
-      <p><b>The seven words.</b> The scale is the one the United States intelligence community uses (Intelligence Community Directive 203): almost no chance 1 to 5%, very unlikely 5 to 20%, unlikely 20 to 45%, roughly even chance 45 to 55%, likely 55 to 80%, very likely 80 to 95%, almost certain 95 to 99%. A word always means the same range.</p>
-      <p><b>The method.</b> Two numbers per site: the share of the past 52 weeks with a sighting nearby, and the same share for the past 8 weeks. They are blended, with the weight set by a back-test. A forecast uses only sightings that had been uploaded before it was issued.</p>
-      <p><b>The test.</b> Two years of sightings. The weight was tuned on the older 26 weeks; every figure on the scorecard comes from the newer 26 weeks, which the method had not seen. The test uses today&rsquo;s list of projects against past sightings.</p>
-      <p><b>The marking.</b> A week is marked the morning after it closes and again seven days later, because people upload late. Marks are never rewritten. <span id="fcOld"></span></p>
-      <p><b>Whose it is.</b> The forecast is CVC Engineers&rsquo; reading of public records. It is not an assessment by ACRES, NParks or any agency. Sightings from iNaturalist contributors; projects from public tender and planning records, shown without names.</p>
+      <summary>How the orders are worked out, and what they are not</summary>
+      <p><b>This week.</b> For every project under way, a forecast that somebody logs at least one mammal, reptile or amphibian on iNaturalist within 500 m in the seven days after issue. Brief: 80% and up. Watch: 45 to 80%. Routine: under 45%. It is a forecast of records, not of animals: sightings follow where people look, and threatened species are missing because their locations are hidden at source. Routine never means no wildlife.</p>
+      <p><b>Next up.</b> For every planned project near forest, a count of six separate signals: forest edge within 200 m, a crossing between two forest patches, water within 100 m, a major road within 100 m, wildlife logged alive within 500 m, and an animal recorded dead nearby. Four or more is brief, three is watch, fewer is routine; a project with tenders out moves up one. Any one signal can mislead; where several agree, look first.</p>
+      <p><b>The method and the test.</b> Two numbers per site, the share of the past 52 weeks and of the past 8 weeks with a sighting nearby, blended with a weight set by a back-test on two years of sightings. The weight was tuned on the older 26 weeks; every figure on the scorecard comes from the newer 26, which the method had not seen. A forecast uses only sightings uploaded before it was issued. <span id="fcOld"></span></p>
+      <p><b>The words.</b> The seven-word scale is the one the United States intelligence community uses (Intelligence Community Directive 203): almost no chance 1 to 5%, very unlikely 5 to 20%, unlikely 20 to 45%, roughly even chance 45 to 55%, likely 55 to 80%, very likely 80 to 95%, almost certain 95 to 99%.</p>
+      <p><b>The marking.</b> A week is marked the morning after it closes and again seven days later, because people upload late. Marks are never rewritten.</p>
+      <p><b>The weather.</b> <span id="fcWxNote">The days ahead are the National Environment Agency&rsquo;s forecast.</span> Forecast: National Environment Agency through data.gov.sg. Rain records: Meteorological Service Singapore.</p>
+      <p><b>How sure.</b> High confidence: the counts, because they are records. Moderate: nearness to a project, because site positions are approximate. Low: absence, because a quiet area may only be unwatched. The brief is written by this page from public records each time it opens; no person edits it.</p>
+      <p><b>Whose it is.</b> The brief and its orders are CVC Engineers&rsquo; reading of public records. This is not an ACRES bulletin. They are not an assessment by ACRES, NParks or any agency. Sightings from iNaturalist contributors; projects from public tender and planning records, shown without names; forest, water and roads &copy; OpenStreetMap contributors.</p>
     </details>
-  </div>
-</section>
-
-<!-- ═════════ WATCH LEVELS: which planned sites to brief first ═════════ -->
-<section class="wl" id="watch">
-  <div class="wrap">
-    <div class="wl-head">
-      <div><span class="wl-eye">Watch levels</span><h2><span id="wlHead">0</span> sites at level 1 <span class="g">today.</span></h2>
-        <p>Every planned project near forest, <b id="wlAll">0</b> of them, graded 1 to 4 by how many of six separate signals agree. A project with tenders out moves up one level, because there is less time left to brief it.</p></div>
-      <p class="wl-moved" id="wlMoved" aria-live="polite"></p>
-    </div>
-    <div class="wl-board" id="wlBoard" role="group" aria-label="Watch levels"></div>
-    <div class="wl-panel">
-      <h3 id="wlTitle">Level 1</h3>
-      <ol class="wl-list" id="wlList"></ol>
-    </div>
-    <div class="wl-key" id="wlKey" aria-label="The six signals and how many sites carry each"></div>
-    <p class="wl-note"><b>How a level is worked out.</b> Four or more signals = level 1. Three = level 2. One or two = level 3. None = level 4. At tender stage, up one. The signals: forest edge (within 200 m of a patch of 2 ha or more), a crossing between two patches, water within 100 m, a major road within 100 m, a mammal, reptile or frog logged alive within 500 m, and an animal recorded dead nearby. Any one of them can mislead; where several agree, look first. A level is a prompt to brief a crew, not a finding about the site. The levels are CVC Engineers&rsquo; reading of public records, not an assessment by ACRES or any agency. Projects already under way are on the map above. Forest, water and roads © OpenStreetMap contributors; sightings from iNaturalist.</p>
-  </div>
-</section>
-
-<!-- ═════════ FRIENDLY FORCES: who else works for wildlife (names as NParks and ACRES publish them) ═════════ -->
-<section class="al" id="allies">
-  <div class="wrap">
-    <span class="al-eye">Friendly forces</span>
-    <h2>Who else is in the field <span class="g">for the wild.</span></h2>
-    <p class="al-lede">ACRES and fourteen others that NParks and ACRES themselves name. Four have a door, so they are pins on the map. The rest are working groups with no building, so they show up on the animal they work for: tap an otter, a civet or a snake on the map and the card says who.</p>
-    <h3>On the map</h3>
-    <ul class="al-places">
-      <li><button type="button" data-ally="acres"><small>91 Jalan Lekar</small><b>ACRES Wildlife Rescue Centre</b><span>Where rescued wild animals are taken. Hotline 9783 7782, 7am to 1am.</span><em>Show on the map ›</em></button></li>
-      <li><button type="button" data-ally="nparks"><small>1 Cluny Road, Singapore Botanic Gardens</small><b>National Parks Board</b><span>The government agency for wildlife, through its Animal &amp; Veterinary Service. 1800-476-1600, 24 hours.</span><em>Show on the map ›</em></button></li>
-      <li><button type="button" data-ally="mandai"><small>Mandai Wildlife Reserve, 80 Mandai Lake Road</small><b>Mandai Wildlife Group · Mandai Nature</b><span>Mandai Nature is on the core committee of Our Wild Neighbours.</span><em>Show on the map ›</em></button></li>
-      <li><button type="button" data-ally="nss"><small>510 Geylang Road, The Sunflower</small><b>Nature Society (Singapore)</b><span>Co-chairs the Straw-headed Bulbul Working Group with NParks.</span><em>Show on the map ›</em></button></li>
-    </ul>
-    <h3>On the animal</h3>
-    <ul class="al-groups">
-      <li><small>Otters</small><b>Otter Working Group</b><span>NParks, NUS, ACRES, PAssion Wave, PUB, Mandai Wildlife Group and members of the public.</span><a href="https://biodiversitysg.nparks.gov.sg/community-in-nature/sg-nature-community/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Pangolins</small><b>Singapore Pangolin Working Group</b><span>On NParks&rsquo; list of wildlife working groups.</span><a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Civets</small><b>Civet Working Group</b><span>On NParks&rsquo; list of wildlife working groups.</span><a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Macaques</small><b>Long-tailed Macaque Working Group</b><span>On NParks&rsquo; list of wildlife working groups.</span><a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Langurs</small><b>Raffles&rsquo; Banded Langur Working Group</b><span>On NParks&rsquo; list of wildlife working groups.</span><a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Reptiles</small><b>Reptile Working Group</b><span>On NParks&rsquo; list of wildlife working groups.</span><a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Reptiles and frogs</small><b>Herpetological Society of Singapore</b><span>Enthusiasts who build public respect for Singapore&rsquo;s reptiles and amphibians.</span><a href="https://herpsocsg.com/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Straw-headed bulbul</small><b>Straw-headed Bulbul Working Group</b><span>Formed in 2021, co-chaired by NParks and Nature Society (Singapore).</span><a href="https://www.nparks.gov.sg/nature/community-in-nature/straw-headed-bulbul-working-group" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Animals killed on roads</small><b>Roadkill Working Group</b><span>On NParks&rsquo; list of wildlife working groups.</span><a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>Living beside wildlife</small><b>Our Wild Neighbours</b><span>A campaign whose core committee is Mandai Nature, ACRES, NParks and the Otter Working Group.</span><a href="https://www.ourwildneighbours.sg/" target="_blank" rel="noopener">Their page ›</a></li>
-      <li><small>All living things</small><b>Jane Goodall Institute (Singapore)</b><span>The local chapter of the organisation founded by Dr Jane Goodall. On NParks&rsquo; list of nature groups.</span><a href="https://janegoodall.org.sg/" target="_blank" rel="noopener">Their page ›</a></li>
-    </ul>
-    <p class="al-note"><b>Where this comes from.</b> NParks Animal &amp; Veterinary Service, <a href="https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/" target="_blank" rel="noopener">List of Wildlife Working Groups</a> (5 November 2025); NParks, <a href="https://biodiversitysg.nparks.gov.sg/community-in-nature/sg-nature-community/" target="_blank" rel="noopener">Singapore&rsquo;s nature community</a>; NParks, Straw-headed Bulbul Working Group; ACRES, <a href="https://acres.org.sg/our-wild-neighbours/" target="_blank" rel="noopener">Our Wild Neighbours</a>; each body&rsquo;s own contact page. Read on 2 December 2026. Pin positions from OpenStreetMap. None of these bodies is a partner of this site or has endorsed it; CVC Engineers lists them so a site team knows who else to learn from. For an animal in trouble, the numbers to call are still ACRES on 9783 7782 and NParks on 1800-476-1600.</p>
   </div>
 </section>
 
@@ -479,7 +403,7 @@
       </div>
       <p class="rmore rv" style="margin-top:14px"><a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a><span>Which projects that have not started yet sit at the forest edge.</span></p>
       <div class="rep-stats four">
-        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects are more likely than not to have a mammal or reptile logged within 500 m this week</div><div class="note w">Gold and red tiles on the map. Click one for its animals and this week&rsquo;s forecast.</div></div>
+        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects are on this week&rsquo;s brief or watch list</div><div class="note w">Gold and red tiles on the map. Click one for its animals and this week&rsquo;s forecast.</div></div>
         <div class="tile rv"><div class="n grad" id="repNear">0</div><div class="l">birds, reptiles, mammals and frogs were logged within 200 m of a building project this week</div><div class="note w">Live, from the map above</div></div>
         <div class="tile rv" style="--d:.06s"><div class="n">220</div><div class="l">pangolin rescues recorded in Singapore from 1996 to mid-2021, many along the fringes of forest</div><div class="note w"><a href="https://doi.org/10.1017/S0030605324000206" target="_blank" rel="noopener">Aziz and others, Oryx, 2024</a></div></div>
         <div class="tile rv" style="--d:.12s"><div class="n">67%</div><div class="l">of rescued pangolins were treated and returned to the wild, 2015 to 2021</div><div class="note w">Same study. Reporting works.</div></div>
@@ -505,7 +429,7 @@
   <div class="wrap">
     <div class="go4">
       <a class="gocard rv" href="why.html"><i class="ph bg-civet"></i><span>Why ACRES</span><b>The skills that build a city can keep a refuge standing.</b><em>Read why ›</em></a>
-      <a class="gocard rv" href="impact.html" style="--d:.06s"><i class="ph bg-works"></i><span>Effective altruism</span><b>Be the hero, for once. Do the most good per hour.</b><em>See the arithmetic ›</em></a>
+      <a class="gocard rv" href="insights.html" style="--d:.06s"><i class="ph bg-works"></i><span>What the data says</span><b>Four pictures of the wildlife around your site.</b><em>See the charts ›</em></a>
       <a class="gocard rv" href="volunteer.html" style="--d:.12s"><i class="ph bg-owl"></i><span>Engineers and contractors</span><b>One machine. One crew. One signature.</b><em>Volunteer your trade ›</em></a>
       <a class="gocard rv" href="heroes.html" style="--d:.15s"><i class="ph" style="background-image:url(assets/img/illus-watch-a.jpg);background-position:30% 50%"></i><span>Site heroes</span><b>The hero was already on site.</b><em>Read the cases ›</em></a>
       <a class="gocard rv" href="radar.html" style="--d:.2s"><i class="ph" style="background-image:url(assets/img/life-edge.jpg)"></i><span>Clearing radar</span><b>Know which sites meet the forest next.</b><em>Open the radar ›</em></a>
@@ -527,10 +451,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1210c" defer></script>
-<script src="assets/forecast.js?v=1210c" defer></script>
-<script src="assets/watch.js?v=1210c" defer></script>
-<script src="assets/brief.js?v=1210c" defer></script>
-<script src="assets/map.js?v=1210c" defer></script>
+<script src="assets/site.js?v=1210k" defer></script>
+<script src="assets/forecast.js?v=1210k" defer></script>
+<script src="assets/brief.js?v=1210k" defer></script>
+<script src="assets/map.js?v=1210k" defer></script>
 </body>
 </html>
