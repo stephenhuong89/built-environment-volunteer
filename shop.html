@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1204c">
+<link rel="stylesheet" href="assets/site.css?v=1204e">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -62,7 +62,32 @@
 <section class="sec" id="room">
   <div class="wrap">
     <p class="sh-demo rv"><b>Prototype demo.</b> This page shows how a photo shop for ACRES could work. It is not an ACRES shop and ACRES has not endorsed it. The photographs and the Giving.sg link are real; nothing is sold here and this page takes no money.</p>
-    <div class="rare-head">
+    <div class="pw wn rv" id="wn">
+      <span class="eyebrow">Only here · made from live records</span>
+      <h2>The wild animals of <span class="grad">your own street.</span></h2>
+      <p class="wn-sub">Type where you live or work. We look up every bird, mammal, reptile and frog that people have recorded within a kilometre, and lay the best photographs out as a poster with your neighbourhood's name on it. No two places make the same poster.</p>
+      <div class="wn-grid">
+        <div class="wn-ctl">
+          <form id="wnFind" class="wn-find"><input type="text" id="wnQ" placeholder="Road, estate or postal code" autocomplete="off" aria-label="Place in Singapore"><button class="btn gold" type="submit">Make my poster <span>›</span></button></form>
+          <button type="button" class="wn-here" id="wnHere">◎ Use where I am now</button>
+          <div class="wn-chips" id="wnChips" aria-label="Or try one of these">
+            <button type="button" data-lat="1.351" data-lng="103.848">Bishan</button><button type="button" data-lat="1.354" data-lng="103.944">Tampines</button><button type="button" data-lat="1.340" data-lng="103.706">Jurong West</button><button type="button" data-lat="1.405" data-lng="103.902">Punggol</button><button type="button" data-lat="1.348" data-lng="103.777">Bukit Timah</button><button type="button" data-lat="1.437" data-lng="103.786">Woodlands</button><button type="button" data-lat="1.283" data-lng="103.851">Raffles Place</button><button type="button" data-lat="1.307" data-lng="103.905">Marine Parade</button>
+          </div>
+          <p class="wn-say" id="wnSay" aria-live="polite">Pick a place to begin. It takes about ten seconds.</p>
+          <div class="wn-out" id="wnOut" hidden>
+            <label class="wn-name"><span>Name on the poster</span><input type="text" id="wnName" maxlength="40" autocomplete="off"></label>
+            <p class="wn-list">On it: <span id="wnList"></span></p>
+            <a class="btn gold" id="wnGive" href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">1 · Give to ACRES on Giving.sg <span>›</span></a>
+            <div id="wnGet" hidden><button type="button" class="btn ghostw" id="wnSave">2 · Download the print file (A4 to A2) <span>›</span></button></div>
+            <small>Suggested gift: $25 for a home, $250 for an office, $1,000 for a site hoarding panel. The gift goes straight to ACRES; this page cannot see it.</small>
+          </div>
+        </div>
+        <div class="wn-frame"><canvas id="wnCanvas" width="2480" height="3508" aria-label="Your poster"></canvas><span class="wn-ph" id="wnPh">Your poster appears here</span></div>
+      </div>
+      <p class="wk">Your chosen spot is rounded to about 100 metres and sent to iNaturalist (for the sightings) and OpenStreetMap (for the place name); this site keeps nothing. Only photographs their owners released under CC0 or CC BY are used, and each is credited on the poster. Zoo and pet sightings are left out.</p>
+    </div>
+
+    <div class="rare-head" style="margin-top:clamp(36px,5vw,64px)">
       <div><span class="eyebrow rv">Real photographs, real sightings</span><h2 class="rv" style="max-width:none"><span id="shN">0</span> photographs. <span class="grad">Not one made by a computer.</span></h2></div>
       <div><p class="lead rv">Each was taken in Singapore by a named person, logged as a wild sighting, and had its species confirmed by other naturalists. Give to ACRES, then the full-size photograph is yours.</p></div>
     </div>
@@ -80,7 +105,7 @@
       <div>
         <span class="eyebrow">Take photographs yourself?</span>
         <h3>Your sighting can raise money without you sending us anything.</h3>
-        <p>Log it on iNaturalist as you already do, and set the photo's licence to CC BY. Once other naturalists confirm the species, it qualifies. The most favourited are picked up here every morning. <span id="shPool">0</span> photographs in Singapore already qualify.</p>
+        <p>Log it on iNaturalist as you already do, and set the photo's licence to CC BY. That licence is your consent: once other naturalists confirm the species, the photo qualifies and is picked up here the next morning. Change the licence back and it drops out the next morning, with nobody to ask. <span id="shPool">0</span> photographs in Singapore already qualify.</p>
       </div>
       <div class="ram-acts">
         <a class="btn go" href="https://www.inaturalist.org/pages/help#licenses" target="_blank" rel="noopener">How to set the licence <span>›</span></a>
@@ -134,7 +159,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/shop.js?v=1204c" defer></script>
-<script src="assets/site.js?v=1204c" defer></script>
+<script src="assets/optout.js?v=1204e"></script>
+<script src="assets/poster.js?v=1204e" defer></script>
+<script src="assets/shop.js?v=1204e" defer></script>
+<script src="assets/site.js?v=1204e" defer></script>
 </body>
 </html>

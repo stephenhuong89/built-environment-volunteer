@@ -35,7 +35,7 @@ for f in sorted(glob.glob("*.html")):
     s = open(f, encoding="utf-8").read()
     s2, k = re.subn(r'<ul id="menu">.*?</ul>\s*(?=<button class="menu-btn")', lambda m: menu(f), s, count=1, flags=re.S)
     if ver:
-        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
+        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
     if DEMO_NOINDEX and 'name="robots"' not in s2:
         s2 = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + chr(10) + NOINDEX, s2, count=1)
     # link previews (WhatsApp, LinkedIn): these need full addresses, a relative picture path shows nothing

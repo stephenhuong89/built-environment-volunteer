@@ -16,6 +16,9 @@ API = "https://api.inaturalist.org/v1/"
 PLACE, WANT = 6734, 30
 ZOO = re.compile(r"zoo|bird park|bird paradise|river wonders|night safari|safari|mandai wildlife|aquarium|s\.e\.a\.|jurong bird", re.I)
 LIC = {"cc0": "CC0, no rights reserved", "cc-by": "CC BY 4.0"}
+# photographers who asked to be left out, whatever their licence says (assets/optout.js, shared with the page)
+_m = re.search(r"BEV_OPTOUT\s*=\s*(\[.*?\])", open(os.path.join(SITE, "assets", "optout.js"), encoding="utf-8").read(), re.S)
+OPTOUT = set(json.loads(_m.group(1).replace("'", '"'))) if _m else set()
 
 
 def get(path):
@@ -37,7 +40,7 @@ def main():
             t, p = o.get("taxon") or {}, (o.get("photos") or [None])[0]
             name = t.get("preferred_common_name") or t.get("name") or ""
             if not p or p.get("license_code") not in LIC or t.get("rank_level", 99) > 10: continue
-            if "domestic" in name.lower() or ZOO.search(o.get("place_guess") or "") or t.get("id") in seen: continue
+            if "domestic" in name.lower() or ZOO.search(o.get("place_guess") or "") or t.get("id") in seen or (o.get("user") or {}).get("login") in OPTOUT: continue
             dim = p.get("original_dimensions") or {}
             if (dim.get("width") or 0) < 1600: continue
             seen.add(t["id"])

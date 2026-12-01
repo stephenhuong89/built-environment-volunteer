@@ -1534,3 +1534,29 @@ body.sh-open{overflow:hidden}
 .sh-demo{background:#f6ecd9;color:#5c3d0a;border-radius:var(--r);padding:14px 20px;font-size:15.5px;line-height:1.45;margin:0 0 22px;box-shadow:inset 0 0 0 1.5px #e3c98d}
 .sh-demo b{color:#3d2805;font-weight:700}
 .sh-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#f6ecd9;color:#7a5410;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+
+/* ── wild neighbours: the poster of the animals around a chosen place (shop.html) ── */
+.pw.wn h2{max-width:none}
+.wn-sub{color:rgba(255,255,255,.84);font-size:18px;line-height:1.45;max-width:44em;margin-top:12px}
+.wn-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
+.wn-find{display:flex;gap:8px;flex-wrap:wrap}
+.wn-find input{flex:1 1 220px;min-width:0;font:500 17px var(--font);padding:13px 16px;border-radius:99px;border:0;background:#fff;color:var(--ink)}
+.wn-here{all:unset;cursor:pointer;margin-top:12px;font-size:15px;font-weight:600;color:#cfe89a}
+.wn-here:hover{text-decoration:underline}.wn-here:focus-visible{outline:2px solid #ffcf6b;outline-offset:3px}
+.wn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wn-chips button{font:600 14px/1 var(--font);padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.wn-chips button:hover{background:rgba(255,255,255,.16)}
+.wn-say{margin-top:16px;font-size:16px;line-height:1.4;color:rgba(255,255,255,.86)}.wn-say.bad{color:#ffb7a3}
+.wn-out{display:grid;gap:12px;justify-items:start;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.wn-out[hidden],#wnGet[hidden]{display:none}
+.wn-name{display:grid;gap:5px;width:100%;max-width:420px}.wn-name span{font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
+.wn-name input{font:600 17px var(--font);padding:11px 14px;border-radius:14px;border:0;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.wn-list{font-size:14px;line-height:1.5;color:rgba(255,255,255,.76)}.wn-list a{color:#cfe89a}
+.wn-out small{font-size:13px;line-height:1.45;color:rgba(255,255,255,.62)}
+.wn-out button.btn{font-family:var(--font);background:transparent}
+.wn-frame{position:relative;background:#f4f1e8;border-radius:10px;box-shadow:0 30px 70px -24px rgba(0,0,0,.8),0 0 0 10px #17211b,0 0 0 11px rgba(255,255,255,.14);aspect-ratio:2480/3508;max-width:440px;width:100%;justify-self:center;overflow:hidden}
+.wn-frame canvas{display:block;width:100%;height:100%}
+.wn-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#8a9288;pointer-events:none}
+.wn-ph[hidden]{display:none}
+form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;display:flex}
+@media (max-width:900px){.wn-grid{grid-template-columns:1fr}.wn-frame{max-width:340px}}
