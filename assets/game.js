@@ -21,6 +21,24 @@
   function compass(a, b) { var d = Math.atan2((b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), b[1] - a[1]) * 180 / Math.PI; return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((d + 360) % 360) / 45) % 8]; }
   function ring(c, m) { var out = []; for (var i = 0; i <= 48; i++) { var a = i / 48 * 2 * Math.PI; out.push([c[0] + m / 111320 * Math.cos(a) / Math.cos(c[1] * Math.PI / 180), c[1] + m / 110574 * Math.sin(a)]); } return { type: 'Feature', geometry: { type: 'LineString', coordinates: out }, properties: {} }; }
   function keep() { try { localStorage.setItem('bevCards', JSON.stringify(album)); } catch (e) {} }
+  /* score: knowing and caring, never catching */
+  var score = 0, pending = null; try { score = +localStorage.getItem('bevScore') || 0; } catch (e) {}
+  function points(n) { score += n; try { localStorage.setItem('bevScore', score); } catch (e) {} $('#gmPts').textContent = score.toLocaleString('en-SG'); $('#gmLv').textContent = 1 + Math.floor(Math.sqrt(score / 150)); }
+  var QUIZ = {
+    Ave: [['A young bird is on the ground, feathered and hopping. What is usually best?', 'Leave it and watch from a distance', 'Take it home and feed it', 'Put it in the nearest tree'], ['A bird flies into your flat. What helps most?', 'Open the windows, dim the room, step back', 'Chase it with a towel', 'Shut every window']],
+    Mam: [['A wild monkey or otter comes close. What do you do?', 'Stay calm, keep your distance, never feed it', 'Offer it a snack', 'Run at it to scare it'], ['Why should wild mammals never be fed?', 'They lose their fear and stop finding their own food', 'They do not like our food', 'It is fine in small amounts']],
+    Rep: [['You see a snake on a path. What now?', 'Stop, step back slowly and let it leave', 'Poke it with a stick', 'Pick it up by the tail'], ['A monitor lizard is sunning itself by a canal. What is it doing?', 'Warming up: it needs the sun to get going', 'Looking for people to chase', 'It is ill']],
+    Amp: [['Why should you not pick up a frog?', 'Its skin is delicate and it breathes partly through it', 'It will bite', 'It brings bad luck'], ['Frogs are calling loudly after rain. Why?', 'They are calling for a mate', 'They are in pain', 'They are warning of a flood']]
+  };
+  function ask(t) { var bank = QUIZ[t.g] || QUIZ.Mam, q = bank[Math.floor(Math.random() * bank.length)], opts = q.slice(1).map(function (a, i) { return { a: a, ok: i === 0 }; }).sort(function () { return Math.random() - 0.5; }), box = $('#gmQuiz');
+    $('#gmTip').hidden = true; box.hidden = false; $('#gmKeep').hidden = true;
+    box.innerHTML = '<b>' + esc(q[0]) + '</b>' + opts.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + esc(o.a) + '</button>'; }).join('');
+    box.onclick = function (e) { var b = e.target.closest('button'); if (!b || box.dataset.done) return; box.dataset.done = '1'; var o = opts[+b.dataset.i];
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function (x, i) { x.className = opts[i].ok ? 'ok' : x === b ? 'no' : ''; x.disabled = true; });
+      points(o.ok ? 50 : 10); box.insertAdjacentHTML('beforeend', '<em>' + (o.ok ? 'Right. +50' : 'Now you know. +10') + '</em>'); pending.stage = 2; $('#gmKeep').hidden = false; $('#gmKeep').textContent = 'Let it go'; bonus(); }; }
+  /* a full neighbourhood: at least one bird, one mammal and one reptile or frog from this place */
+  function bonus() { var has = {}; traces.forEach(function (t) { if (album[t.id]) has[t.g] = 1; }); var key = 'bevSet' + traces.map(function (t) { return t.id; }).slice(0, 3).join('');
+    try { if (has.Ave && has.Mam && (has.Rep || has.Amp) && !localStorage.getItem(key)) { localStorage.setItem(key, '1'); points(200); setTimeout(function () { say('A full neighbourhood: bird, mammal and reptile. +200'); }, 500); } } catch (e) {} }
 
   function initMap(c) {
     var IMG = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -103,17 +121,20 @@
     c.className = 'gm-card r' + t.r + (fresh ? '' : ' open'); $('#gmPhoto').style.backgroundImage = 'url(' + t.url.replace('medium', 'large') + ')';
     $('#gmRare').textContent = RARE[t.r][1]; $('#gmName').textContent = t.name; $('#gmGrade').textContent = GRADE[grade] + ' · left wild'; $('#gmSeen').textContent = 'Seen here on ' + when(t.date) + ' · ' + t.n + (t.n === 1 ? ' record' : ' records') + ' nearby';
     $('#gmTip').textContent = TIP[t.g] || 'Watch from a distance. If it is hurt or trapped, do not touch it.'; $('#gmBy').innerHTML = 'Photo: ' + esc(t.by) + ', ' + LIC[t.lic] + ' · <a href="https://www.inaturalist.org/observations/' + t.obs + '" target="_blank" rel="noopener">the record</a>';
-    $('#gmKeep').textContent = fresh ? 'Let it go' : 'Close'; $('#gmReveal').hidden = false;
+    $('#gmKeep').textContent = fresh ? 'Know it? +50' : 'Close'; $('#gmReveal').hidden = false; $('#gmTip').hidden = false; $('#gmQuiz').hidden = true; delete $('#gmQuiz').dataset.done; pending = fresh ? { t: t, stage: 0 } : null;
+    if (fresh) points([10, 20, 30][grade] + t.r * 20);
     if (fresh) { setTimeout(function () { c.classList.add('open'); burst(t.r); }, 650); album[t.id] = { name: t.name, url: t.url, r: t.r, g: grade, by: t.by, lic: t.lic }; keep(); var m = marks[t.id]; if (m) { var e = m.getElement(); e.classList.add('got'); e.style.backgroundImage = 'url(' + t.url + ')'; } } }
   function burst(r) { var b = $('#gmBurst'), n = 14 + r * 10, h = ''; for (var i = 0; i < n; i++) { var a = Math.random() * 360, d = 90 + Math.random() * 190; h += '<i style="--a:' + a + 'deg;--d:' + d + 'px;--t:' + (0.6 + Math.random() * 0.7) + 's"></i>'; } b.className = 'gm-burst r' + r; b.innerHTML = h; setTimeout(function () { b.innerHTML = ''; }, 1500); }
-  $('#gmKeep').addEventListener('click', function () { $('#gmReveal').hidden = true; busy = false; hud(); setTimeout(check, 400); });
+  $('#gmKeep').addEventListener('click', function () { if (pending && pending.stage === 0) { pending.stage = 1; ask(pending.t); return; }
+    pending = null; $('#gmReveal').hidden = true; busy = false; hud(); setTimeout(check, 400); });
+  points(0);
 
   /* ── the album ── */
   $('#gmAlbumBtn').addEventListener('click', function () { var ids = Object.keys(album), h = ids.map(function (k) { var a = album[k]; return '<figure class="r' + a.r + '"><span style="background-image:url(' + esc(a.url) + ')"></span><figcaption><b>' + esc(a.name) + '</b><em>' + RARE[a.r][1] + ' · ' + GRADE[a.g == null ? 1 : a.g].toLowerCase() + '</em></figcaption></figure>'; }).join('');
     traces.forEach(function (t) { if (!album[t.id]) h += '<figure class="no"><span>?</span><figcaption><b>Hidden nearby</b><em>' + RARE[t.r][1] + '</em></figcaption></figure>'; });
     $('#gmAlbumGrid').innerHTML = h || '<p>No cards yet. Start walking.</p>'; $('#gmAlbum').hidden = false; });
   $('#gmAlbumClose').addEventListener('click', function () { $('#gmAlbum').hidden = true; });
-  $('#gmReset').addEventListener('click', function () { album = {}; keep(); $('#gmAlbum').hidden = true; if (map) pins(); });
+  $('#gmReset').addEventListener('click', function () { album = {}; keep(); score = 0; points(0); $('#gmAlbum').hidden = true; if (map) pins(); });
 
   /* ── starting: where you are, or a demo walk ── */
   function begin(c, isDemo) { demo = isDemo; $('#gmStart').hidden = true; host.classList.add('on'); place(c);
@@ -129,4 +150,8 @@
   $('#gmWalk').addEventListener('click', function () { var b = nearest(); if (!b || busy) return; var from = me.slice(), to = b.t.ll, far = b.d, t0 = performance.now(), ms = Math.min(4200, 1200 + far * 9), stop = Math.max(0, 1 - (REACH - 15) / far);
     (function step(t) { var k = Math.min(1, (t - t0) / ms), e = k * k * (3 - 2 * k) * stop; place([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]); if (k < 1 && !busy) requestAnimationFrame(step); })(t0); });
   if (/[?&]demo/.test(location.search)) setTimeout(function () { $('#gmDemo').click(); }, 600);
+  /* the mock-up screens lower down borrow real photographs from the shop's catalogue */
+  fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
+    Array.prototype.forEach.call(document.querySelectorAll('#phStrip [data-p]'), function (e) { var x = d.items[+e.dataset.p % d.items.length]; if (x) { e.style.backgroundImage = 'url(' + x.large + ')'; e.title = x.name + ' · photo ' + x.by; } });
+    var pins = document.querySelectorAll('#phStrip .ph-pin, #phStrip .ph-tray i'); Array.prototype.forEach.call(pins, function (e, i) { var x = d.items[(i + 8) % d.items.length]; if (x) e.style.backgroundImage = 'url(' + x.img + ')'; }); }).catch(function () {});
 })();

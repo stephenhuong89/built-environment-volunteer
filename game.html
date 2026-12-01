@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wild Cards, a walking game (prototype) · Built Environment Volunteer for ACRES</title>
+<title>Wild Neighbours GO, a walking game (concept) · Built Environment Volunteer for ACRES</title>
 <link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
 <meta name="description" content="A prototype walking game: real wildlife sightings near you become hidden cards at the places they were recorded. Walk there and the card turns over. You collect places, not animals.">
-<meta property="og:title" content="Wild Cards, a walking game (prototype) · Built Environment Volunteer for ACRES">
+<meta property="og:title" content="Wild Neighbours GO, a walking game (concept) · Built Environment Volunteer for ACRES">
 <meta property="og:description" content="Walk your neighbourhood. Find who lives there. A prototype game for ACRES.">
 <meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/game.html">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1207a">
-<link rel="stylesheet" href="assets/shop.css?v=1207a">
-<link rel="stylesheet" href="assets/game.css?v=1207a">
-<link rel="stylesheet" href="assets/square.css?v=1207a">
+<link rel="stylesheet" href="assets/site.css?v=1207c">
+<link rel="stylesheet" href="assets/shop.css?v=1207c">
+<link rel="stylesheet" href="assets/game.css?v=1207c">
+<link rel="stylesheet" href="assets/square.css?v=1207c">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
         <li><a href="kids.html">Kids' art market</a></li>
         <li><a href="wayhome.html">Adopt, then send home</a></li>
         <li><a href="auction.html">Auction room</a></li>
-        <li><a href="game.html" aria-current="page">Game: Wild Cards</a></li>
+        <li><a href="game.html" aria-current="page">Game: Wild Neighbours GO</a></li>
       </ul>
     </li>
   </ul>
@@ -69,16 +69,17 @@
   <div id="gmMap"></div>
   <div class="gm-start" id="gmStart">
     <div class="gm-intro">
-      <span class="shx-tag"><i></i>Game · prototype in development</span>
-      <h1>Wild <span>Cards.</span></h1>
-      <p class="shx-sub">Find it. Frame it. Let it go. Every wild animal recorded near you is waiting at the spot where it was seen. Walk there, hold it in your lens with slow hands, and the card is yours. The animal never is.</p>
+      <span class="shx-tag"><i></i>Game concept · in development</span>
+      <h1>Wild Neighbours <span>GO</span></h1>
+      <p class="gm-like">The walking game you already know how to play. Except these creatures are real, they live on your street, and you never catch one.</p>
+      <p class="shx-sub">Find it. Frame it. Know it. Let it go. Every wild animal recorded near you waits at the spot where it was seen. Walk there, take the shot with slow hands, answer one question about it, and the card is yours. The animal never is.</p>
       <ul class="gm-rules"><li><b>You collect places, not animals.</b> The card is at a spot on the map, not on a living thing.</li><li><b>Never chase, feed or touch.</b> Nothing in this game rewards getting close.</li><li><b>See a real one?</b> Keep your distance, take a photograph, and add it to the record.</li></ul>
       <div class="gm-go"><button type="button" class="btn gold" id="gmHere">Start where I am <span>›</span></button><button type="button" class="btn ghost" id="gmDemo">Demo walk at Bishan Park</button></div>
       <p class="gm-err" id="gmErr" aria-live="polite"></p>
     </div>
   </div>
   <div class="gm-hud">
-    <div class="gm-top"><div class="gm-count"><b><span id="gmGot">0</span> of <span id="gmAll">0</span></b><span>cards found here</span><i><u id="gmBar"></u></i></div><button type="button" class="gm-album" id="gmAlbumBtn">My album · <b id="gmTotal">0</b></button></div>
+    <div class="gm-top"><div class="gm-count"><b><span id="gmGot">0</span> of <span id="gmAll">0</span></b><span>cards found here</span><i><u id="gmBar"></u></i></div><div class="gm-right"><div class="gm-lv">Level <b id="gmLv">1</b> · <b id="gmPts">0</b> pts</div><button type="button" class="gm-album" id="gmAlbumBtn">My album · <b id="gmTotal">0</b></button></div></div>
     <div class="gm-bot"><p id="gmSay" aria-live="polite"></p><button type="button" class="btn gold" id="gmWalk" hidden>Walk to it <span>›</span></button></div>
   </div>
   <div class="gm-reveal" id="gmReveal" hidden>
@@ -94,7 +95,7 @@
       <div class="gm-back"><span>?</span></div>
       <div class="gm-front">
         <div class="gm-photo" id="gmPhoto"><em id="gmRare"></em></div>
-        <div class="gm-info"><p class="gm-grade" id="gmGrade"></p><h2 id="gmName"></h2><p class="gm-seen" id="gmSeen"></p><p class="gm-tip" id="gmTip"></p><p class="gm-hot">Hurt or trapped? Do not touch it. ACRES 9783 7782</p><p class="gm-by" id="gmBy"></p></div>
+        <div class="gm-info"><p class="gm-grade" id="gmGrade"></p><h2 id="gmName"></h2><p class="gm-seen" id="gmSeen"></p><p class="gm-tip" id="gmTip"></p><div class="gm-quiz" id="gmQuiz" hidden></div><p class="gm-hot">Hurt or trapped? Do not touch it. ACRES 9783 7782</p><p class="gm-by" id="gmBy"></p></div>
       </div>
     </div>
     <button type="button" class="btn gold" id="gmKeep">Keep it</button>
@@ -104,16 +105,37 @@
   </div>
 </section>
 
+<section class="shd" id="look">
+  <div class="wrap">
+    <span class="eyebrow">How the game would look</span>
+    <h2>Six screens. <span>You already know how to play.</span></h2>
+    <p class="shx-sub">These are design mock-ups of the full game. The walk, the shot and the question can be tried now with the buttons above; the rest needs an app.</p>
+  </div>
+  <div class="ph-strip" id="phStrip"><figure class="ph"><div class="ph-s ph-map"><span class="ph-lv">Lv 7</span><i class="ph-pin a"></i><i class="ph-pin b"></i><i class="ph-pin c"></i><i class="ph-me"></i><div class="ph-tray"><em>Nearby</em><i></i><i></i><i></i></div></div><figcaption><b>1 · Walk</b><span>Your street is the map. Animals show up where they were really recorded.</span></figcaption></figure><figure class="ph"><div class="ph-s ph-shot"><div class="ph-img" data-p="0"></div><i class="ph-ring"></i><span class="ph-say">Hold it… steady…</span><i class="ph-btn"></i></div><figcaption><b>2 · Take the shot</b><span>Through your camera. Slow hands score best. Nothing is caught.</span></figcaption></figure><figure class="ph"><div class="ph-s ph-know"><div class="ph-img half" data-p="1"></div><div class="ph-q"><b>You meet one on a path. What now?</b><span class="ok">Stop, step back, let it pass</span><span>Pick it up</span><span>Feed it</span><em>+50</em></div></div><figcaption><b>3 · Know it</b><span>One question each time. Right answers score. Wrong ones teach.</span></figcaption></figure><figure class="ph"><div class="ph-s ph-care"><div class="ph-img half" data-p="2"></div><div class="ph-q"><b>Trust</b><div class="ph-hearts">♥♥♥<s>♥♥</s></div><span class="ok">Came back to its place</span><span class="ok">Answered right</span><span class="ok">Never fed it</span><span>Logged a real sighting</span></div></div><figcaption><b>4 · Earn its trust</b><span>Like raising a pet, without the pet. Trust grows when you do right by it.</span></figcaption></figure><figure class="ph"><div class="ph-s ph-set"><div class="ph-sets"><b>Mangrove set</b><em>4 of 5 · bonus ×2</em><div><i data-p="3"></i><i data-p="4"></i><i data-p="5"></i><i data-p="6"></i><i class="no">?</i></div><b>Night set</b><em>1 of 5</em><div><i data-p="7"></i><i class="no">?</i><i class="no">?</i><i class="no">?</i><i class="no">?</i></div></div></div><figcaption><b>5 · Complete a set</b><span>Animals that share a home score together: hunter, hunted, pollinator, cleaner.</span></figcaption></figure><figure class="ph"><div class="ph-s ph-alert"><div class="ph-al"><em>Rescue alert · example</em><b>A real rescue is on.</b><span>2 h 14 min left</span><div class="ph-bar"><u></u></div><small>1,284 players backing it</small><i>Answer 3 questions</i><i class="gold">Back the rescue</i></div></div><figcaption><b>6 · Rescue alert</b><span>When ACRES is out on a real rescue, everyone plays at once, from wherever they are.</span></figcaption></figure></div>
+</section>
+
+<section class="shd alt" id="score">
+  <div class="wrap">
+    <span class="eyebrow">Scoring</span>
+    <h2>Nobody wins by catching. <span>You win by knowing and caring.</span></h2>
+    <div class="go-grid">
+      <div class="go-card"><b>What scores</b><ul><li><em>30</em>A clean shot, taken without rushing</li><li><em>50</em>A right answer about the animal</li><li><em>60</em>A rare neighbour</li><li><em>200</em>A full set that shares a home</li><li><em>×2</em>During a rescue alert</li></ul></div>
+      <div class="go-card"><b>Top 10 this week <i>sample</i></b><ol><li>Class 4B, a primary school<em>18,420</em></li><li>Block 541 neighbours<em>16,905</em></li><li>A site crew<em>15,210</em></li><li>Class 3A<em>12,880</em></li><li>A family of five<em>11,340</em></li></ol><small>Teams, not names: a class, a block, a site crew. This table is a sample; a real one needs players and a server.</small></div>
+      <div class="go-card gold"><b>Top up, and ACRES earns</b><ul><li><em>$2</em>Film roll: more shots today</li><li><em>$3</em>Golden frame for a favourite card</li><li><em>$5</em>Back a live rescue, and get its card</li><li><em>$5 a month</em>Family pass</li></ul><small>Examples. Every top-up would be a gift to ACRES, less what the app stores keep. Nothing bought makes a player stronger than another: it buys more play and it funds rescues.</small></div>
+    </div>
+  </div>
+</section>
+
 <section class="shd" id="about">
   <div class="wrap">
     <span class="eyebrow">In development</span>
     <h2>A game that sends people outside, <span>and leaves the animals alone.</span></h2>
     <div class="sq-steps">
       <div><i>01</i><b>Real animals, real places</b><p>Every card is a wild animal that somebody really recorded near you, with their own photograph. Nothing is invented and nothing is drawn by computer.</p></div>
-      <div><i>02</i><b>The shot, not the catch</b><p>Nothing is caught and nothing is kept. You reach the place, hold the animal in your lens without rushing, and let it go. Slow hands score best; grabbing scores worst.</p></div>
-      <div><i>03</i><b>What it could become</b><p>Animals that live only in certain places: mangrove, forest, shore. Rare ones that need tracks found first, or a visit at dusk. Albums for every square, school teams, and a golden edge on a card when its finder gives to ACRES.</p></div>
+      <div><i>02</i><b>The shot, not the catch</b><p>Nothing is caught and nothing is kept. You reach the place, take the shot with slow hands, learn one thing, and let it go.</p></div>
+      <div><i>03</i><b>A rescue never draws a crowd</b><p>A rescue alert is played from anywhere and never shows where the animal is while it is being helped. People near a hurt animal are the last thing it needs.</p></div>
     </div>
-    <p class="shd-note"><b>How this works, plainly.</b> This is a first prototype to test the idea, not a finished game. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance, and the camera picture, if you turn it on, never leaves your phone and is not recorded; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album is kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. This is not an ACRES programme and ACRES has not endorsed it.</p>
+    <p class="shd-note"><b>How this works, plainly.</b> This page shows a concept. The part you can play is a first prototype in a web browser; levels across devices, teams, the weekly table, rescue alerts and top-ups need a proper app and a server, and rescue alerts need ACRES. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance, and the camera picture, if you turn it on, never leaves your phone and is not recorded; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album and score are kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. This is an original game and is not connected with any other walking game or its makers. This is not an ACRES programme and ACRES has not endorsed it.</p>
   </div>
 </section>
 
@@ -130,8 +152,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1207a"></script>
-<script src="assets/game.js?v=1207a" defer></script>
-<script src="assets/site.js?v=1207a" defer></script>
+<script src="assets/optout.js?v=1207c"></script>
+<script src="assets/game.js?v=1207c" defer></script>
+<script src="assets/site.js?v=1207c" defer></script>
 </body>
 </html>
