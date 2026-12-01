@@ -578,7 +578,10 @@
   /* each page has its own piece; the globe on the home page keeps its drums */
   var PAGE = { 'why.html': 'warm-guitar', 'volunteer.html': 'energetic-drums', 'heroes.html': 'heartwarming', 'impact.html': 'chill-lofi',
                'give.html': 'corporate-ambient', 'company.html': 'corporate-ambient', 'radar.html': 'warm-guitar', 'duty.html': 'chill-lofi', 'spot.html': 'warm-guitar' };
-  var mine = PAGE[location.pathname.split('/').pop()] || 'piano-and-strings';
+  /* from mid-November to Boxing Day (Singapore time) the shop pages play a Christmas piece */
+  var sgNow = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000), XMAS = (sgNow.getMonth() === 10 && sgNow.getDate() >= 15) || (sgNow.getMonth() === 11 && sgNow.getDate() <= 26);
+  var page = location.pathname.split('/').pop();
+  var mine = XMAS && /^(shop|square)\.html$/.test(page) ? 'jazzy-christmas' : PAGE[page] || 'piano-and-strings';
   function ensure() { if (!tracks) tracks = [make('assets/audio/' + mine + '.mp3'), make('assets/audio/jungle-drums.mp3')]; }
   function saved() { try { return localStorage.getItem('bevSound'); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem('bevSound', v); } catch (e) {} }

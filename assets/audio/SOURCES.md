@@ -14,6 +14,7 @@ Each page has a deliberately different style, so the pieces do not blur into one
 | `heartwarming.mp3` | Mother (Heartwarming) | Florews | Gentle, heartwarming | Site heroes | https://pixabay.com/music/modern-classical-mother-heartwarming-328912/ |
 | `chill-lofi.mp3` | Chill Lofi | ZephiraMusic | Lo-fi beat | Effective altruism, duty board | https://pixabay.com/music/lofi-chill-lofi-585360/ |
 | `corporate-ambient.mp3` | Ambient Corporate Explainer Video | alex-morgan | Calm corporate | Corporate programme, For your director | https://pixabay.com/music/corporate-ambient-corporate-explainer-video-552293/ |
+| `jazzy-christmas.mp3` | Jazzy Christmas | 99Instrumentals | Christmas jazz | Shop and Own your square, 15 November to 26 December only (downloaded 2 Dec 2026) | https://pixabay.com/music/christmas-jazzy-christmas-642096/ |
 
 The music is on by default and the button turns it off; off is remembered on every page. Browsers block sound until the
 visitor first clicks, taps or presses a key, so it starts at that moment.

@@ -49,7 +49,7 @@
     var best = {}, list;
     res.forEach(function (o) { var t = o.taxon || {}, p = (o.photos || [])[0], u = o.user || {};
       if (!p || !LIC[p.license_code] || (t.rank_level || 99) > 10 || OPTOUT.indexOf(u.login) >= 0) return;
-      if (/domestic/i.test(t.preferred_common_name || '') || /zoo|bird park|bird paradise|river wonders|night safari|aquarium/i.test(o.place_guess || '')) return;
+      if (/domestic|feral/i.test(t.preferred_common_name || '') || /zoo|bird park|bird paradise|river wonders|night safari|aquarium/i.test(o.place_guess || '')) return;
       var d = p.original_dimensions || {}; if ((d.width || 0) < 900) return;
       var ll = (o.location || '').split(',');
       var x = { id: o.id, tid: t.id, name: t.preferred_common_name || t.name, g: (t.iconic_taxon_name || '').slice(0, 3), date: o.observed_on, by: u.name || u.login, lic: p.license_code, faves: o.faves_count || 0, agree: o.num_identification_agreements || 0, url: p.url.replace('square', 'large'), ll: ll.length === 2 ? [+ll[1], +ll[0]] : [S.lng, S.lat] };
