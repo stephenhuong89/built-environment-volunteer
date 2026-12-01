@@ -17,7 +17,9 @@ var F={g:'all',win:7,ver:false,view:'meet'};
 var SPEC=[], Q={p50:1,p90:20}, YEAR_USED=0;
 // encounter tendency of a project: mammal, reptile and amphibian sightings within 500 m over the past year (build_tendency.py)
 // weekly chance: share of weeks in which at least one mammal, reptile or amphibian is logged within 500 m (Poisson, from a year of records)
-function chance(s){ return 1-Math.exp(-(s[5]||0)/52); }
+// s[7] is this week's scored forecast (assets/data/forecast.json, build_forecast.py); the yearly figure is only the fallback
+var FC=null;
+function chance(s){ return s[7]!=null? s[7] : 1-Math.exp(-(s[5]||0)/52); }
 function tend(s){ var c=chance(s); return c>=.9?3:(c>=.5?2:(c>=.1?1:0)); }
 var TCOL=['#59616a','#ffffff','#ffd166','#ff5a3c'], TLAB=['Low','Some','High','Very high'];
 function showProj(){ return !beyond&&(!explore||(F.view!=='wild'&&F.view!=='next'&&F.view!=='sea')); }
@@ -103,7 +105,7 @@ function topList(b){ var el=$('#xTop'); if(F.view==='next'){ return nextList(b,e
   c.sort(function(p,q){return sites[q][5]-sites[p][5];});
   for(var k=0;k<c.length&&out.length<5;k++){ var s=sites[c[k]]; if(out.some(function(o){return dist(s[1],s[0],sites[o][1],sites[o][0])<600;})) continue; out.push(c[k]); }
   el.innerHTML=out.length?'<b class="th">Highest chance in view</b>'+out.map(function(ix,r){ var s=sites[ix], names=(s[6]||[]).slice(0,2).map(function(k){return SPEC[k];}).filter(Boolean);
-    return '<button data-i="'+ix+'"><span class="rk">'+(r+1)+'</span><span><b>'+Math.round(chance(s)*100)+'% of weeks</b> · '+(SECTOR[s[2]]||'Building')+' project'+placeNear(s)+'<small>'+fmt(s[5])+' sightings a year'+(names.length?' · '+names.map(esc).join(', '):'')+'</small></span></button>'; }).join('')
+    return '<button data-i="'+ix+'"><span class="rk">'+(r+1)+'</span><span><b>'+Math.round(chance(s)*100)+(FC?'% this week':'% of weeks')+'</b> · '+(SECTOR[s[2]]||'Building')+' project'+placeNear(s)+'<small>'+fmt(s[5])+' sightings a year'+(names.length?' · '+names.map(esc).join(', '):'')+'</small></span></button>'; }).join('')
     :'<b class="th">'+(YEAR_USED?'No rated projects in view':'Site ratings are still being built')+'</b>';
 }
 function inView(){
@@ -111,7 +113,7 @@ function inView(){
   shown.forEach(function(o){ if(b.contains([o.x,o.y])){ n++; sp[o.n]=1; } });
   sites.forEach(function(s){ if(b.contains([s[0],s[1]])){ np++; if(tend(s)>=2) nh++; } });
   var KEY='<span class="key"><span><i style="background:#ff5a3c"></i>over 90%</span><span><i style="background:#ffd166"></i>50 to 90%</span><span><i style="background:#fff"></i>10 to 50%</span><span><i style="background:#59616a"></i>under 10%</span></span>';
-  var T={meet:'<b>Where wildlife and building sites meet.</b> The brighter the glow, the more animals are logged right beside a project.<small><b>'+fmt(nh)+'</b> of '+fmt(np)+' projects in view have wildlife logged nearby in most weeks. Each tile shows its weekly chance:</small>'+KEY,
+  var T={meet:'<b>Where wildlife and building sites meet.</b> The brighter the glow, the more animals are logged right beside a project.<small><b>'+fmt(nh)+'</b> of '+fmt(np)+' projects in view are more likely than not to have wildlife logged nearby this week. Each tile shows its chance:</small>'+KEY,
     wild:'<b>'+fmt(n)+'</b> animal sightings · <b>'+fmt(Object.keys(sp).length)+'</b> species in view.<small>Logged by the public in the last 7 days. Pick a group above, or click any animal.</small>',
     sites:'<b>'+fmt(np)+'</b> building projects in view.<small>From public tender and planning records, shown without names. Each tile shows its weekly chance of wildlife nearby:</small>'+KEY};
   T.next=nextText(b);
@@ -276,7 +278,7 @@ function popProj(i){
   var names=(s[6]||[]).map(function(k){return SPEC[k];}).filter(Boolean);
   show([s[0],s[1]],'<div class="pp"><div class="tx"><small>'+(SECTOR[s[2]]||'Building')+' project · '+(STAGE[s[3]]||'planned')+'</small>'+
     '<b>'+TLAB[t]+' chance of meeting wildlife</b><span class="tbar t'+t+'"><i></i><i></i><i></i><i></i></span>'+
-    '<span>In about '+Math.round(chance(s)*100)+'% of weeks, someone logs a mammal or reptile within 500 m of this project.</span>'+
+    (FC?'<span>Forecast for '+FC.w+': a '+Math.round(chance(s)*100)+'% chance that someone logs a mammal or reptile within 500 m of this project. <a href="#forecast" style="margin:0;display:inline;font-size:inherit">How the forecast scores ›</a></span>':'<span>In about '+Math.round(chance(s)*100)+'% of weeks, someone logs a mammal or reptile within 500 m of this project.</span>')+
     '<span>'+fmt(s[5]||0)+' mammal, reptile and amphibian sightings within 500 m in the past year. '+near.length+' animals of all kinds in the '+(F.win===1?'last 24 hours':'last 7 days')+'.</span>'+
     (names.length?'<span>Most logged here: '+names.map(esc).join(', ')+'.</span>':'')+
     '<a class="rp" href="#report" data-loc="'+s[1]+','+s[0]+'">Found one here? What to do ›</a>'+
@@ -377,7 +379,7 @@ function nextList(b,el){
 }
 function popRdr(i){ var r=RDR.rows[i], names=(r[7]||[]).map(function(k){return RDR.species[k];}).filter(Boolean), ch=Math.round((1-Math.exp(-(r[6]||0)/52))*100);
   show([r[0],r[1]],'<div class="pp"><div class="tx"><small style="color:'+RCOL[r[9]]+'">'+RLAB[r[9]]+' · '+(r[3]==='soon'?'out to tender now':'not started')+'</small><b>'+rdrWhat(r)+'</b><span>'+rdrEdge(r)+'</span>'+
-    (r[6]?'<span><strong>'+fmt(r[6])+'</strong> mammal and reptile sightings a year within 500 m, logged in about '+ch+'% of weeks.</span>':'<span>No mammal or reptile sightings logged within 500 m in the past year.</span>')+
+    (r[6]?'<span><strong>'+fmt(r[6])+'</strong> mammal and reptile sightings a year within 500 m.</span>':'<span>No mammal or reptile sightings logged within 500 m in the past year.</span>')+
     (names.length?'<span>Most logged: '+names.map(esc).join(', ')+'</span>':'')+
     '<a href="poster.html">Brief this crew: print the poster ›</a><a class="rp" href="#report" data-loc="'+r[1]+','+r[0]+'">Found one here? What to do ›</a></div></div>'); }
 $('#xTop').addEventListener('click',function(e){ var b=e.target.closest('button[data-r]'); if(!b||!RDR) return; var r=RDR.rows[+b.dataset.r]; map.jumpTo({center:[r[0],r[1]],zoom:Math.max(map.getZoom(),14.6)}); popRdr(+b.dataset.r); });
@@ -629,8 +631,10 @@ function rare(d){ RARE=d;
 }
 
 var DV='?t='+Math.floor(Date.now()/36e5);   // hourly stamp, so a refreshed snapshot is picked up
-Promise.all([fetch('assets/data/sites.json'+DV).then(function(r){return r.json();}),fetch('assets/data/sightings.json'+DV).then(function(r){return r.json();})]).then(function(a){
-  sites=a[0].pts; SPEC=a[0].species||[]; Q=a[0].quantiles||Q; YEAR_USED=a[0].year_used||0; sites.forEach(function(s,i){ var k=Math.floor(s[1]/CELL)+'|'+Math.floor(s[0]/CELL); (grid[k]=grid[k]||[]).push(i); });
+Promise.all([fetch('assets/data/sites.json'+DV).then(function(r){return r.json();}),fetch('assets/data/sightings.json'+DV).then(function(r){return r.json();}),fetch('assets/data/forecast.json'+DV).then(function(r){return r.json();}).catch(function(){return null;})]).then(function(a){
+  sites=a[0].pts; var fe=a[2]&&a[2].ledger&&a[2].ledger.filter(function(e){return e.p&&e.n===sites.length;}).pop();
+  if(fe){ var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], dd=function(x){var p=x.split('-');return (+p[2])+' '+MO[+p[1]-1];}; FC={w:dd(fe.from)+' to '+dd(fe.to)}; sites.forEach(function(s,i){ s[7]=fe.p[i]/100; }); }
+  SPEC=a[0].species||[]; Q=a[0].quantiles||Q; YEAR_USED=a[0].year_used||0; sites.forEach(function(s,i){ var k=Math.floor(s[1]/CELL)+'|'+Math.floor(s[0]/CELL); (grid[k]=grid[k]||[]).push(i); });
   lastId=a[1].last_id||0; add(a[1].obs); refresh(); card(); poll();
 });
 fetch('assets/data/rare.json'+DV).then(function(r){return r.json();}).then(rare);

@@ -21,7 +21,7 @@
     var n = names(r);
     return '<div class="rdp"><small style="color:' + COL[r[9]] + '">' + LAB[r[9]] + '</small><b>' + what(r) + '</b><span>' + edge(r) + '</span>' +
       '<span>' + stage(r) + (r[11] > 1 ? ' · ' + r[11] + ' records here' : '') + '</span>' +
-      (r[6] ? '<span><strong>' + fmt(r[6]) + '</strong> mammal and reptile sightings a year within 500 m (logged in about ' + chance(r) + '% of weeks)</span>' : '<span>No mammal or reptile sightings logged within 500 m in the past year.</span>') +
+      (r[6] ? '<span><strong>' + fmt(r[6]) + '</strong> mammal and reptile sightings a year within 500 m</span>' : '<span>No mammal or reptile sightings logged within 500 m in the past year.</span>') +
       (n.length ? '<span>Most logged: ' + n.map(esc).join(', ') + '</span>' : '') +
       '<a href="poster.html">Brief this crew: print the poster ›</a></div>';
   }

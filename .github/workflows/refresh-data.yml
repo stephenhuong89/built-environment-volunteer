@@ -21,6 +21,9 @@ jobs:
           python build_guide.py         # photos and counts for the spotter's guide
           python build_beyond.py        # threatened animals by country, for the globe view
           python build_shop.py          # verified, openly licensed photographs for the print room
+      - name: Mark the week-ahead forecast, and issue a new one every seventh day
+        continue-on-error: true         # if iNaturalist is slow, the rest of the refresh still goes out
+        run: python build_forecast.py
       - name: Election candidates and Giving.sg totals
         continue-on-error: true         # if Giving.sg cannot be read, the rest of the refresh still goes out
         run: |
@@ -30,6 +33,6 @@ jobs:
         run: |
           git config user.name "data-refresh"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/data/sightings.json assets/data/rare.json assets/data/guide.json assets/data/beyond.json assets/data/shop.json assets/data/election.json
+          git add assets/data/sightings.json assets/data/rare.json assets/data/guide.json assets/data/beyond.json assets/data/shop.json assets/data/election.json assets/data/forecast.json
           git diff --cached --quiet || git commit -m "Refresh wildlife data snapshot"
           git push

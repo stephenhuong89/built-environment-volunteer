@@ -22,8 +22,8 @@
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1209w">
-<link rel="stylesheet" href="assets/map.css?v=1209w">
+<link rel="stylesheet" href="assets/site.css?v=1210c">
+<link rel="stylesheet" href="assets/map.css?v=1210c">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -159,7 +159,7 @@
       <div><b id="sDay">0</b><span>in the last 24 hours</span></div>
       <div><b id="sSp">0</b><span>species this week</span></div>
       <div><b class="hi" id="sNear">0</b><span>birds, reptiles, mammals and frogs logged within 200 m of a building project</span></div>
-      <div><b class="hi" id="sSites">0</b><span>projects with a mammal or reptile logged within 500 m in most weeks</span></div>
+      <div><b class="hi" id="sSites">0</b><span>projects more likely than not to have a mammal or reptile logged within 500 m this week</span></div>
     </div>
     <div class="wm-legend">
       <span><i class="heat"></i>More animals logged</span>
@@ -211,6 +211,70 @@
       </footer>
       <div class="mb-band">Unclassified · share it with every crew</div>
     </article>
+  </div>
+</section>
+
+<!-- ═════════ THE FORECAST AND ITS SCORECARD: one chance per site for the week ahead, marked in public ═════════ -->
+<section class="fc" id="forecast">
+  <div class="wrap">
+    <div class="fc-head">
+      <div><span class="fc-eye">Sitrep · week-ahead forecast</span><h2><span id="fcHead">0</span> crews to brief <span class="g">this week.</span></h2>
+        <p>Every project under way, graded for the next seven days. Three orders, one map. Issued before the week opens and marked in public when it closes.</p></div>
+      <p class="fc-stamp" id="fcStamp"></p>
+    </div>
+    <div class="fc-room">
+      <div class="fc-theatre">
+        <canvas id="fcMap" role="img" aria-label="Map of Singapore. Each project under way is drawn as a red triangle (brief), an amber dot (watch) or a small grey square (routine)."></canvas>
+        <div class="fc-tip" id="fcTip" hidden></div>
+        <span class="fc-corner fc-tl">Theatre · Singapore</span>
+        <span class="fc-corner fc-tr">Point at a site</span>
+        <span class="fc-corner fc-bl"><i class="fc-k2"></i>Brief<i class="fc-k1"></i>Watch<i class="fc-k0"></i>Routine</span>
+        <span class="fc-corner fc-br"><i id="fcScale"></i>5 km</span>
+      </div>
+      <div class="fc-orders">
+        <div class="fc-tiers" id="fcTiers" role="group" aria-label="Orders for the week"></div>
+        <div class="fc-stripbox"><div class="fc-strip" id="fcStrip" role="img"></div><p><span>Almost no chance</span><span>Almost certain</span></p></div>
+      </div>
+    </div>
+
+    <div class="fc-panel"><h3 id="fcTitle">Brief</h3><ol class="fc-list" id="fcList"></ol></div>
+
+    <div class="fc-trusthead"><span class="fc-eye">The scorecard</span><h3>Can you trust it? <span id="fcTest"></span></h3></div>
+    <div class="fc-trust">
+      <div class="fc-card">
+        <h4>The headline word</h4>
+        <div class="fc-gauge" id="fcGauge"></div>
+        <p class="fc-cap" id="fcSay"></p>
+      </div>
+      <div class="fc-card">
+        <h4>All seven words</h4>
+        <ol class="fc-cal" id="fcCal" aria-label="For each word: the range it promises and how often it happened"></ol>
+        <p class="fc-legend"><span><i class="fc-span"></i>what the word promises</span><span><i class="fc-dot"></i>what happened</span></p>
+        <p class="fc-cap" id="fcCalSay"></p>
+      </div>
+      <div class="fc-card">
+        <h4>The 20 sites it named, week by week</h4>
+        <div class="fc-hit" id="fcHit" role="img" aria-label="One column per test week; each lit cell is a named site where an animal was logged"></div>
+        <p class="fc-cap" id="fcHitSay"></p>
+        <ol class="fc-err" id="fcErr"></ol>
+        <p class="fc-cap" id="fcErrSay"></p>
+      </div>
+    </div>
+
+    <div class="fc-ledger">
+      <h4>The ledger · every forecast issued, and its mark</h4>
+      <ol id="fcLedger"></ol>
+    </div>
+    <details class="fc-how">
+      <summary>How the forecast is made, and what it is not</summary>
+      <p><b>What is forecast.</b> That somebody logs at least one mammal, reptile or amphibian on iNaturalist within 500 m of the project during the seven days after issue. It is a forecast of records, not of animals: sightings follow where people look, and threatened species are missing because their locations are hidden at source. Routine never means no wildlife.</p>
+      <p><b>The three orders.</b> Brief: very likely or almost certain (80% and up). Watch: likely or a roughly even chance (45 to 80%). Routine: unlikely or lower (under 45%).</p>
+      <p><b>The seven words.</b> The scale is the one the United States intelligence community uses (Intelligence Community Directive 203): almost no chance 1 to 5%, very unlikely 5 to 20%, unlikely 20 to 45%, roughly even chance 45 to 55%, likely 55 to 80%, very likely 80 to 95%, almost certain 95 to 99%. A word always means the same range.</p>
+      <p><b>The method.</b> Two numbers per site: the share of the past 52 weeks with a sighting nearby, and the same share for the past 8 weeks. They are blended, with the weight set by a back-test. A forecast uses only sightings that had been uploaded before it was issued.</p>
+      <p><b>The test.</b> Two years of sightings. The weight was tuned on the older 26 weeks; every figure on the scorecard comes from the newer 26 weeks, which the method had not seen. The test uses today&rsquo;s list of projects against past sightings.</p>
+      <p><b>The marking.</b> A week is marked the morning after it closes and again seven days later, because people upload late. Marks are never rewritten. <span id="fcOld"></span></p>
+      <p><b>Whose it is.</b> The forecast is CVC Engineers&rsquo; reading of public records. It is not an assessment by ACRES, NParks or any agency. Sightings from iNaturalist contributors; projects from public tender and planning records, shown without names.</p>
+    </details>
   </div>
 </section>
 
@@ -415,7 +479,7 @@
       </div>
       <p class="rmore rv" style="margin-top:14px"><a class="btn go" href="radar.html">Open the clearing radar <span>›</span></a><span>Which projects that have not started yet sit at the forest edge.</span></p>
       <div class="rep-stats four">
-        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects have a mammal or reptile logged within 500 m in most weeks of the year</div><div class="note w">Gold and red tiles on the map. Click one for its animals and its weekly chance.</div></div>
+        <div class="tile rv"><div class="n grad" id="repHigh">0</div><div class="l">building projects are more likely than not to have a mammal or reptile logged within 500 m this week</div><div class="note w">Gold and red tiles on the map. Click one for its animals and this week&rsquo;s forecast.</div></div>
         <div class="tile rv"><div class="n grad" id="repNear">0</div><div class="l">birds, reptiles, mammals and frogs were logged within 200 m of a building project this week</div><div class="note w">Live, from the map above</div></div>
         <div class="tile rv" style="--d:.06s"><div class="n">220</div><div class="l">pangolin rescues recorded in Singapore from 1996 to mid-2021, many along the fringes of forest</div><div class="note w"><a href="https://doi.org/10.1017/S0030605324000206" target="_blank" rel="noopener">Aziz and others, Oryx, 2024</a></div></div>
         <div class="tile rv" style="--d:.12s"><div class="n">67%</div><div class="l">of rescued pangolins were treated and returned to the wild, 2015 to 2021</div><div class="note w">Same study. Reporting works.</div></div>
@@ -463,9 +527,10 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1209w" defer></script>
-<script src="assets/watch.js?v=1209w" defer></script>
-<script src="assets/brief.js?v=1209w" defer></script>
-<script src="assets/map.js?v=1209w" defer></script>
+<script src="assets/site.js?v=1210c" defer></script>
+<script src="assets/forecast.js?v=1210c" defer></script>
+<script src="assets/watch.js?v=1210c" defer></script>
+<script src="assets/brief.js?v=1210c" defer></script>
+<script src="assets/map.js?v=1210c" defer></script>
 </body>
 </html>
