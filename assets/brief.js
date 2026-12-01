@@ -34,8 +34,8 @@
     var soon = R.rows.filter(function (r) { return r[3] === 'soon'; }), edge = soon.filter(function (r) { return r[9] >= 2; });
 
     /* 1 the closest call: a mammal or reptile logged nearest a project that is under way, in the two days before the refresh */
-    var BIG = /python|cobra|snake|viper|krait|monitor|crocodile|otter|civet|macaque|langur|surili|pangolin|boar|colugo|bat|turtle|terrapin|owl|eagle|hornbill/i, SMALL = /gecko|skink|garden lizard|rat|shrew|squirrel|treeshrew|mouse/i;
-    var call = null; obs.forEach(function (o) { if (built - o.d > 2 * day || SMALL.test(o.n) || !(CALL[o.g] || BIG.test(o.n))) return; var b = nearest(o, 'now'); if (!b || b.m > 300) return; var w = BIG.test(o.n) ? 0 : 1; if (!call || w < call.w || (w === call.w && b.m < call.b.m)) call = { o: o, b: b, w: w }; });
+    var BIG = /python|cobra|snake|viper|krait|monitor|crocodile|otter|civet|macaque|langur|surili|pangolin|boar|colugo|\bbat\b|turtle|terrapin/i, SMALL = /gecko|skink|garden lizard|\brat\b|shrew|squirrel|treeshrew|mouse/i;
+    var call = null; obs.forEach(function (o) { if (built - o.d > 2 * day || SMALL.test(o.n) || !CALL[o.g]) return; var b = nearest(o, 'now'); if (!b || b.m > 300) return; var w = BIG.test(o.n) ? 0 : 1; if (!call || w < call.w || (w === call.w && b.m < call.b.m)) call = { o: o, b: b, w: w }; });
     /* 2 the one most at risk that was logged again this week */
     var rare = (RR.species || []).filter(function (s) { return s.last && new Date(RR.built) - new Date(s.last) <= 7 * day; }).sort(function (p, q) { return (RANK[p.st] - RANK[q.st]) || (new Date(q.last) - new Date(p.last)); })[0];
     /* 3 the site to brief first: at tender stage, closest to forest, most sightings beside it */
