@@ -35,28 +35,29 @@
     $('#shGo').innerHTML = 'Give $' + fmt(a) + ' to ACRES on Giving.sg <span>›</span>'; }
 
   /* the certificate: drawn here, in the browser; nothing is uploaded */
-  function wrap(ctx, text, x, y, maxW, lh) { var words = String(text).split(' '), line = ''; words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; } else line = t; }); if (line) ctx.fillText(line, x, y); return y + lh; }
+  function wrap(ctx, text, x, y, maxW, lh) { /* kept for later use */ var words = String(text).split(' '), line = ''; words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; } else line = t; }); if (line) ctx.fillText(line, x, y); return y + lh; }
   function certificate() {
-    var x = cur, name = ($('#shWho').value || '').trim() || 'A friend of wildlife', c = document.createElement('canvas'); c.width = 1200; c.height = 630;
-    var g = c.getContext('2d'), F = 'Inter, "Segoe UI", system-ui, sans-serif';
+    var x = cur, name = ($('#shWho').value || '').trim() || 'A friend of wildlife', c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
+    var g = c.getContext('2d'), F = 'Inter, "Segoe UI", system-ui, sans-serif', W = 1600, H = 1000;
     function text() {
-      var gr = g.createLinearGradient(0, 0, 1200, 630); gr.addColorStop(0, 'rgba(13,23,17,.0)'); gr.addColorStop(.42, 'rgba(13,23,17,.0)'); gr.addColorStop(.5, '#0d1711'); gr.addColorStop(1, '#0d1711'); g.fillStyle = gr; g.fillRect(0, 0, 1200, 630);
-      g.fillStyle = '#ffcf6b'; g.font = '700 20px ' + F; g.fillText('BUILT ENVIRONMENT VOLUNTEER · FOR ACRES', 640, 92);
-      g.fillStyle = '#ffffff'; g.font = '700 44px ' + F; var y = wrap(g, name, 640, 160, 510, 50);
-      g.fillStyle = 'rgba(255,255,255,.86)'; g.font = '500 26px ' + F; y = wrap(g, 'gave $' + fmt(amt) + ' to ACRES for the', 640, y + 8, 510, 34);
-      g.fillStyle = '#cfe89a'; g.font = '700 40px ' + F; y = wrap(g, x.name, 640, y + 12, 510, 46);
-      g.fillStyle = 'rgba(255,255,255,.72)'; g.font = '500 19px ' + F; y = wrap(g, proof(x) + '. Record ' + x.id + ' on iNaturalist.', 640, y + 14, 510, 27);
-      wrap(g, 'Photograph by ' + x.by + ', ' + LIC[x.lic] + '.', 640, y + 4, 510, 27);
-      g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '500 15px ' + F; wrap(g, 'Prototype demo. Self-declared: the giver made this certificate. Gifts go straight to ACRES on Giving.sg. ' + new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' }), 640, 566, 510, 21);
+      var gr = g.createLinearGradient(0, H - 300, 0, H); gr.addColorStop(0, 'rgba(8,13,10,0)'); gr.addColorStop(.45, 'rgba(8,13,10,.72)'); gr.addColorStop(1, 'rgba(8,13,10,.94)'); g.fillStyle = gr; g.fillRect(0, H - 300, W, 300);
+      g.fillStyle = '#ffcf6b'; g.font = '700 17px ' + F; g.fillText('BUILT ENVIRONMENT VOLUNTEER · FOR ACRES · PROTOTYPE DEMO', 56, H - 142);
+      g.fillStyle = '#ffffff'; g.font = '600 34px ' + F; var line = name + ' gave $' + fmt(amt) + ' to ACRES for the ' + x.name + '.';
+      while (g.measureText(line).width > W - 112 && parseInt(g.font.split(' ')[1], 10) > 22) g.font = '600 ' + (parseInt(g.font.split(' ')[1], 10) - 2) + 'px ' + F;
+      g.fillText(line, 56, H - 96);
+      g.fillStyle = 'rgba(255,255,255,.8)'; g.font = '500 17px ' + F;
+      g.fillText(proof(x) + ' · record ' + x.id + ' on iNaturalist', 56, H - 62);
+      g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '500 15px ' + F;
+      g.fillText('Photograph by ' + x.by + ', ' + LIC[x.lic] + ' · Self-declared by the giver · ' + new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' }), 56, H - 34);
       var out = $('#shCertOut'), url;
-      try { url = c.toDataURL('image/png'); } catch (e) { url = ''; }
-      if (url) { $('#shCertImg').src = url; $('#shCertDl').href = url; $('#shCertDl').setAttribute('download', 'acres-' + x.id + '-certificate.png'); out.hidden = false; }
+      try { url = c.toDataURL('image/jpeg', .9); } catch (e) { url = ''; }
+      if (url) { $('#shCertImg').src = url; $('#shCertDl').href = url; $('#shCertDl').setAttribute('download', 'acres-' + x.id + '-certificate.jpg'); out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     }
-    g.fillStyle = '#0d1711'; g.fillRect(0, 0, 1200, 630);
+    g.fillStyle = '#0d1711'; g.fillRect(0, 0, W, H);
     var im = new Image(); im.crossOrigin = 'anonymous';
-    im.onload = function () { var s = Math.max(640 / im.width, 630 / im.height), w = im.width * s, h = im.height * s; g.drawImage(im, (600 - w) / 2, (630 - h) / 2, w, h); text(); };
+    im.onload = function () { var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); text(); };
     im.onerror = function () { text(); };
-    im.src = x.large + '?cert=1';
+    im.src = x.orig + '?cert=1';
   }
 
   grid.addEventListener('click', function (e) { var b = e.target.closest('.shc'); if (!b) return; var x = D.items.filter(function (i) { return i.id === +b.dataset.id; })[0]; if (x) open(x); });
