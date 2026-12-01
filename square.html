@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Own your square (demo) · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="Singapore cut into one-kilometre squares, each raised by the kinds of wild animal recorded there. Find yours and sponsor it for a year for ACRES. A prototype: this page takes no money.">
+<meta property="og:title" content="Own your square (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Singapore has hundreds of wild squares. One is yours. Every dollar to ACRES.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/square.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=1207a">
+<link rel="stylesheet" href="assets/shop.css?v=1207a">
+<link rel="stylesheet" href="assets/square.css?v=1207a">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html">What the data says</a></li>
+        <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shop (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="shop.html">The shop</a></li>
+        <li><a href="square.html" aria-current="page">Own your square</a></li>
+        <li><a href="kids.html">Kids' art market</a></li>
+        <li><a href="wayhome.html">Adopt, then send home</a></li>
+        <li><a href="auction.html">Auction room</a></li>
+        <li><a href="game.html">Game: Wild Cards</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="shx sqx dark" id="top">
+  <div id="sqMap"></div>
+  <div class="sqx-veil" aria-hidden="true"></div>
+  <div class="sq-tip" id="sqTip" hidden></div>
+  <div class="sqx-grid" id="sq">
+    <div class="sqx-tx">
+      <span class="shx-tag"><i></i>Own your square · prototype demo</span>
+      <h1>Singapore has <b id="sqAll">hundreds of</b> wild squares. <span>One is yours.</span></h1>
+      <p class="shx-sub">Every square kilometre of this island has wild neighbours. The taller the block, the more kinds live there. Find yours and stand guard over it for a year. Every dollar goes to ACRES.</p>
+      <form id="sqFind" class="wn-find"><input type="text" id="sqQ" placeholder="Postal code, road or estate" autocomplete="off" aria-label="Place in Singapore"><button class="btn gold" type="submit">Find my square <span>›</span></button></form>
+      <div class="wn-row"><button type="button" class="wn-here" id="sqHere">◎ Use where I am now</button></div>
+      <p class="wn-say" id="sqSay" aria-live="polite">Or tap any block on the map.</p>
+      <div class="sq-mine" id="sqMine" hidden></div>
+    </div>
+    <aside class="sq-card" id="sqCard" hidden aria-live="polite">
+      <div class="sq-head"><span id="sqCode">Square</span><span class="sq-state" id="sqState">Not yet sponsored</span></div>
+      <h2 id="sqPlace"></h2>
+      <div class="sq-nums"><div><b id="sqKinds">0</b><span>kinds of animal</span></div><div><b id="sqSeen">0</b><span>verified sightings</span></div></div>
+      <div class="sq-bars" id="sqBars"></div>
+      <p class="sq-rank" id="sqRank"></p>
+      <div class="sq-pics" id="sqPics"></div>
+      <div class="sh-amt" id="sqTier" role="group" aria-label="Kind of square"><button type="button" data-t="home" aria-pressed="true">Home<b>$100</b></button><button type="button" data-t="site" aria-pressed="false">Site<b>$1,000</b></button><button type="button" data-t="mall" aria-pressed="false">Mall<b>$5,000</b></button></div>
+      <label class="wn-name"><span id="sqNameLbl">Name for the square</span><input type="text" id="sqName" maxlength="36" autocomplete="off"></label>
+      <p class="sq-err" id="sqErr" aria-live="polite"></p>
+      <button type="button" class="btn gold" id="sqAdd">Sponsor this square <span>›</span></button>
+      <a class="sq-loop" id="sqLoop" href="screen.html" target="_blank" rel="noopener">▶ Play this square's “Not an ad” screen loop</a>
+      <small>You get a guardian's certificate showing the square's own animals. Prototype: your name shows on this device only; a public map needs a register kept by ACRES. Amounts are examples.</small>
+    </aside>
+  </div>
+  <p class="shx-foot">Prototype demo, not an ACRES programme. What you type is sent to Esri or OpenStreetMap to find the place, and the square's corners to iNaturalist for its animals; this site keeps nothing. Imagery © Esri, Maxar, Earthstar Geographics.</p>
+</section>
+
+<section class="shd" id="league">
+  <div class="wrap sq-league">
+    <div>
+      <span class="eyebrow">The league</span>
+      <h2>The ten richest squares. <span>Is yours one?</span></h2>
+      <p class="shx-sub">The tallest block has <b id="sqMax">0</b> kinds of animal on record. Tap a square to fly there.</p>
+      <div class="sq-facts">
+        <div><b id="sqAll2">0</b><span>squares with wild animals on record</span></div>
+        <div><b id="sqQuiet">0</b><span>quiet squares with three sightings or fewer. Nobody has looked yet.</span></div>
+        <div><b id="sqPot">$0</b><span>a year for ACRES if every square had a guardian at the example $100</span></div>
+      </div>
+    </div>
+    <ol class="sq-top" id="sqTop"></ol>
+  </div>
+</section>
+
+<section class="shd alt" id="how">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>Three steps. <span>No money touches this site.</span></h2>
+    <div class="sq-steps">
+      <div><i>01</i><b>Find your square</b><p>Type a postal code. The map flies to the square kilometre you live or work in and shows who else lives there.</p></div>
+      <div><i>02</i><b>Put your name on it</b><p>Your own, your family's or your firm's. One guardian a square, one year at a time.</p></div>
+      <div><i>03</i><b>Give to ACRES</b><p>Checkout opens ACRES' own page on Giving.sg. Come back and your guardian's certificate is ready to download.</p></div>
+    </div>
+    <div class="sq-site">
+      <div><b>Building here? Take the square your site sits in.</b><span>A site square puts your firm's name on the square for the length of the job, and the same neighbours can go on your hoarding.</span></div>
+      <a class="btn gold" href="shop.html#hang">See it on a hoarding <span>›</span></a>
+    </div>
+    <div class="sq-site sq-mall">
+      <div><b>Run a mall? Give one screen to the neighbours.</b><span>Shoppers are tired of ads. A mall square comes with a “Not an ad” loop for your screens: the real animals recorded around your building, with ACRES' rescue hotline at the end. It runs in any browser, on any screen, upright or sideways.</span></div>
+      <a class="btn gold" id="sqLoopDemo" href="screen.html?sq=T18" target="_blank" rel="noopener">Play a sample loop <span>›</span></a>
+    </div>
+    <p class="shd-note"><b>How this works, plainly.</b> Singapore, with its coast and islands, is cut into squares about one kilometre across; the count includes shore and sea squares where seabirds were recorded. For each, the page counts the kinds of wild bird, mammal, reptile and frog recorded there on iNaturalist, verified by other naturalists and not captive. The counts follow where people look as much as where animals live, so a low block may simply be a square nobody has visited. Sponsoring a square is a gift to ACRES and nothing more: it buys no land, no rights and no say over the animals. This is a prototype. It is not an ACRES programme and ACRES has not endorsed it; this page takes no money and keeps no list of names, so your square is remembered on your own device only. A real version needs a public register kept by ACRES. Squares counted <span id="sqBuilt"></span>.</p>
+  </div>
+</section>
+
+<button type="button" class="bk-pill" id="bkPill" hidden></button>
+<div class="bk" id="bk" hidden role="dialog" aria-modal="true" aria-label="Basket">
+  <aside class="bk-panel">
+    <header><b>Your basket</b><button type="button" id="bkClose" aria-label="Close">×</button></header>
+    <ul id="bkList"></ul>
+    <div class="bk-total"><span>Total, all to ACRES</span><b id="bkTotal">$0</b></div>
+    <div id="bkStep0"><button type="button" class="btn gold" id="bkGo">Check out <span>›</span></button><small>Giving.sg opens in a new tab. This page takes no money and cannot see your gift.</small></div>
+    <div id="bkStep1" hidden><p>Giving.sg is open in another tab. Give <b id="bkAmt">$0</b> to ACRES there, then come back.</p><button type="button" class="btn gold" id="bkDone">I have given. Unlock my files <span>›</span></button><button type="button" class="bk-link" id="bkBack">Change my basket</button></div>
+    <div id="bkStep2" hidden><p><b>Thank you.</b> Your files are unlocked above.</p><input type="hidden" id="bkName"><small>Your name is not sent anywhere. The certificate is your own declaration, not a receipt from ACRES.</small></div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/acres" target="_blank" rel="noopener">ACRES on Giving.sg</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/optout.js?v=1207a"></script>
+<script src="assets/basket.js?v=1207a" defer></script>
+<script src="assets/square.js?v=1207a" defer></script>
+<script src="assets/season.js?v=1207a" defer></script>
+<script src="assets/site.js?v=1207a" defer></script>
+</body>
+</html>

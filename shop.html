@@ -21,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1206s">
-<link rel="stylesheet" href="assets/square.css?v=1206s">
-<link rel="stylesheet" href="assets/shop.css?v=1206s">
+<link rel="stylesheet" href="assets/site.css?v=1207a">
+<link rel="stylesheet" href="assets/square.css?v=1207a">
+<link rel="stylesheet" href="assets/shop.css?v=1207a">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
     <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shop (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
         <li><a href="shop.html" aria-current="page">The shop</a></li>
+        <li><a href="square.html">Own your square</a></li>
         <li><a href="kids.html">Kids' art market</a></li>
         <li><a href="wayhome.html">Adopt, then send home</a></li>
         <li><a href="auction.html">Auction room</a></li>
@@ -106,7 +107,7 @@
     <h2>Four gifts <span>that rescue animals.</span></h2>
     <div class="gf">
       <a class="gf-c" href="#top"><div class="gf-pic gf-poster"><span><b>Make room.</b><i></i><i></i><i></i><i></i><i></i><i></i></span></div><b>The wild neighbours of their street</b><p>Type their postal code, not yours. Their name goes across the top, and you get a card to send them.</p><em>from $25 <span>›</span></em></a>
-      <a class="gf-c" href="#gifts"><div class="gf-pic gf-square"><i style="--h:2"></i><i style="--h:5"></i><i style="--h:3"></i><i style="--h:7"></i><i style="--h:4"></i><i style="--h:6"></i><i style="--h:9"></i><i style="--h:4"></i><i style="--h:3"></i><i style="--h:5"></i><i style="--h:3"></i><i style="--h:6"></i><i style="--h:8"></i><i style="--h:5"></i><i style="--h:2"></i><i style="--h:4"></i><i style="--h:3"></i><i style="--h:5"></i><i style="--h:7"></i><i style="--h:6"></i></div><b>Their own square of Singapore</b><p>One square kilometre, with their name on it for a year and a guardian's certificate.</p><em>$100 a year <span>›</span></em></a>
+      <a class="gf-c" href="square.html"><div class="gf-pic gf-square"><i style="--h:2"></i><i style="--h:5"></i><i style="--h:3"></i><i style="--h:7"></i><i style="--h:4"></i><i style="--h:6"></i><i style="--h:9"></i><i style="--h:4"></i><i style="--h:3"></i><i style="--h:5"></i><i style="--h:3"></i><i style="--h:6"></i><i style="--h:8"></i><i style="--h:5"></i><i style="--h:2"></i><i style="--h:4"></i><i style="--h:3"></i><i style="--h:5"></i><i style="--h:7"></i><i style="--h:6"></i></div><b>Their own square of Singapore</b><p>One square kilometre, with their name on it for a year and a guardian's certificate.</p><em>$100 a year <span>›</span></em></a>
       <a class="gf-c" href="#pack"><div class="gf-pic gf-pack" id="gfPack"><span></span><span></span><span></span></div><b>Wild Singapore on their phone</b><p>Wallpapers and a poster of real photographs. You name the price.</p><em>from $5 <span>›</span></em></a>
       <a class="gf-c" href="kids.html"><div class="gf-pic gf-kid"><span>Their drawing here</span></div><b>A child's own drawing, framed</b><p>A child draws a wild neighbour. Grandma buys the card or the print.</p><em>$5 or $20 <span>›</span></em></a>
     </div>
@@ -143,6 +144,14 @@
       <label class="wn-name" id="scnLen" hidden><span>Length of your hoarding: <b id="hdM">100</b> m</span><input type="range" id="hdLen" min="20" max="500" step="10" value="100" aria-label="Length of hoarding in metres"></label>
       <button type="button" class="btn gold" id="scnAdd">Add to basket · $25 <span>›</span></button>
     </div>
+  </div>
+</section>
+
+<section class="shd sq-promo" id="squares">
+  <div class="wrap">
+    <div><span class="eyebrow">New · prototype demo</span><h2>Own your square. <span>One square kilometre, one guardian, one year.</span></h2>
+      <p>Singapore cut into one-kilometre blocks, each raised by the kinds of animal living there. Find yours on the map and put your name on it.</p></div>
+    <a class="btn gold" href="square.html">Find my square <span>›</span></a>
   </div>
 </section>
 
@@ -247,14 +256,14 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1206s"></script>
-<script src="assets/slogans.js?v=1206s"></script>
-<script src="assets/basket.js?v=1206s" defer></script>
-<script src="assets/poster.js?v=1206s" defer></script>
-<script src="assets/gifts.js?v=1206s" defer></script>
-<script src="assets/pack.js?v=1206s" defer></script>
-<script src="assets/shop.js?v=1206s" defer></script>
-<script src="assets/season.js?v=1206s" defer></script>
-<script src="assets/site.js?v=1206s" defer></script>
+<script src="assets/optout.js?v=1207a"></script>
+<script src="assets/slogans.js?v=1207a"></script>
+<script src="assets/basket.js?v=1207a" defer></script>
+<script src="assets/poster.js?v=1207a" defer></script>
+<script src="assets/gifts.js?v=1207a" defer></script>
+<script src="assets/pack.js?v=1207a" defer></script>
+<script src="assets/shop.js?v=1207a" defer></script>
+<script src="assets/season.js?v=1207a" defer></script>
+<script src="assets/site.js?v=1207a" defer></script>
 </body>
 </html>
