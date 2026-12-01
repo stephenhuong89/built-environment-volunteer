@@ -20,10 +20,11 @@ jobs:
           python build_data.py          # no argument: leaves sites.json (the project points) as committed
           python build_guide.py         # photos and counts for the spotter's guide
           python build_beyond.py        # threatened animals by country, for the globe view
+          python build_shop.py          # verified, openly licensed photographs for the print room
       - name: Commit if changed
         run: |
           git config user.name "data-refresh"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/data/sightings.json assets/data/rare.json assets/data/guide.json assets/data/beyond.json
+          git add assets/data/sightings.json assets/data/rare.json assets/data/guide.json assets/data/beyond.json assets/data/shop.json
           git diff --cached --quiet || git commit -m "Refresh wildlife data snapshot"
           git push

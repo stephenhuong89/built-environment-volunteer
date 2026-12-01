@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The print room · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="Real, verified photographs of Singapore's wild animals. Give to ACRES on Giving.sg, then take the full-size photograph and a certificate home. This page takes no money.">
+<meta property="og:title" content="The print room · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Real photographs of real wild animals in Singapore. Give to ACRES, take one home.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1204a">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html">What the data says</a></li>
+        <li><a href="shop.html" aria-current="page">The print room</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="phero dark" id="top">
+  <div class="ph bg-owl" style="background-position:50% 22%"></div>
+  <div class="wrap">
+    <span class="eyebrow">The print room</span>
+    <h1>Give to ACRES. <span class="grad">Take a wild animal home.</span></h1>
+  </div>
+  <span class="cap">A buffy fish owl at ACRES. Photo: ACRES</span>
+</section>
+
+<section class="sec" id="room">
+  <div class="wrap">
+    <div class="rare-head">
+      <div><span class="eyebrow rv">Real photographs, real sightings</span><h2 class="rv" style="max-width:none"><span id="shN">0</span> photographs. <span class="grad">Not one made by a computer.</span></h2></div>
+      <div><p class="lead rv">Each was taken in Singapore by a named person, logged as a wild sighting, and had its species confirmed by other naturalists. Give to ACRES, then the full-size photograph is yours.</p></div>
+    </div>
+    <div class="sh-how rv">
+      <div><i>1</i><b>Choose a photograph</b><span>Every one links to its public sighting record.</span></div>
+      <div><i>2</i><b>Give to ACRES</b><span>On Giving.sg, straight to the charity. This page takes no money.</span></div>
+      <div><i>3</i><b>Take it home</b><span>Download the full-size photograph and a certificate with your name.</span></div>
+    </div>
+    <div class="sh-filter rv" id="shFilter" role="group" aria-label="Show">
+      <button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="Mam" aria-pressed="false">Mammals</button><button type="button" data-g="Ave" aria-pressed="false">Birds</button><button type="button" data-g="Rep" aria-pressed="false">Reptiles</button><button type="button" data-g="Amp" aria-pressed="false">Frogs</button>
+    </div>
+    <div class="sh-grid" id="shGrid"></div>
+
+    <div class="ram rv" style="margin-top:18px">
+      <div>
+        <span class="eyebrow">Take photographs yourself?</span>
+        <h3>Your sighting can raise money without you sending us anything.</h3>
+        <p>Log it on iNaturalist as you already do, and set the photo's licence to CC BY. Once other naturalists confirm the species, it qualifies. The most favourited are picked up here every morning. <span id="shPool">0</span> photographs in Singapore already qualify.</p>
+      </div>
+      <div class="ram-acts">
+        <a class="btn go" href="https://www.inaturalist.org/pages/help#licenses" target="_blank" rel="noopener">How to set the licence <span>›</span></a>
+        <a class="btn light edge" href="spot.html">Spotter's guide <span>›</span></a>
+        <span class="note">Nothing is uploaded to this site. Your photograph stays on iNaturalist, under your name.</span>
+      </div>
+    </div>
+
+    <p class="note rv" style="margin-top:16px"><b>How this works, plainly.</b> The photographers released these pictures under CC0 or CC BY, licences that let anyone use them, including commercially, with credit. So the photograph itself is free; what you are asked for is a gift to ACRES, and whether you give is between you and ACRES. This page cannot see your gift, takes no money and keeps no record of you. The certificate is made in your own browser from what you type, and says so. A gift on Giving.sg is a donation; buying is not involved, and ACRES has not endorsed this page. The photographers are not connected with this appeal. Pictures elsewhere on this site marked "Illustration" are computer-generated and are never offered here. Catalogue refreshed <span id="shBuilt"></span>.</p>
+  </div>
+</section>
+
+<div class="sh-modal" id="shModal" hidden role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sh-sheet">
+    <button type="button" class="sh-x" id="shClose" aria-label="Close">×</button>
+    <div class="sh-pic" id="shPic"></div>
+    <div class="sh-tx">
+      <h2 id="shName"></h2><span class="sci" id="shSci"></span>
+      <p class="sh-proof" id="shProof"></p>
+      <p class="sh-meta" id="shMeta"></p>
+      <div class="sh-step"><b>1 · Give to ACRES</b>
+        <div class="sh-amt" id="shAmt" role="group" aria-label="Amount"><button type="button" data-a="10">$10</button><button type="button" data-a="25">$25</button><button type="button" data-a="50">$50</button><button type="button" data-a="100">$100</button><button type="button" data-a="500">$500</button></div>
+        <a class="btn go" id="shGo" href="#" target="_blank" rel="noopener">Give to ACRES on Giving.sg <span>›</span></a>
+        <small>Giving.sg opens in a new tab; enter the amount there. Your gift goes straight to ACRES and may be tax deductible.</small>
+      </div>
+      <div class="sh-step" id="shStep2" hidden><b>2 · Take it home</b>
+        <a class="btn light edge" id="shDl" href="#" target="_blank" rel="noopener">Download the full-size photograph <span>›</span></a>
+        <label class="sh-who"><span>Name for the certificate</span><input type="text" id="shWho" maxlength="60" autocomplete="off" placeholder="Your name, or your company's"></label>
+        <button type="button" class="btn go" id="shCert">Make my certificate</button>
+        <div id="shCertOut" hidden><img id="shCertImg" alt="Your certificate"><a class="btn light edge" id="shCertDl" href="#">Save the certificate <span>›</span></a></div>
+        <small>Your name is not sent anywhere. The certificate is drawn on your own device.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="sec next">
+  <div class="wrap"><a class="btn go" href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Donate <span>›</span></a><a class="btn light edge" href="company.html">For your director <span>›</span></a><a class="btn light edge" href="insights.html">What the data says <span>›</span></a><a class="link" href="index.html">Live map <span>›</span></a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion" target="_blank" rel="noopener">Giving.sg campaign</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/shop.js?v=1204a" defer></script>
+<script src="assets/site.js?v=1204a" defer></script>
+</body>
+</html>
