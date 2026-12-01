@@ -159,3 +159,5 @@ body:has(.sw-hero) .canopy{display:none}
   .sw-pack{border-right:0;border-bottom:1px solid rgba(243,233,214,.25)}
   .sw-bandgrid{grid-template-columns:1fr}
 }
+
+.sw-real{margin:22px 0 0;max-width:44em;font-size:15.5px;line-height:1.55;color:#cfc4b0}.sw-real a{color:#ff8a4f}

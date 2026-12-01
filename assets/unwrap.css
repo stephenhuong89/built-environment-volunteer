@@ -1,0 +1,29 @@
+/* Street Unwrapped (unwrapped.html): a year of wild neighbours in seven tall cards */
+body:has(.uw-hero){background:#0b100d}
+.shx.uw-hero{background:radial-gradient(70% 60% at 88% 8%,rgba(242,89,28,.55),rgba(242,89,28,0) 70%),radial-gradient(50% 50% at 6% 96%,rgba(255,210,63,.22),rgba(255,210,63,0) 70%),#0b100d;overflow:hidden}
+.uw-in{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,70px);align-items:center;min-height:94svh;padding:132px var(--pad) 96px;max-width:1500px;margin:0 auto}
+.uw-tx{min-width:0}
+.uw-hero h1 span{background:linear-gradient(100deg,#ffd23f,#f2591c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uw-hero .shx-sub b{color:#ffd23f}
+.uw-tx .wn-find{max-width:100%}.uw-tx .wn-find input{min-width:0}
+.uw-demo{position:relative;height:min(74svh,640px);min-height:460px}
+.uw-m{position:absolute;top:50%;left:50%;width:min(46%,270px);aspect-ratio:9/16;border-radius:22px;padding:8% 7%;box-sizing:border-box;display:grid;align-content:start;gap:6%;color:#fff;box-shadow:0 40px 60px -26px #000;overflow:hidden;container-type:inline-size}
+.uw-m em{font-style:normal;font:800 4.6cqw/1 var(--font);letter-spacing:.3em;text-transform:uppercase}
+.uw-m b{font:800 24cqw/.9 var(--font);letter-spacing:-.05em}
+.uw-m span{font:700 8.2cqw/1.15 var(--font);letter-spacing:-.02em}
+.uw-m.a{background:#f2591c;transform:translate(-118%,-52%) rotate(-8deg)}.uw-m.a em{color:#14110d}.uw-m.a u{text-decoration:none;font:800 38cqw/1 var(--font);letter-spacing:-.05em;color:#ffd23f;-webkit-text-stroke:.9cqw #14110d;paint-order:stroke fill;align-self:end;margin-top:24%}
+.uw-m.b{background:#0f3d2e;transform:translate(-50%,-50%);z-index:2}.uw-m.b em{color:#7fe0b0}.uw-m.b b{font-size:58cqw;color:#ffd23f}
+.uw-m.c{background:#1c2260;transform:translate(18%,-48%) rotate(8deg)}.uw-m.c em{color:#ffd23f}.uw-m.c b{font-size:26cqw;color:#ffd23f}
+.uw-m.c i{position:absolute;left:7%;right:7%;bottom:12%;height:30%;background:linear-gradient(90deg,rgba(255,255,255,.3) 0 5.5cqw,transparent 5.5cqw 7.6cqw) 0 100%/7.6cqw 60% repeat-x;-webkit-mask:linear-gradient(90deg,#000 0 100%);border-bottom:.6cqw solid rgba(255,255,255,.3)}
+.uw-out{padding-bottom:clamp(40px,6vw,80px)}
+.uw-row{display:flex;gap:18px;overflow-x:auto;padding:30px var(--pad) 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.uw-card{flex:none;margin:0;scroll-snap-align:center;display:grid;gap:10px;justify-items:center}
+.uw-card canvas{display:block;width:min(300px,72vw);height:auto;border-radius:22px;box-shadow:0 30px 50px -26px #000}
+.uw-act{display:flex;gap:8px}
+.uw-act button{border:0;cursor:pointer;font:650 14px/1 var(--font);padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff}
+.uw-act button:hover{background:#ffd23f;color:#17120a}
+.uw-next{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.uw-next .btn{font-family:var(--font);font-size:16px;padding:14px 22px}
+.uw-next .btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.uw-hero .wn-say.bad{color:#ffb4a8}
+@media (max-width:1000px){.uw-in{grid-template-columns:minmax(0,1fr);padding:108px 18px 90px;min-height:0}.uw-demo{height:360px;min-height:0;order:-1;margin-top:-10px}.uw-m{width:min(40%,180px)}}

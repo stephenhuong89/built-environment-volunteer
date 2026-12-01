@@ -1629,3 +1629,27 @@ form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;
 .sr-more a b{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.sr-more a span{font-size:13px;line-height:1.35;color:rgba(255,255,255,.82)}
 @media (max-width:1000px){.sr-more div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.sr-more div{grid-template-columns:repeat(2,minmax(0,1fr))}.sr-more a{aspect-ratio:1}}
+
+/* each shop in the Shopres menu wears its own small logo */
+.nav ul.sub a.sm{display:flex;align-items:center;gap:10px}
+.sm i{flex:none;width:22px;height:22px;display:grid;place-items:center;font-style:normal;border-radius:6px}
+.sm b{font-weight:inherit}
+.sm-gal span{font:italic 600 20px/1 'Cormorant Garamond',Georgia,serif;color:#e8c987;letter-spacing:.01em}
+.sm-gal i{border-radius:2px;background:#f4efe2;box-shadow:inset 0 0 0 2px #6b4f22,inset 0 0 0 3px #d9b56a}
+.sm-uw span{font-weight:800;color:#fff;letter-spacing:-.02em}.sm-uw b{color:#ff7a3d}
+.sm-uw i{border-radius:50%;background:repeating-radial-gradient(circle at 100% 0,#ffd23f 0 3px,#f2591c 3px 7px)}
+.sm-sq span{font-weight:750;color:#fff}.sm-sq b{color:#ffcf6b}
+.sm-sq i{border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,.28) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(0deg,rgba(0,0,0,.28) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(160deg,#ffcf6b,#3f8a4e)}
+.sm-kid span{font-weight:800;color:#fff;letter-spacing:-.02em}.sm-kid b{color:#ffd23f}
+.sm-kid i{border-radius:50%;background:#ffd23f;color:#17120a}.sm-kid i::before{content:"★";font-size:13px;line-height:1}
+.sm-home span{font-weight:700;color:#fff}.sm-home b{color:#8ff0e0}
+.sm-home i{border-radius:50%;background:radial-gradient(circle at 72% 26%,#fff8c9 0 16%,transparent 18%),linear-gradient(180deg,#49b4ff,#0a3a63)}
+.sm-auc span{font-weight:800;font-size:13.5px;text-transform:uppercase;letter-spacing:.07em;background:linear-gradient(90deg,#ffcf6b,#ff7ac3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sm-auc i{border-radius:50%;background:conic-gradient(from 155deg at 50% 8%,#ffe9a8 0 50deg,#3a1140 0)}
+.sm-blt span{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:#fff}.sm-blt b{color:#f2591c}
+.sm-blt i{border-radius:4px;background:repeating-linear-gradient(135deg,#f2591c 0 5px,#14110d 5px 10px)}
+.sm-go span{font:700 16px/1 'Fredoka',var(--font);color:#fff}.sm-go b{display:inline-block;background:#ffd23f;color:#0b3a44;padding:1px 5px;border-radius:5px;transform:rotate(-4deg)}
+.sm-go i{border-radius:50%;background:#e9f4ff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #1f6fd0}
+/* on the current page (yellow) and in the light phone menu the words go dark, and the badges keep their colour */
+.nav ul.sub a.sm[aria-current=page] span,.nav ul.sub a.sm[aria-current=page] span b,.nav.open ul.sub a.sm span,.nav.open ul.sub a.sm span b{color:#17120a;background:none;-webkit-text-fill-color:#17120a}
+.nav ul.sub a.sm-go[aria-current=page] span b,.nav.open ul.sub a.sm-go span b{background:#ffd23f}
