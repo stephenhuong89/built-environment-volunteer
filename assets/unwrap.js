@@ -58,7 +58,8 @@
   function para(g, t, x, y, maxW, lh) { lines(g, t, maxW).forEach(function (l, i) { g.fillText(l, x, y + i * lh); }); return y + lines(g, t, maxW).length * lh; }
   function fit(g, t, maxW, size, weight) { var z = size; g.font = weight + ' ' + z + 'px ' + F; while (g.measureText(t).width > maxW && z > 40) { z -= 6; g.font = weight + ' ' + z + 'px ' + F; } return z; }
   function cover(g, im, x, y, w, h) { var k = Math.max(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k; g.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); }
-  function foot(g, col, extra) { g.fillStyle = col; g.font = '600 30px ' + F; g.textAlign = 'left'; g.fillText('STREET UNWRAPPED ' + YEAR, 80, H - 96); g.font = '500 26px ' + F; g.globalAlpha = .8;
+  function poss(n) { return n + (/s$/i.test(n) ? '’' : '’s'); }
+  function foot(g, col, extra) { if (!extra && S.opts.by) extra = 'Unwrapped by ' + S.opts.by + ' · for ACRES, Singapore’s wildlife rescue charity'; g.fillStyle = col; g.font = '600 30px ' + F; g.textAlign = 'left'; g.fillText('STREET UNWRAPPED ' + YEAR, 80, H - 96); g.font = '500 26px ' + F; g.globalAlpha = .8;
     g.fillText(extra || 'Sightings: iNaturalist · for ACRES, Singapore’s wildlife rescue charity', 80, H - 56); g.globalAlpha = 1; }
   function kick(g, t, col, y) { g.fillStyle = col; g.font = '800 40px ' + F; g.textAlign = 'left'; g.fillText(t.toUpperCase().split('').join(' ').replace(/   /g, '    '), 80, y || 210); }
 
@@ -68,7 +69,7 @@
     /* 1 cover */
     c = cv('Cover: ' + S.name + ', unwrapped, ' + YEAR); g = c.getContext('2d'); g.fillStyle = '#f2591c'; g.fillRect(0, 0, W, H);
     g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 6; for (k = 0; k < 9; k++) { g.beginPath(); g.arc(W + 60, 420, 180 + k * 150, 0, 7); g.stroke(); }
-    kick(g, 'Your street', '#14110d'); g.fillStyle = '#fff'; g.font = '800 196px ' + F; g.fillText('Un-', 70, 760); g.fillText('wrapped.', 70, 950);
+    kick(g, S.opts.to ? 'For ' + S.opts.to : S.opts.name ? poss(S.opts.name) + ' street' : 'Your street', '#14110d'); g.fillStyle = '#fff'; g.font = '800 196px ' + F; g.fillText('Un-', 70, 760); g.fillText('wrapped.', 70, 950);
     g.lineWidth = 10; g.strokeStyle = '#14110d'; g.font = '800 400px ' + F; g.strokeText(YEAR, 60, 1360); g.fillStyle = '#ffd23f'; g.fillText(YEAR, 60, 1360);
     g.font = '800 64px ' + F; var nm = S.name, nw; fit(g, nm, 840, 64, '800'); nw = g.measureText(nm).width; g.fillStyle = '#14110d'; rr(g, 70, 1470, nw + 90, 130, 65); g.fill(); g.fillStyle = '#fff'; g.fillText(nm, 115, 1556);
     foot(g, '#14110d'); out.push(c);
@@ -121,25 +122,25 @@
     kick(g, 'One more thing', '#f2591c'); g.fillStyle = '#fff'; g.font = '800 200px ' + F; g.fillText('Give', 70, 620); g.fillText('them a', 70, 820); g.fillStyle = '#ffd23f'; g.fillText((YEAR + 1) + '.', 70, 1020);
     g.fillStyle = 'rgba(255,255,255,.86)'; g.font = '600 54px ' + F; y = para(g, 'When one of your ' + fmt(d.kinds) + ' kinds of neighbour is hurt or trapped, ACRES is who comes.', 80, 1180, 900, 68);
     g.fillStyle = '#f2591c'; rr(g, 80, y + 40, 920, 150, 75); g.fill(); g.fillStyle = '#fff'; g.font = '800 62px ' + F; g.textAlign = 'center'; g.fillText('giving.sg/acres', 540, y + 136); g.textAlign = 'left';
-    g.fillStyle = '#fff'; g.font = '700 48px ' + F; g.fillText('Rescue hotline 9783 7782', 80, y + 290); g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '500 40px ' + F; g.fillText('7am to 1am, every day', 80, y + 346);
+    g.fillStyle = '#fff'; g.font = '700 48px ' + F; g.fillText('Rescue hotline 9783 7782', 80, y + 290); g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '500 40px ' + F; g.fillText('7am to 1am, every day', 80, y + 346); if (S.opts.from) { g.fillStyle = '#ffd23f'; g.font = '700 54px ' + F; g.fillText('From ' + S.opts.from, 80, y + 450); }
     foot(g, '#fff', 'A prototype by CVC Engineers, an advocate for ACRES. Not an ACRES product.'); out.push(c);
     return out; }
 
   /* ---- putting it on the page ---- */
   function save(c, i) { c.toBlob(function (b) { if (!b) return; var u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = 'street-unwrapped-' + YEAR + '-' + (i + 1) + '.jpg'; document.body.appendChild(l); l.click(); l.parentNode.removeChild(l); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }, 'image/jpeg', .9); }
   function share(c, i) { c.toBlob(function (b) { if (!b) return; var f = new File([b], 'street-unwrapped-' + (i + 1) + '.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'Street Unwrapped ' + YEAR }).catch(function () {}); else save(c, i); }, 'image/jpeg', .9); }
-  function show(d) { var list = cards(d), row = $('#uwRow'); row.innerHTML = '';
+  function show(d, again) { S.d = d; var list = cards(d), row = $('#uwRow'); S.list = list; row.innerHTML = '';
     list.forEach(function (c, i) { var f = document.createElement('figure'), b = document.createElement('div'); f.className = 'uw-card'; b.className = 'uw-act';
       b.innerHTML = '<button type="button" data-a="save">Save</button><button type="button" data-a="share">Share</button>'; b.addEventListener('click', function (e) { var a = e.target.getAttribute('data-a'); if (a === 'save') save(c, i); if (a === 'share') share(c, i); });
       f.appendChild(c); f.appendChild(b); row.appendChild(f); });
     $('#uwAll').onclick = function () { list.forEach(function (c, i) { setTimeout(function () { save(c, i); }, i * 350); }); };
     $('#uwPoster').href = 'shop.html?place=' + S.lat + ',' + S.lng + ',' + encodeURIComponent(S.name);
     $('#uwSquare').href = 'square.html' + (S.rank ? '#' + S.rank.code : '');
-    $('#uwOut').hidden = false; $('#uwPlace').textContent = S.name;
+    $('#uwOut').hidden = false; $('#uwPlace').textContent = S.name; if (again) return;
     $('#uwOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); say('Done. Seven cards for ' + S.name + '. Save them or send them on.'); }
 
   function make(lat, lng, name) { if (busy) return; if (!inSG(lat, lng)) { say('That spot is outside Singapore. This works for places in Singapore.', true); return; }
-    busy = true; S = { lat: lat, lng: lng, name: name, rank: rank(lat, lng) }; say('Counting ' + YEAR + ' around ' + name + '…');
+    busy = true; S = { lat: lat, lng: lng, name: name, rank: rank(lat, lng), opts: {} }; say('Counting ' + YEAR + ' around ' + name + '…');
     gather(lat, lng, 0.0055).then(function (d) { return d.kinds >= 5 ? d : gather(lat, lng, 0.011); }).then(function (d) {
       if (!d.kinds) { busy = false; say('Nobody recorded a wild animal near ' + name + ' in ' + YEAR + '. That is not the same as none living there. Try a park or a canal nearby.', true); return; }
       var rare = null; d.sp.forEach(function (x) { var st = ((x.taxon.conservation_status || {}).status || '').toLowerCase(), sc = (STATUS[st] ? ({ cr: 0, en: 1, vu: 2, nt: 3 })[st] : 9) * 1e9 + (x.taxon.observations_count || 1e8); if (!rare || sc < rare.sc) rare = { taxon: x.taxon, count: x.count, st: st, sc: sc }; });
@@ -147,6 +148,15 @@
       var want = d.sp.slice(0, 5).map(function (x) { return photo(x.taxon).then(function (p) { x.ph = p; }); }); want.push(photo(rare.taxon).then(function (p) { rare.ph = p; }));
       return Promise.all(want).then(function () { return document.fonts && document.fonts.ready; }).then(function () { busy = false; show(d); }); })
       .catch(function () { busy = false; say('The sightings service did not answer. Wait a minute and try again.', true); }); }
+
+  /* the paid editions: the basket opens ACRES' own page on Giving.sg; when the visitor comes back the cards are redrawn with the names and saved */
+  function upsay(t) { $('#uwUpSay').textContent = t; }
+  each('[data-up]', function (b) { b.addEventListener('click', function () { if (!S || !S.d || !window.BEV_BASKET) return; var k = b.getAttribute('data-up'), v = function (id) { return ($(id).value || '').trim().replace(/[<>]/g, ''); }, o, item;
+    if (k === 'name') { if (!v('#uwName')) { upsay('Type the name for the cover first.'); $('#uwName').focus(); return; } o = { name: v('#uwName') }; item = { id: 'unwrapped-name', title: 'Street Unwrapped · name edition', sub: poss(o.name) + ' street · ' + S.name, amount: 5 }; }
+    if (k === 'gift') { if (!v('#uwTo') || !v('#uwFrom')) { upsay('Type both names first: theirs and yours.'); $(v('#uwTo') ? '#uwFrom' : '#uwTo').focus(); return; } o = { to: v('#uwTo'), from: v('#uwFrom') }; item = { id: 'unwrapped-gift', title: 'Street Unwrapped · gift edition', sub: 'For ' + o.to + ', from ' + o.from + ' · ' + S.name, amount: 10 }; }
+    if (k === 'co') { if (!v('#uwCo')) { upsay('Type the company or estate name first.'); $('#uwCo').focus(); return; } o = { by: v('#uwCo') }; item = { id: 'unwrapped-company', title: 'Street Unwrapped · company edition', sub: 'Unwrapped by ' + o.by + ' · ' + S.name, amount: 300 }; }
+    item.thumb = 'assets/img/mark-96.png'; item.get = function () { S.opts = o; show(S.d, true); S.list.forEach(function (c, i) { setTimeout(function () { save(c, i); }, i * 350); }); upsay('Redrawn and saving. Thank you.'); $('#uwRow').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    window.BEV_BASKET.add(item); upsay('Added to your basket. Check out, give on Giving.sg, then come back to unlock.'); }); });
 
   function esri(q) { return J(ESRI + encodeURIComponent(q)).then(function (d) { var c = (d.candidates || [])[0]; if (!c || c.score < 80 || !inSG(c.location.y, c.location.x)) throw new Error('none'); return { lat: +c.location.y.toFixed(4), lng: +c.location.x.toFixed(4) }; }); }
   function notFound() { say('That place was not found. Try a postal code, a road name or an estate.', true); }

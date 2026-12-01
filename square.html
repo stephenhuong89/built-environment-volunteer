@@ -23,9 +23,9 @@
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1208t">
-<link rel="stylesheet" href="assets/shop.css?v=1208t">
-<link rel="stylesheet" href="assets/square.css?v=1208t">
+<link rel="stylesheet" href="assets/site.css?v=1208v">
+<link rel="stylesheet" href="assets/shop.css?v=1208v">
+<link rel="stylesheet" href="assets/square.css?v=1208v">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -79,7 +79,7 @@
       <p class="sq-joke">“You think this your grandfather's road ah?” <b>“Road, no. Square, yes.”</b></p>
       <p class="shx-sub">Some families have a bungalow. Yours can have its name on a whole square kilometre of wild Singapore, one of <b id="sqAll">hundreds</b>, with a certificate for the wall. Go on, show off. Every dollar goes to ACRES.</p>
       <form id="sqFind" class="wn-find"><input type="text" id="sqQ" placeholder="Postal code, road or estate" autocomplete="off" aria-label="Place in Singapore"><button class="btn gold" type="submit">Find my square <span>›</span></button></form>
-      <div class="wn-row"><button type="button" class="wn-here" id="sqHere">◎ Use where I am now</button></div>
+      <div class="wn-row"><button type="button" class="wn-here" id="sqHere">◎ Use where I am now</button><a class="wn-here" href="#listings">▤ Browse the listings</a></div>
       <p class="wn-say" id="sqSay" aria-live="polite">Or tap any block on the map.</p>
       <div class="sq-mine" id="sqMine" hidden></div>
     </div>
@@ -100,6 +100,31 @@
     </aside>
   </div>
   <p class="shx-foot">Prototype demo, not an ACRES programme. What you type is sent to Esri or OpenStreetMap to find the place, and the square's corners to iNaturalist for its animals; this site keeps nothing. Imagery © Esri, Maxar, Earthstar Geographics.</p>
+</section>
+
+<section class="sl" id="listings">
+  <div class="wrap">
+    <div class="sl-head">
+      <div><span class="sl-eye">Listings</span><h2>Find your grandfather <span>a square.</span></h2><p>Prime plots, and a few fixer-uppers nobody has viewed. Every listing is a real square kilometre of Singapore with its real count.</p></div>
+      <div class="sl-count"><b id="slN">0</b><span>squares listed</span></div>
+    </div>
+    <div class="sl-bar">
+      <div class="sl-tabs" id="slTabs" role="group" aria-label="Grade"><button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="4" aria-pressed="false">Good Class</button><button type="button" data-g="3" aria-pressed="false">Prime</button><button type="button" data-g="1" aria-pressed="false">Fixer-uppers</button><button type="button" data-g="mine" aria-pressed="false">Mine</button></div>
+      <label class="sl-pick">District<select id="slArea"><option value="all">All Singapore</option><option>Central</option><option>North</option><option>East</option><option>West</option></select></label>
+      <label class="sl-pick">Sort by<select id="slSort"><option value="yield">Highest yield</option><option value="seen">Most viewings</option><option value="value">Best price per kind</option><option value="quiet">Quietest first</option></select></label>
+    </div>
+    <div class="sl-grid" id="slGrid" aria-live="polite"></div>
+    <button type="button" class="sl-more" id="slMore" hidden>Show more listings</button>
+    <h3 class="sl-gh">Property words, borrowed honestly</h3>
+    <dl class="sl-gloss">
+      <div><dt>Valuation</dt><dd>A reasoned opinion of what a place is worth. <b>Here:</b> where the square ranks among all the squares for kinds of animal.</dd></div>
+      <div><dt>Yield</dt><dd>What a property gives back each year, against its price. <b>Here:</b> kinds of animal on record per square kilometre.</dd></div>
+      <div><dt>Comparables</dt><dd>What similar places nearby fetched, used to check a price. <b>Here:</b> the four squares next door.</dd></div>
+      <div><dt>Tenure</dt><dd>How long a place is yours. <b>Here:</b> one year, then you renew.</dd></div>
+      <div><dt>Freehold</dt><dd>Owned outright, with no end date. <b>Here:</b> that belongs to the animals. You only put your name up.</dd></div>
+    </dl>
+    <p class="sl-fine">A playful reading of real counts. No land is sold and nothing is owned: sponsoring puts a name on a square for a year, and the amounts are examples. Satellite pictures © Esri, Maxar, Earthstar Geographics. Place names © OpenStreetMap contributors. Prototype demo, not an ACRES programme.</p>
+  </div>
 </section>
 
 <section class="shd" id="league">
@@ -166,10 +191,10 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1208t"></script>
-<script src="assets/basket.js?v=1208t" defer></script>
-<script src="assets/square.js?v=1208t" defer></script>
-<script src="assets/season.js?v=1208t" defer></script>
-<script src="assets/site.js?v=1208t" defer></script>
+<script src="assets/optout.js?v=1208v"></script>
+<script src="assets/basket.js?v=1208v" defer></script>
+<script src="assets/square.js?v=1208v" defer></script>
+<script src="assets/season.js?v=1208v" defer></script>
+<script src="assets/site.js?v=1208v" defer></script>
 </body>
 </html>

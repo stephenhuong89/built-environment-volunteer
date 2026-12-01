@@ -21,10 +21,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1208t">
-<link rel="stylesheet" href="assets/square.css?v=1208t">
-<link rel="stylesheet" href="assets/unwrap.css?v=1208t">
-<link rel="stylesheet" href="assets/shop.css?v=1208t">
+<link rel="stylesheet" href="assets/site.css?v=1208v">
+<link rel="stylesheet" href="assets/square.css?v=1208v">
+<link rel="stylesheet" href="assets/unwrap.css?v=1208v">
+<link rel="stylesheet" href="assets/shop.css?v=1208v">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -95,6 +95,15 @@
   </div>
   <div class="uw-row" id="uwRow"></div>
   <div class="wrap uw-next"><button type="button" class="btn gold" id="uwAll">Save all seven</button><a class="btn ghost" id="uwPoster" href="shop.html">Frame this street as a poster <span>›</span></a><a class="btn ghost" id="uwSquare" href="square.html">Put your name on this square <span>›</span></a><a class="btn ghost" href="https://www.giving.sg/acres" target="_blank" rel="noopener">Give to ACRES <span>›</span></a></div>
+  <div class="wrap uw-upw">
+    <h3 class="uw-uph">Make it yours. <span>Every dollar to ACRES.</span></h3>
+    <div class="uw-ups">
+      <div class="uw-up"><span>Name edition</span><b>$5</b><p>Your family's name on the cover, the way you would sign a card. All seven cards, redrawn.</p><input type="text" id="uwName" maxlength="22" placeholder="The Lims" autocomplete="off" aria-label="Name for the cover"><button type="button" class="btn gold" data-up="name">Add · $5</button></div>
+      <div class="uw-up"><span>Gift edition</span><b>$10</b><p>Unwrap a friend's street and sign it. Their name on the cover, yours on the last card.</p><input type="text" id="uwTo" maxlength="22" placeholder="For: their name" autocomplete="off" aria-label="Their name"><input type="text" id="uwFrom" maxlength="22" placeholder="From: your name" autocomplete="off" aria-label="Your name"><button type="button" class="btn gold" data-up="gift">Add · $10</button></div>
+      <div class="uw-up uw-hot"><span>Company edition</span><b>$300</b><p>Your office, school, condo or show flat, unwrapped, with your name on every card. Made for agents, developers and management committees.</p><input type="text" id="uwCo" maxlength="30" placeholder="Company or estate name" autocomplete="off" aria-label="Company or estate name"><button type="button" class="btn gold" data-up="co">Add · $300</button></div>
+    </div>
+    <p class="uw-upf" id="uwUpSay" aria-live="polite">Example amounts. Checkout opens ACRES' own page on Giving.sg: this page takes no money and cannot see your gift. After you give, the redrawn cards unlock and save to your phone.</p>
+  </div>
 </section>
 
 <section class="shd alt" id="how">
@@ -106,9 +115,21 @@
       <div><i>02</i><b>A quiet street is not an empty one</b><p>The cards count what was recorded, not what lives there. A street nobody has looked at will look bare. The cure is to go out and log what you see.</p></div>
       <div><i>03</i><b>Yours to share</b><p>The cards are drawn in your browser and saved to your own phone. The photographs are of the same kinds of animal in Singapore, under CC0 or CC BY, with the photographer credited on the card.</p></div>
     </div>
-    <p class="shd-note"><b>How this stands, plainly.</b> A prototype by CVC Engineers, an advocate for ACRES. It is not an ACRES product and ACRES has not endorsed it. It takes no money and keeps no data. The "kind of street" on the sixth card is a light-hearted label worked out from the mix of animals recorded; it is not a scientific classification.</p>
+    <p class="shd-note"><b>How this stands, plainly.</b> A prototype by CVC Engineers, an advocate for ACRES. It is not an ACRES product and ACRES has not endorsed it. It takes no money and keeps no data: the paid editions are examples, and checkout is ACRES' own page on Giving.sg. The "kind of street" on the sixth card is a light-hearted label worked out from the mix of animals recorded; it is not a scientific classification.</p>
   </div>
 </section>
+
+<button type="button" class="bk-pill" id="bkPill" hidden></button>
+<div class="bk" id="bk" hidden role="dialog" aria-modal="true" aria-label="Basket">
+  <aside class="bk-panel">
+    <header><b>Your basket</b><button type="button" id="bkClose" aria-label="Close">×</button></header>
+    <ul id="bkList"></ul>
+    <div class="bk-total"><span>Total, all to ACRES</span><b id="bkTotal">$0</b></div>
+    <div id="bkStep0"><button type="button" class="btn gold" id="bkGo">Check out <span>›</span></button><small>Giving.sg opens in a new tab. This page takes no money and cannot see your gift.</small></div>
+    <div id="bkStep1" hidden><p>Giving.sg is open in another tab. Give <b id="bkAmt">$0</b> to ACRES there, then come back.</p><button type="button" class="btn gold" id="bkDone">I have given. Unlock my files <span>›</span></button><button type="button" class="bk-link" id="bkBack">Change my basket</button></div>
+    <div id="bkStep2" hidden><p><b>Thank you.</b> Your files are unlocked above.</p><input type="hidden" id="bkName"><small>Nothing is sent anywhere. The certificate is your own declaration, not a receipt from ACRES.</small></div>
+  </aside>
+</div>
 
 <!-- sr-more --><nav class="sr-more" aria-label="More from Shopres"><h2>More from <span>Shopres</span></h2><div><a href="shop.html" style="background-image:url(assets/img/scene-home.jpg)"><b>La Galerie</b><span>Your street's wild neighbours, framed.</span></a><a href="square.html" style="background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 22px),linear-gradient(160deg,#ffcf6b,#3f8a4e 45%,#12382a)"><b>My grandfather's square</b><span>A square kilometre with your name on it.</span></a><a href="kids.html" style="background-image:url(assets/img/kids-stars.jpg);background-position:72% center"><b>Little Towkays</b><span>Kids' art, sold for the wild.</span></a><a href="wayhome.html" style="background-image:url(assets/img/home-sea.jpg);background-position:74% center"><b>Ticket Home</b><span>Buy a wild neighbour its ticket home.</span></a><a href="auction.html" style="background-image:url(assets/img/lot-night.jpg);background-position:68% center"><b>Auction Night</b><span>Artists give. Collectors bid.</span></a><a href="sitewear.html" style="background-image:url(assets/img/wear-crew.jpg)"><b>Built Different</b><span>Construction fashion and gym.</span></a><a href="game.html" style="background-image:url(assets/img/go-squad.jpg);background-position:56% center"><b>Wild Neighbours GO</b><span>Spot them all. Catch none.</span></a></div></nav><!-- /sr-more -->
 
@@ -125,9 +146,10 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1208t"></script>
-<script src="assets/unwrap.js?v=1208t" defer></script>
-<script src="assets/season.js?v=1208t" defer></script>
-<script src="assets/site.js?v=1208t" defer></script>
+<script src="assets/optout.js?v=1208v"></script>
+<script src="assets/basket.js?v=1208v" defer></script>
+<script src="assets/unwrap.js?v=1208v" defer></script>
+<script src="assets/season.js?v=1208v" defer></script>
+<script src="assets/site.js?v=1208v" defer></script>
 </body>
 </html>

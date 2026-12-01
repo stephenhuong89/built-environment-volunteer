@@ -66,6 +66,7 @@
   /* ── one square ── */
   function nameOf(a) { return a.neighbourhood || a.suburb || a.quarter || a.residential || a.road || a.city_district || a.town || ''; }
   function pick(q, label) {
+    if (!label && SL.names[q.code]) label = SL.names[q.code][0];
     cur = q; spin = false; box.classList.add('picked');
     var c = centre(q);
     if (ready) { map.getSource('sel').setData({ type: 'FeatureCollection', features: [feature(q)] });
@@ -88,7 +89,7 @@
     var own = mine.filter(function (m) { return m.code === q.code; })[0];
     $('#sqState').textContent = own ? 'Sponsored by ' + own.name + ' (on this device)' : 'Not yet sponsored'; $('#sqState').className = 'sq-state' + (own ? ' on' : '');
     $('#sqPics').innerHTML = ''; q.pics = null; price();
-    if (!label) J(OSM + 'reverse?format=json&zoom=16&lat=' + c[1].toFixed(4) + '&lon=' + c[0].toFixed(4)).then(function (r) { if (cur !== q) return; q.place = nameOf(r.address || {}) || 'Singapore'; $('#sqPlace').textContent = q.place; }).catch(function () { if (cur === q) { q.place = 'Singapore'; $('#sqPlace').textContent = q.place; } });
+    if (!label) J(OSM + 'reverse?format=json&zoom=16&lat=' + c[1].toFixed(4) + '&lon=' + c[0].toFixed(4)).then(function (r) { if (cur !== q) return; var ad = r.address || {}; q.place = (ad.country_code || 'sg') === 'sg' ? (nameOf(ad) || 'Singapore') : 'Singapore’s edge'; $('#sqPlace').textContent = q.place; }).catch(function () { if (cur === q) { q.place = 'Singapore'; $('#sqPlace').textContent = q.place; } });
     else q.place = label;
     if (!q.empty) photos(q);
     if (history.replaceState) history.replaceState(null, '', '#' + q.code);
@@ -169,6 +170,33 @@
         flags(); if (cur === q) { $('#sqState').textContent = 'Sponsored by ' + name + ' (on this device)'; $('#sqState').className = 'sq-state on'; } } }); });
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-code]'); if (!b || !D || !D.byCode[b.dataset.code]) return; $('#top').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); pick(D.byCode[b.dataset.code]); });
 
+  /* ── the listings: the squares read like a property portal. Names come from a small file built from OpenStreetMap; every figure is the square's own count ── */
+  var SL = { g: 'all', a: 'all', sort: 'yield', n: 12, names: {} };
+  function grade(q) { return q.empty || !q.n ? 0 : q.pct >= 95 ? 4 : q.pct >= 75 ? 3 : q.pct >= 40 ? 2 : 1; }
+  function district(q) { var c = centre(q); return c[1] >= 1.40 ? 'North' : c[0] >= 103.90 ? 'East' : c[0] < 103.75 ? 'West' : 'Central'; }
+  function listing(q) { var nm = SL.names[q.code] || ['Square ' + q.code, '', ''], b = bounds(q.r, q.c), gr = grade(q), own = mine.filter(function (m) { return m.code === q.code; })[0],
+      G = ['Unviewed', 'Fixer-upper', 'Heartland favourite', 'Prime district', 'Good Class Square'][gr], per = q.n ? '$' + (PRICE.home / q.n).toFixed(2) + ' per kind' : 'no kinds yet',
+      pic = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=' + b.map(function (v) { return v.toFixed(5); }).join(',') + '&bboxSR=4326&imageSR=3857&size=480,340&format=jpg&f=image';
+    return '<article class="sl-card"><button type="button" class="sl-pic" data-code="' + q.code + '" aria-label="View square ' + q.code + ', ' + esc(nm[0]) + '"><img loading="lazy" src="' + pic + '" alt=""><span class="sl-grade g' + gr + '">' + G + '</span>' +
+      (own ? '<span class="sl-sold">Sponsored · ' + esc(own.name) + '</span>' : q.pct >= 99 ? '<span class="sl-hot">Top 1%</span>' : '') + '<span class="sl-kinds">' + fmt(q.n) + ' kinds</span></button>' +
+      '<div class="sl-body"><div class="sl-price"><b>S$' + fmt(PRICE.home) + '</b><span>a year</span><em>' + per + '</em></div><h3>' + esc(nm[0]) + '</h3><p class="sl-addr">Square ' + q.code + ' · ' + district(q) + (nm[1] && nm[1] !== nm[0] ? ' · ' + esc(nm[1]) : '') + '</p>' +
+      '<ul class="sl-spec"><li><b>' + fmt(q.g[1]) + '</b>birds</li><li><b>' + fmt(q.g[2]) + '</b>reptiles</li><li><b>' + fmt(q.g[0]) + '</b>mammals</li><li><b>' + fmt(q.g[3]) + '</b>frogs</li></ul>' +
+      '<p class="sl-top">' + (q.top.length ? 'Most recorded: ' + esc(q.top.slice(0, 3).join(', ')) : 'Nothing recorded yet. First viewer names the neighbours.') + '</p>' +
+      '<div class="sl-foot"><span>' + fmt(q.s) + ' viewings · 1-year tenure</span><button type="button" class="sl-view" data-code="' + q.code + '">View <i>›</i></button></div></div></article>'; }
+  function listings() { var grid = $('#slGrid'); if (!grid || !D) return;
+    var pool = D.list.filter(function (q) { return SL.names[q.code] || mine.some(function (m) { return m.code === q.code; }); });
+    var out = pool.filter(function (q) { var gr = grade(q), own = mine.some(function (m) { return m.code === q.code; });
+      return (SL.g === 'all' || (SL.g === 'mine' ? own : +SL.g === gr)) && (SL.a === 'all' || district(q) === SL.a); });
+    out.sort(SL.sort === 'seen' ? function (a, b) { return b.s - a.s; } : SL.sort === 'quiet' ? function (a, b) { return a.n - b.n || a.s - b.s; } : function (a, b) { return b.n - a.n; });
+    $('#slN').textContent = fmt(out.length);
+    grid.innerHTML = out.length ? out.slice(0, SL.n).map(listing).join('') : '<p class="sl-none">' + (SL.g === 'mine' ? 'No squares in your name on this device yet. View one and put your grandfather’s name on it.' : 'Nothing listed in this district at this grade. Try All Singapore.') + '</p>';
+    $('#slMore').hidden = out.length <= SL.n; }
+  if ($('#slTabs')) {
+    $('#slTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; SL.g = b.dataset.g; SL.n = 12; Array.prototype.forEach.call(this.children, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); listings(); });
+    $('#slArea').addEventListener('change', function () { SL.a = this.value; SL.n = 12; listings(); });
+    $('#slSort').addEventListener('change', function () { SL.sort = this.value; SL.n = 12; listings(); });
+    $('#slMore').addEventListener('click', function () { SL.n += 12; listings(); }); }
+
   /* ── the league: richest squares, and the quiet ones nobody has looked at ── */
   function league() {
     var top = D.list.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 10), quiet = D.list.filter(function (q) { return q.s <= 3; }).length;
@@ -182,6 +210,7 @@
     var sorted = D.list.map(function (q) { return q.n; }).sort(function (a, b) { return a - b; });
     D.list.forEach(function (q) { q.code = code(q.r, q.c); BY[q.r + '_' + q.c] = q; D.byCode[q.code] = q; var lo = 0; while (lo < sorted.length && sorted[lo] < q.n) lo++; q.pct = Math.round(lo / sorted.length * 100); });
     league(); price();
+    J('assets/data/square-names.json').then(function (n) { SL.names = n.names || {}; listings(); }).catch(function () { listings(); });
     var rich = D.list.slice().sort(function (a, b) { return b.n - a.n; })[0]; if (rich && $('#sqLoopDemo')) $('#sqLoopDemo').href = 'screen.html?sq=' + rich.code;
     if (window.maplibregl) initMap(); else window.addEventListener('load', initMap);
   }).catch(function () { say('The squares could not be loaded. Please reload.', true); });
