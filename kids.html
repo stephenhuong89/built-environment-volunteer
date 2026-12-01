@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1205j">
-<link rel="stylesheet" href="assets/square.css?v=1205j">
-<link rel="stylesheet" href="assets/shop.css?v=1205j">
-<link rel="stylesheet" href="assets/kids.css?v=1205j">
+<link rel="stylesheet" href="assets/site.css?v=1205q">
+<link rel="stylesheet" href="assets/square.css?v=1205q">
+<link rel="stylesheet" href="assets/shop.css?v=1205q">
+<link rel="stylesheet" href="assets/kids.css?v=1205q">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -35,20 +35,24 @@
   <ul id="menu">
     <li><a href="index.html">Live map</a></li>
     <li><a href="why.html">Why ACRES</a></li>
-    <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
         <li><a href="volunteer.html">What your trade can do</a></li>
         <li><a href="impact.html">Effective altruism</a></li>
         <li><a href="heroes.html">Site heroes</a></li>
         <li><a href="insights.html">What the data says</a></li>
         <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
-        <li><a href="kids.html" aria-current="page">Kids' studio (demo)</a></li>
         <li><a href="company.html">For your director</a></li>
       </ul>
     </li>
     <li><a href="index.html#report">Rescue, or not?</a></li>
     <li><a href="give.html">Corporate programme</a></li>
-    <li><a href="shop.html">Shop (demo)</a></li>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shop (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="shop.html">The shop</a></li>
+        <li><a href="kids.html" aria-current="page">Kids' studio and gallery</a></li>
+      </ul>
+    </li>
   </ul>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
   <a class="btn" href="volunteer.html#join">Volunteer</a>
@@ -110,17 +114,42 @@
   </div>
 </section>
 
+<section class="kd wall" id="gallery">
+  <div class="wrap">
+    <div class="kd-h"><i>4</i><div><h2>Hang it in the gallery.</h2><p>Every drawing on this wall is for sale as a card or a print. Every dollar goes to ACRES.</p></div></div>
+    <div class="kd-submit" id="kdSubmit" hidden>
+      <label class="kd-check"><input type="checkbox" id="kdOk"><span>I am this child's parent or guardian. I agree to the drawing, first name and age being shown and sold for ACRES.</span></label>
+      <button type="button" class="btn gold" id="kdHang">Hang my drawing <span>›</span></button>
+      <p class="kd-say" id="kdHangSay" aria-live="polite"></p>
+    </div>
+    <div class="kd-wall" id="kdWall"></div>
+    <p class="kd-note">Prototype: a drawing hangs on this device only, and nothing is sent. In a real gallery a parent would send it to ACRES, ACRES would approve it, and then everyone could see and buy it. Amounts are examples.</p>
+  </div>
+</section>
+
 <section class="kd alt" id="grownups">
   <div class="wrap">
     <div class="kd-h"><div><h2>For parents and teachers.</h2></div></div>
     <div class="kd-notes">
       <div><b>Nothing leaves this device</b><p>The drawing, the name and the card are made inside your browser. This site does not upload, store or see them. A photo of a paper drawing is read on your device only.</p></div>
       <div><b>A class art-a-thon</b><p>Each child draws one animal and sends the card home. Families give to ACRES on ACRES' own Giving.sg page. The class counts the cards it sent, not the money.</p></div>
-      <div><b>A gallery needs ACRES</b><p>Showing children's drawings in public, or running a competition, needs a body that can collect them with parents' consent. That would be ACRES or a school, not this site.</p></div>
+      <div><b>The gallery needs ACRES</b><p>The wall above shows how it would work. Showing children's drawings to the public needs a body that can receive them with parents' consent and approve each one. That would be ACRES or a school, not this site.</p></div>
     </div>
     <p class="kd-note">Prototype demo. This is not an ACRES programme and ACRES has not endorsed it. The photographs are real wild animals in Singapore, logged on iNaturalist and released by their photographers under CC0 or CC BY; each is credited on the card. This page takes no money: the giving link opens ACRES' own page on Giving.sg.</p>
   </div>
 </section>
+
+<button type="button" class="bk-pill" id="bkPill" hidden></button>
+<div class="bk" id="bk" hidden role="dialog" aria-modal="true" aria-label="Basket">
+  <aside class="bk-panel">
+    <header><b>Your basket</b><button type="button" id="bkClose" aria-label="Close">×</button></header>
+    <ul id="bkList"></ul>
+    <div class="bk-total"><span>Total, all to ACRES</span><b id="bkTotal">$0</b></div>
+    <div id="bkStep0"><button type="button" class="btn gold" id="bkGo">Check out <span>›</span></button><small>Giving.sg opens in a new tab. This page takes no money and cannot see your gift.</small></div>
+    <div id="bkStep1" hidden><p>Giving.sg is open in another tab. Give <b id="bkAmt">$0</b> to ACRES there, then come back.</p><button type="button" class="btn gold" id="bkDone">I have given. Unlock my files <span>›</span></button><button type="button" class="bk-link" id="bkBack">Change my basket</button></div>
+    <div id="bkStep2" hidden><p><b>Thank you.</b> Your files are unlocked above.</p><input type="hidden" id="bkName"><small>Nothing is sent anywhere. The files are made on this device.</small></div>
+  </aside>
+</div>
 
 <footer>
   <div class="wrap">
@@ -135,7 +164,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/kids.js?v=1205j" defer></script>
-<script src="assets/site.js?v=1205j" defer></script>
+<script src="assets/basket.js?v=1205q" defer></script>
+<script src="assets/kids.js?v=1205q" defer></script>
+<script src="assets/site.js?v=1205q" defer></script>
 </body>
 </html>

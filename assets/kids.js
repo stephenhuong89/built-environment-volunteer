@@ -83,10 +83,43 @@
       var u = 'url(' + art.toDataURL('image/jpeg', .85) + ')'; Array.prototype.forEach.call(document.querySelectorAll('#kdMocks .art'), function (e) { e.style.backgroundImage = u; });
       Array.prototype.forEach.call(document.querySelectorAll('#kdMocks .lbl'), function (e) { e.textContent = name ? 'By ' + name : animal.name; });
       $('#kdShare').hidden = !(navigator.canShare && window.File && navigator.canShare({ files: [new File([b], 'card.jpg', { type: 'image/jpeg' })] }));
+      $('#kdSubmit').hidden = false;
       $('#kdOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'image/jpeg', .92);
   }
   $('#kdMake').addEventListener('click', make);
   $('#kdSave').addEventListener('click', function () { if (!cardUrl) return; var l = document.createElement('a'); l.href = cardUrl; l.download = 'my-wild-neighbour.jpg'; document.body.appendChild(l); l.click(); l.parentNode.removeChild(l); });
   $('#kdShare').addEventListener('click', function () { if (!make.blob) return; navigator.share({ files: [new File([make.blob], 'my-wild-neighbour.jpg', { type: 'image/jpeg' })], title: 'My wild neighbour', text: 'I drew a wild neighbour. Like it? Help ACRES rescue them: https://www.' + GIVE }).catch(function () {}); });
+  /* ── the gallery wall: drawings hung for sale. In this prototype they hang on this device only and nothing is sent ── */
+  var wall = []; try { wall = JSON.parse(localStorage.getItem('bevKids') || '[]'); } catch (e) { wall = []; }
+  function keep() { try { localStorage.setItem('bevKids', JSON.stringify(wall)); } catch (e) {} }
+  function hang() { var h = '';
+    for (var i = 0; i < 8; i++) { var w = wall[i], tilt = ((i * 37) % 5 - 2) * 0.7;
+      h += w ? '<figure class="on" style="--r:' + tilt + 'deg"><img src="' + w.img + '" alt="Drawing of a ' + esc(w.animal) + '"><figcaption><b>' + esc(w.who) + '</b><span>' + esc(w.animal) + '</span><div><button type="button" data-buy="card" data-i="' + i + '">Card · $5</button><button type="button" data-buy="print" data-i="' + i + '">Print · $20</button><button type="button" class="x" data-take="' + i + '" aria-label="Take it down">×</button></div></figcaption></figure>'
+        : '<figure style="--r:' + tilt + 'deg"><div></div><figcaption><span>Waiting for an artist</span></figcaption></figure>'; }
+    $('#kdWall').innerHTML = h; }
+  $('#kdHang').addEventListener('click', function () {
+    if (!strokes.length && !base) { $('#kdHangSay').textContent = 'Draw something first.'; return; }
+    if (!$('#kdOk').checked) { $('#kdHangSay').textContent = 'A parent or guardian needs to tick the box first.'; return; } $('#kdHangSay').textContent = '';
+    var name = ($('#kdName').value || '').trim().split(/\s+/)[0] || '', age = parseInt($('#kdAge').value, 10), who = (name || 'A young artist') + (age > 0 && age < 19 ? ', ' + age : '');
+    var c = document.createElement('canvas'); c.width = 1000; c.height = 750; c.getContext('2d').drawImage(drawing(), 0, 0, 1000, 750);
+    wall.unshift({ img: c.toDataURL('image/jpeg', .85), who: who, animal: animal.name }); wall = wall.slice(0, 8); keep(); hang();
+    $('#kdWall').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  /* a drawing as a file to print: a small card or an A4 print, with the artist's name under it */
+  function render(w, kind) { return new Promise(function (ok) { var im = new Image(); im.onload = function () {
+      var CW = kind === 'print' ? 2480 : 1240, CH = kind === 'print' ? 3508 : 1754, u = CW / 2480, c = document.createElement('canvas'), k = c.getContext('2d'); c.width = CW; c.height = CH;
+      k.fillStyle = '#f6f1e4'; k.fillRect(0, 0, CW, CH); var dw = 2040 * u, dh = dw * 0.75, dx = (CW - dw) / 2, dy = 520 * u;
+      k.fillStyle = '#ffffff'; k.shadowColor = 'rgba(60,45,20,.25)'; k.shadowBlur = 60 * u; k.shadowOffsetY = 24 * u; k.fillRect(dx - 50 * u, dy - 50 * u, dw + 100 * u, dh + 100 * u); k.shadowColor = 'transparent';
+      k.drawImage(im, dx, dy, dw, dh);
+      k.fillStyle = '#1d6540'; k.font = '700 ' + 52 * u + 'px ' + F; k.fillText('W I L D   N E I G H B O U R S ,   D R A W N   B Y   C H I L D R E N', dx - 50 * u, 300 * u);
+      k.fillStyle = '#17201a'; fit(k, w.who, dx - 50 * u, dy + dh + 300 * u, dw + 100 * u, 190 * u, 800);
+      k.fillStyle = '#3b463e'; k.font = '500 ' + 76 * u + 'px ' + F; k.fillText(w.animal + ' · Singapore, ' + new Date().getFullYear(), dx - 50 * u, dy + dh + 420 * u);
+      k.fillStyle = '#8a9288'; k.font = '500 ' + 40 * u + 'px ' + F; k.fillText('Sold for ACRES, Singapore’s wildlife rescue charity · Built Environment Volunteer for ACRES · prototype demo', dx - 50 * u, CH - 170 * u);
+      c.toBlob(function (b) { ok(b ? URL.createObjectURL(b) : ''); }, 'image/jpeg', .92); }; im.src = w.img; }); }
+  $('#kdWall').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.take != null) { wall.splice(+b.dataset.take, 1); keep(); hang(); return; }
+    var w = wall[+b.dataset.i], kind = b.dataset.buy; if (!w || !window.BEV_BASKET) return;
+    window.BEV_BASKET.add({ id: 'kid-' + kind + '-' + w.who + '-' + w.animal, title: w.who + ' · ' + w.animal, sub: kind === 'print' ? 'A4 print file of the drawing' : 'Card file of the drawing', amount: kind === 'print' ? 20 : 5, thumb: w.img,
+      get: function () { render(w, kind).then(function (u) { if (!u) return; var l = document.createElement('a'); l.href = u; l.download = 'drawing-' + kind + '.jpg'; document.body.appendChild(l); l.click(); l.parentNode.removeChild(l); }); } }); });
+  hang();
   redraw();
 })();

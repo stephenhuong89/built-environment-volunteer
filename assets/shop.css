@@ -19,6 +19,10 @@ body:has(.shx){background:#070b09}
 .shx-xmas{margin-top:20px;display:inline-block;font-size:15px;line-height:1.4;color:#ffe9c8;background:rgba(162,48,43,.34);box-shadow:inset 0 0 0 1px rgba(255,170,150,.4);padding:9px 16px;border-radius:18px;max-width:34em}
 .shx-xmas[hidden]{display:none}.shx-xmas b{color:#fff;margin-right:6px}
 .shx-xmas+form.wn-find{margin-top:14px}
+.wn-slog{display:flex;gap:8px}
+.wn-slog select{flex:1;min-width:0;font:600 17px var(--font);padding:11px 14px;border-radius:14px;border:0;background:#fff;color:var(--ink)}
+.wn-slog button{flex:none;width:46px;border:0;border-radius:14px;background:#ffb21a;color:#17120a;font-size:24px;line-height:1;cursor:pointer;transition:transform .3s var(--ease)}
+.wn-slog button:hover{transform:rotate(90deg)}
 .wn-gift{all:unset;cursor:pointer;font-size:15.5px;font-weight:650;color:#ffcf6b}.wn-gift:hover{text-decoration:underline}.wn-gift:focus-visible{outline:2px solid #ffcf6b;outline-offset:3px}
 .wn-giftbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px;background:rgba(162,48,43,.22);box-shadow:inset 0 0 0 1px rgba(255,170,150,.3);padding:14px;border-radius:18px;box-sizing:border-box}
 .wn-giftbox[hidden]{display:none}.wn-giftbox small{grid-column:1/-1}
@@ -162,7 +166,7 @@ body:has(.shx){background:#070b09}
 .pr{position:absolute;display:grid;gap:1cqw;justify-items:center;align-content:start;mix-blend-mode:multiply}
 .pr .art{display:block;width:100%;aspect-ratio:1;background:#ddd center/cover no-repeat;border-radius:.35cqw;filter:saturate(.94) contrast(1.03)}
 .pr .lbl{font:800 1.45cqw/1.15 var(--font);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#1c2a22;text-align:center}
-.pr .lbl::after{content:"Wild in Singapore";display:block;margin-top:.45cqw;font-weight:500;font-size:.95cqw;letter-spacing:.3em;color:#3f4d44}
+.pr .lbl::after{content:"Make room";display:block;margin-top:.45cqw;font-weight:500;font-size:.95cqw;letter-spacing:.3em;color:#3f4d44}
 .mk-tee .pr,.mk-tee-bg .pr{left:40%;top:36%;width:18%}
 .mk-tote .pr{left:39.5%;top:52%;width:20%}
 .mk-mug .pr{display:block;left:33.6%;top:33%;width:30.4%;height:37%}

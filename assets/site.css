@@ -1600,3 +1600,7 @@ form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;
 @media (max-width:1100px){.el-grid{grid-template-columns:1fr 1fr}.el-how{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.el-sheet{grid-template-columns:1fr}.el-poster canvas{height:auto;width:min(100%,300px)}.elr{grid-template-columns:34px 1fr auto;row-gap:2px}.elr span{grid-column:2}.elr small{grid-column:2/4;text-align:left}}
 @media (max-width:640px){.el-grid,.el-how{grid-template-columns:1fr}.el-nums{grid-template-columns:1fr}.el-nums div{display:flex;align-items:baseline;gap:12px}.el-nums span{margin:0}}
+
+/* a plain menu item that carries a sub-menu (Shop) */
+.nav a.dd{display:inline-flex;align-items:center;gap:7px}.nav a.dd svg{width:10px;height:7px;flex:none;transition:transform .25s var(--ease)}
+.has-sub:hover a.dd svg,.nav li.has-sub:focus-within a.dd svg{transform:rotate(180deg)}

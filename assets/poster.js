@@ -77,6 +77,16 @@
   function load(url) { return new Promise(function (ok) { var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = url + '?wn=1'; }); }
   function fit(g, text, x, y, maxW, size, weight) { g.font = weight + ' ' + size + 'px ' + F; while (g.measureText(text).width > maxW && size > 20) { size -= 2; g.font = weight + ' ' + size + 'px ' + F; } g.fillText(text, x, y); }
   function lines(g, text, x, y, maxW, lh) { var w = String(text).split(' '), l = ''; w.forEach(function (k) { var t = l ? l + ' ' + k : k; if (g.measureText(t).width > maxW && l) { g.fillText(l, x, y); y += lh; l = k; } else l = t; }); if (l) g.fillText(l, x, y); return y + lh; }
+  var SL = window.BEV_SLOGANS || ['Make room'];
+  function slogan() { var e = $('#wnSlogan'), v = (e && e.value) || SL[0]; return /[.!?]$/.test(v) ? v : v + '.'; }
+  function caps(t) { return t.toUpperCase().split('').join(' '); }
+  function headline(g, text, x, y, maxW, big, small, weight) {
+    g.font = weight + ' ' + big + 'px ' + F; var one = big; while (g.measureText(text).width > maxW && one > 40) { one -= 4; g.font = weight + ' ' + one + 'px ' + F; }
+    if (one >= small) { g.fillText(text, x, y); return; }
+    var w = text.split(' '), best = 1, gap = 1e9; for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < gap) { gap = d; best = i; } }
+    var a = w.slice(0, best).join(' '), b = w.slice(best).join(' '), sz = small; g.font = weight + ' ' + sz + 'px ' + F;
+    while (Math.max(g.measureText(a).width, g.measureText(b).width) > maxW && sz > 40) { sz -= 4; g.font = weight + ' ' + sz + 'px ' + F; }
+    g.fillText(a, x, y - sz * 0.62); g.fillText(b, x, y + sz * 0.38); }
   function draw() {
     var c = $('#wnCanvas'), g = c.getContext('2d'), G = geom(S.picks.length), tw = G.tw;
     c.width = W; c.height = H;
@@ -84,8 +94,8 @@
     var gf = gift();
     if (gf) { g.fillStyle = XMAS ? '#a2302b' : '#1d6540'; g.fillRect(0, 0, W, 132); g.fillStyle = '#fff3d6';
       fit(g, ('A ' + GIFT + ' for ' + gf.to + (gf.from ? '  ·  from ' + gf.from : '') + (XMAS ? '  ·  ' + SG.getFullYear() : '')).toUpperCase().split('').join(' '), M, 86, W - 2 * M, 44, 700); }
-    g.fillStyle = '#1d6540'; g.font = '700 46px ' + F; g.fillText('W I L D   N E I G H B O U R S   O F', M, 250);
-    g.fillStyle = '#0d1711'; fit(g, ($('#wnName').value || S.name || 'our neighbourhood').trim(), M, 440, W - 2 * M, 210, 800);
+    g.fillStyle = '#1d6540'; fit(g, caps('Wild neighbours of ' + ($('#wnName').value || S.name || 'our neighbourhood').trim()), M, 250, W - 2 * M, 46, 700);
+    g.fillStyle = '#0d1711'; headline(g, slogan(), M, 440, W - 2 * M, 210, 150, 800);
     g.fillStyle = '#3b463e'; g.font = '500 52px ' + F; g.fillText(fmt(S.species) + ' kinds of bird, mammal, reptile and frog recorded within ' + S.r + ' km', M, 545);
     g.fillStyle = '#6b756d'; g.font = '500 40px ' + F; g.fillText(fmt(S.sightings) + ' verified sightings by members of the public · Singapore', M, 608);
     S.picks.forEach(function (p, i) { var xy = G.at(i), x = xy[0], y = xy[1], im = S.ims[i];
@@ -123,8 +133,8 @@
     var c = document.createElement('canvas'), g = c.getContext('2d'), PW = 4000, PH = 2000, n = ($('#wnName').value || S.name || 'our neighbourhood').trim(), f = ($('#wnFirm').value || '').trim();
     c.width = PW; c.height = PH;
     var gr = g.createLinearGradient(0, 0, PW, PH); gr.addColorStop(0, '#0f3a28'); gr.addColorStop(1, '#1d6540'); g.fillStyle = gr; g.fillRect(0, 0, PW, PH);
-    g.fillStyle = '#ffcf6b'; g.font = '700 54px ' + F; g.fillText('W I L D   N E I G H B O U R S   O F', 150, 300);
-    g.fillStyle = '#ffffff'; fit(g, n, 150, 520, 1330, 230, 800);
+    g.fillStyle = '#ffcf6b'; fit(g, caps('Wild neighbours of ' + n), 150, 290, 1330, 50, 700);
+    g.fillStyle = '#ffffff'; headline(g, slogan(), 150, 520, 1330, 230, 150, 800);
     g.fillStyle = '#e9f3d6'; g.font = '500 66px ' + F;
     var y = lines(g, fmt(S.species) + ' kinds of bird, mammal, reptile and frog live within ' + S.r + ' km of this site.', 150, 680, 1330, 86);
     g.fillStyle = '#ffffff'; g.font = '700 66px ' + F; lines(g, f ? f + ' shares this site with them.' : 'We share this site with them.', 150, y + 40, 1330, 86);
@@ -217,6 +227,11 @@
       J(OSM + 'reverse?format=json&zoom=15&lat=' + lat + '&lon=' + lng).then(function (r) { place(lat, lng, nameOf(r.address || {})); }).catch(function () { place(lat, lng, 'our neighbourhood'); }); },
       function () { say('Location was not shared. Type a place instead.', true); }, { timeout: 10000, maximumAge: 600000 }); });
   $('#wnName').addEventListener('change', function () { if (S.picks.length) draw(); });
+  /* the line on the poster: forty to choose from, or let the dice pick */
+  (function () { var sel = $('#wnSlogan'); if (!sel) return;
+    sel.innerHTML = SL.map(function (t, i) { return '<option' + (i ? '' : ' selected') + '>' + t.replace(/[&<>]/g, '') + '</option>'; }).join('');
+    sel.addEventListener('change', function () { if (S.picks.length && !S.busy) draw(); });
+    $('#wnDice').addEventListener('click', function () { var i; do { i = Math.floor(Math.random() * SL.length); } while (SL.length > 1 && i === sel.selectedIndex); sel.selectedIndex = i; if (S.picks.length && !S.busy) draw(); }); })();
   /* gift mode */
   (function () { var b = $('#wnGift'), box = $('#wnGiftBox'); if (!b) return;
     b.textContent = '＋ Make it a ' + GIFT; var note = $('#shxSeason'); if (note && XMAS) note.hidden = false;
