@@ -21,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1209j">
-<link rel="stylesheet" href="assets/shop.css?v=1209j">
-<link rel="stylesheet" href="assets/sitewear.css?v=1209j">
+<link rel="stylesheet" href="assets/site.css?v=1209k">
+<link rel="stylesheet" href="assets/shop.css?v=1209k">
+<link rel="stylesheet" href="assets/sitewear.css?v=1209k">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -73,7 +73,7 @@
     <div class="sw-issue"><b>Drop 01</b><span>Construction fashion and gym</span><i></i><span>Concept preview</span></div>
     <h1 class="sw-mast">Built <span>Different</span></h1>
     <p class="sw-line sw-serif">Sweat. Dust. Steel. The new uniform is coming. <b>The one struggling is you.</b></p>
-    <ul class="sw-coverlines"><li><a href="#looks">The uniform</a></li><li><a href="#gym">Basic training</a></li><li><a href="#band">The shoot</a></li><li><a href="#book">Book the site</a></li><li><a href="#terms">The terms</a></li></ul>
+    <ul class="sw-coverlines"><li><a href="#looks">The uniform</a></li><li><a href="#gym">Five stations</a></li><li><a href="#band">The shoot</a></li><li><a href="#book">Book the site</a></li><li><a href="#terms">The terms</a></li></ul>
     <p class="sw-fine">A concept by CVC Engineers. Nothing is on sale and no money is taken. Prices are examples. The pictures are computer-made illustrations and show no real person. The crew are the coaches and the cast, paid and credited.</p>
   </div>
   <span class="sw-you" aria-hidden="true">You</span>
@@ -130,14 +130,32 @@
 <section class="sw-gym" id="gym">
   <div class="wrap">
     <div class="sw-head"><span class="sw-eye">Basic training</span><h2>Train like the men <em>who built your condo.</em></h2></div>
-    <figure class="sw-wide"><img src="assets/img/gym-hammer.jpg" alt="Illustration: a muscular young man in a hard hat, safety glasses, vest and gloves swings a sledgehammer onto a tractor tyre in a training yard while a construction worker in a hard hat and vest counts his swings" width="1800" height="1200" loading="lazy"><figcaption class="sw-serif">Coach has fifteen years of formwork. He is counting, and he does not round up.</figcaption><span class="sw-ill">Illustration</span></figure>
-    <ol class="sw-stations">
-      <li><i>01</i><b>Hammer and tyre</b><span>Fifty swings a side. Coach counts. Coach does not round up.</span></li>
-      <li><i>02</i><b>Sandbag carry</b><span>Twenty kilos, one lap of the yard. Their cement bags weigh more than double.</span></li>
-      <li><i>03</i><b>Rebar walk</b><span>A bundle in each hand, thirty metres, no putting down.</span></li>
-      <li><i>04</i><b>Wheelbarrow sprint</b><span>Loaded, uphill, against the clock.</span></li>
-    </ol>
-    <p class="sw-gymline"><span class="sw-ex">Example · coach-led, 60 minutes, $80</span> Helmet, boots, vest, gloves and glasses are issued at the gate and stay on. No mirrors on site. Bring your own phone.</p>
+    <div class="sw-tabs" id="swTabs" role="tablist" aria-label="Stations"></div>
+    <div class="sw-st">
+      <figure class="sw-wide sw-st-pic"><img id="swImg" src="assets/img/gym-hammer.jpg" alt="Illustration: a man in a hard hat, safety glasses, vest and gloves swings a sledgehammer onto a tractor tyre while a worker counts his swings" width="1500" height="1000" loading="lazy"><figcaption class="sw-serif" id="swCap">Coach has fifteen years of formwork. He is counting, and he does not round up.</figcaption><span class="sw-ill">Illustration</span></figure>
+      <div class="sw-st-tx">
+        <span class="sw-st-no" id="swNo">01</span>
+        <h3 id="swName">Hammer and tyre</h3>
+        <p class="sw-serif" id="swLine">Fifty swings a side. Coach counts. Coach does not round up.</p>
+        <dl class="sw-spec" id="swSpec"><div><dt>Copies</dt><dd>Striking formwork loose after a pour</dd></div><div><dt>Trains</dt><dd>Shoulders, core, grip</dd></div><div><dt>Load</dt><dd>A 4 kg sledgehammer and a tractor tyre</dd></div><div><dt>Rounds</dt><dd>50 swings a side</dd></div><div><dt>Coached by</dt><dd>A formwork carpenter</dd></div><div><dt>Site rule</dt><dd>Safety glasses on, and nobody inside the swing</dd></div></dl>
+      </div>
+    </div>
+
+    <h3 class="sw-h3">Sixty minutes, <em>minute by minute.</em></h3>
+    <div class="sw-bar" aria-hidden="true"><i class="g" style="flex:5" title="0 min: Gate"></i><i class="g" style="flex:5" title="5 min: Briefing"></i><i class="w" style="flex:5" title="10 min: Warm-up"></i><i class="s" style="flex:7" title="15 min: Station 1"></i><i class="s" style="flex:7" title="22 min: Station 2"></i><i class="s" style="flex:7" title="29 min: Station 3"></i><i class="w" style="flex:4" title="36 min: Water"></i><i class="s" style="flex:7" title="40 min: Station 4"></i><i class="s" style="flex:7" title="47 min: Station 5"></i><i class="w" style="flex:4" title="54 min: Cool down"></i><i class="g" style="flex:2" title="58 min: Gear back"></i></div>
+    <ol class="sw-time"><li class="g"><b>0<small>min</small></b><span><strong>Gate</strong>Sign in. Helmet, boots, vest, gloves and glasses issued.</span></li><li class="g"><b>5<small>min</small></b><span><strong>Briefing</strong>Where to stand, when to stop, how to lift.</span></li><li class="w"><b>10<small>min</small></b><span><strong>Warm-up</strong>Led by the coach.</span></li><li class="s"><b>15<small>min</small></b><span><strong>Station 1</strong>Hammer and tyre.</span></li><li class="s"><b>22<small>min</small></b><span><strong>Station 2</strong>Sandbag carry.</span></li><li class="s"><b>29<small>min</small></b><span><strong>Station 3</strong>Rebar walk.</span></li><li class="w"><b>36<small>min</small></b><span><strong>Water</strong>Shade and water. Not optional.</span></li><li class="s"><b>40<small>min</small></b><span><strong>Station 4</strong>Wheelbarrow sprint.</span></li><li class="s"><b>47<small>min</small></b><span><strong>Station 5</strong>Plank press.</span></li><li class="w"><b>54<small>min</small></b><span><strong>Cool down</strong>Stretch, water, your numbers read out.</span></li><li class="g"><b>58<small>min</small></b><span><strong>Gear back</strong>Everything returned, then out of the gate.</span></li></ol>
+
+    <div class="sw-gate" id="swGate">
+      <div class="sw-gate-h"><h3 class="sw-h3">Gate check</h3><p>Tick all eight and the gate opens. On a real site nobody gets past it without them.</p></div>
+      <div class="sw-chks"><button type="button" class="sw-chk" aria-pressed="false"><i></i>Helmet on, chin strap fastened</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Safety boots, steel toe</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Hi-vis vest</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Gloves</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Safety glasses</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Long trousers</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Water bottle filled</button><button type="button" class="sw-chk" aria-pressed="false"><i></i>Safety briefing heard</button></div>
+      <div class="sw-gate-f"><div class="sw-gate-bar"><i id="swGateBar"></i></div><p id="swGateSay" aria-live="polite">0 of 8. Gate closed.</p></div>
+    </div>
+    <ul class="sw-rules">
+      <li><b>Heat.</b> When the heat reading (WBGT) reaches 32°C, at least ten minutes in the shade every hour: the minimum Singapore's Ministry of Manpower sets for <a href="https://www.mom.gov.sg/heat-stress-measures-for-outdoor-work" target="_blank" rel="noopener">heavy outdoor work</a>. The crew works under it, so the session does too.</li>
+      <li><b>Weather.</b> Lightning or heavy rain stops the session.</li>
+      <li><b>Who.</b> Adults only. The coach can stop anyone, at any time, for any reason.</li>
+    </ul>
+    <p class="sw-gymline"><span class="sw-ex">Example programme · coach-led, 60 minutes, $80</span> No mirrors on site. Bring your own phone.</p>
   </div>
 </section>
 
@@ -162,7 +180,7 @@
   <div class="wrap">
     <div class="sw-head"><span class="sw-eye">Enlist</span><h2>Book the site. <em>Pay the wild.</em></h2></div>
     <div class="sw-packs">
-      <div class="sw-pack"><span>Recruit</span><b>$80</b><p>Sixty minutes, four stations, one coach from the crew.</p></div>
+      <div class="sw-pack"><span>Recruit</span><b>$80</b><p>Sixty minutes, five stations, one coach from the crew.</p></div>
       <div class="sw-pack sw-hot"><span>Front man</span><b>$350</b><p>The session, then the shoot: you at the front, the crew as your band, twenty edited pictures.</p></div>
       <div class="sw-pack"><span>Platoon</span><b>$1,500</b><p>Your gym crew or your office, ten of you, half a day. Losers carry the bags back.</p></div>
     </div>
@@ -171,6 +189,14 @@
       <li><b>A contractor opens a training yard.</b> Fenced off, never a live work area. A safety briefing first, and full gear for everyone: no helmet, no session.</li>
       <li><b>The crew are paid as coaches and cast.</b> By their own employer, on top of their wages.</li>
     </ol>
+    <div class="sw-faq">
+      <details><summary>Do I need to be fit?</summary><p>Fit enough to carry your own shopping up three floors. The coach scales every load down, never up.</p></details>
+      <details><summary>What do I wear?</summary><p>Long trousers and a T-shirt or singlet. Helmet, boots, vest, gloves and glasses are issued at the gate.</p></details>
+      <details><summary>Can I film it?</summary><p>Yes, inside the yard, phone on a tripod. Ask before you point it at anyone on the crew. They can say no.</p></details>
+      <details><summary>What if it rains?</summary><p>The session moves to another day. Lightning stops everything at once.</p></details>
+      <details><summary>Where is it, and when?</summary><p>Nowhere, and not yet. This is a concept: there is no yard, no contractor and no date.</p></details>
+      <details><summary>Where does the money go?</summary><p>It would be split between ACRES and a migrant-worker charity. The coaches would be paid by their own employer, on top of their wages.</p></details>
+    </div>
     <span class="sw-ex">Example prices · concept only · nobody has been approached</span>
     <p class="sw-real">This is not as far-fetched as it sounds. ACRES already raises money through fitness: its own site links to <a href="https://giving.sg/donate/campaign/hyrox-for-wildlife" target="_blank" rel="noopener">HYROX for Wildlife on Giving.sg</a>. That campaign is ACRES' and is real. This page is neither.</p>
   </div>
@@ -207,6 +233,7 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1209j" defer></script>
+<script src="assets/sitewear.js?v=1209k" defer></script>
+<script src="assets/site.js?v=1209k" defer></script>
 </body>
 </html>
