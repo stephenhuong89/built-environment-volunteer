@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kids' studio (demo) · Built Environment Volunteer for ACRES</title>
+<title>Kids' art market (demo) · Built Environment Volunteer for ACRES</title>
 <link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
-<meta name="description" content="A child picks a real wild animal of Singapore, draws it, and turns the drawing into a card to send to family with a link to give to ACRES. Nothing is uploaded. Prototype demo.">
-<meta property="og:title" content="Kids' studio (demo) · Built Environment Volunteer for ACRES">
-<meta property="og:description" content="Draw your wild neighbour. Turn it into a card that helps rescue it.">
+<meta name="description" content="Paintings, clay and collage that children made at school about Singapore's wild animals, sent to ACRES and sold to help rescue the real ones. Prototype demo with sample listings.">
+<meta property="og:title" content="Kids' art market (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Made at school. Sold for the wild. A kids' art market for ACRES.">
 <meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/kids.html">
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1200">
@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1205x">
-<link rel="stylesheet" href="assets/square.css?v=1205x">
-<link rel="stylesheet" href="assets/shop.css?v=1205x">
-<link rel="stylesheet" href="assets/kids.css?v=1205x">
+<link rel="stylesheet" href="assets/site.css?v=1206a">
+<link rel="stylesheet" href="assets/square.css?v=1206a">
+<link rel="stylesheet" href="assets/shop.css?v=1206a">
+<link rel="stylesheet" href="assets/kids.css?v=1206a">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
     <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shop (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
         <li><a href="shop.html">The shop</a></li>
-        <li><a href="kids.html" aria-current="page">Kids' studio and gallery</a></li>
+        <li><a href="kids.html" aria-current="page">Kids' art market</a></li>
         <li><a href="adopt.html">Adopt a wild neighbour</a></li>
         <li><a href="auction.html">Auction room</a></li>
       </ul>
@@ -63,21 +63,53 @@
 
 <section class="kd-hero" id="top">
   <div class="wrap">
-    <span class="kd-tag">Kids' studio · prototype demo</span>
-    <h1>Draw your <span>wild neighbour.</span></h1>
-    <p class="kd-sub">Pick a real animal that lives in Singapore. Draw it. Turn your drawing into a card that helps rescue it.</p>
-    <a class="btn gold" href="#pick">Start drawing <span>↓</span></a>
+    <span class="kd-tag">Kids' art market · prototype demo</span>
+    <h1>Made at school. <span>Sold for the wild.</span></h1>
+    <p class="kd-sub">A painting, a clay hornbill, a papier-mâché pangolin. If a child made it about an animal, send it to ACRES. It goes on the shelf, and every sale helps rescue the real ones.</p>
+    <div class="kd-cta"><a class="btn gold" href="#send">Send in an artwork <span>↓</span></a><a class="btn dark" href="#shelf">Browse the shelf</a></div>
   </div>
 </section>
 
-<section class="kd" id="pick">
+<section class="kd" id="shelf">
+  <div class="wrap">
+    <div class="kd-h"><div><h2>On the shelf.</h2><p>Real things, made by hand. Each one is a single original, sold once, and the money goes to ACRES.</p></div></div>
+    <div class="km-filter" id="kmFilter" role="group" aria-label="Show"><button type="button" data-k="all" aria-pressed="true">Everything</button><button type="button" data-k="paint" aria-pressed="false">Paintings and drawings</button><button type="button" data-k="craft" aria-pressed="false">Clay and craft</button><button type="button" data-k="print" aria-pressed="false">Prints and collage</button></div>
+    <div class="km-grid" id="kmGrid"></div>
+    <p class="kd-note">The six works above are sample listings: pictures made by computer to show how the shelf would look. They are not children's work and are not for sale. Real works take their place as schools and families send them in.</p>
+  </div>
+</section>
+
+<section class="kd alt" id="send">
+  <div class="wrap">
+    <div class="kd-h"><div><h2>Send in an artwork.</h2><p>Any child, any school, any material. One email does it; a teacher can send a whole class at once.</p></div></div>
+    <div class="km-steps">
+      <div><i>1</i><b>Make it</b><p>In art class, at a club or at home. A painting, a print, clay, collage, a model. It only has to be about a wild animal.</p></div>
+      <div><i>2</i><b>Photograph it and email ACRES</b><p>One or two clear photographs, the child's first name and age, what it is made of, and a grown-up's consent. The button below writes the email for you.</p></div>
+      <div><i>3</i><b>It goes on the shelf</b><p>ACRES approves each work and lists it. When it sells, ACRES tells you how to hand it over to the buyer.</p></div>
+    </div>
+    <div class="km-mail">
+      <div><b>Ready? Email it to ACRES.</b><span>The email opens in your own mail app with the questions already written. Nothing is sent through this site, and CVC never sees it.</span></div>
+      <a class="btn gold" href="mailto:comms.executive@acres.org.sg?subject=Kids%27%20art%20market%3A%20an%20artwork%20for%20ACRES&amp;body=Dear%20ACRES%2C%0A%0AWe%20would%20like%20to%20offer%20this%20artwork%20for%20the%20kids%27%20art%20market.%0A%0ATitle%20of%20the%20work%3A%0AWhat%20it%20is%20made%20of%20%28paint%2C%20clay%2C%20collage%2C%20print%20...%29%3A%0ASize%20%28cm%29%3A%0AThe%20animal%20it%20shows%3A%0AChild%27s%20first%20name%20and%20age%3A%0ASchool%20and%20class%20%28optional%29%3A%0ASuggested%20price%3A%0A%0AI%20am%20the%20child%27s%20parent%2C%20guardian%20or%20teacher.%20I%20agree%20to%20the%20work%2C%20the%20first%20name%20and%20the%20age%20being%20shown%20and%20sold%20to%20raise%20funds%20for%20ACRES.%0A%0AMy%20name%20and%20phone%20number%3A%0A%0A%28Please%20attach%20one%20or%20two%20clear%20photographs%20of%20the%20work.%29%0A">Email ACRES <span>›</span></a>
+    </div>
+    <p class="kd-note">Prototype: ACRES has not yet agreed to run this market, so please treat the button as a preview of how sending would work. The address is ACRES' own. Prices would be suggested by the family or teacher and settled by ACRES.</p>
+  </div>
+</section>
+
+<section class="kd" id="sketch">
+  <div class="wrap">
+    <div class="kd-h"><div><h2>No paint to hand? Sketch one here.</h2><p>A quick way to join in from a phone or a laptop: draw a wild neighbour on screen and turn it into a card to send to family. The real market above is for things made by hand.</p></div></div>
+    <a class="btn dark" href="#pick">Open the sketch pad <span>↓</span></a>
+  </div>
+</section>
+
+<section class="kd alt" id="pick">
   <div class="wrap">
     <div class="kd-h"><i>1</i><div><h2>Pick your animal.</h2><p>Every one of these is a real photograph of a wild animal in Singapore.</p></div></div>
     <div class="kd-pick" id="kdPick"></div>
   </div>
 </section>
 
-<section class="kd alt" id="draw">
+<section class="kd" id="draw">
   <div class="wrap">
     <div class="kd-h"><i>2</i><div><h2 id="kdDrawTitle">Now draw it.</h2><p>Use your finger or a mouse. Or draw on paper and add a photo of it.</p></div></div>
     <div class="kd-studio">
@@ -93,7 +125,7 @@
   </div>
 </section>
 
-<section class="kd" id="card">
+<section class="kd alt" id="card">
   <div class="wrap">
     <div class="kd-h"><i>3</i><div><h2>Make your card.</h2><p>Your name is up to you. Nothing you type or draw leaves this device.</p></div></div>
     <div class="kd-form">
@@ -116,26 +148,13 @@
   </div>
 </section>
 
-<section class="kd wall" id="gallery">
-  <div class="wrap">
-    <div class="kd-h"><i>4</i><div><h2>Hang it in the gallery.</h2><p>Every drawing on this wall is for sale as a card or a print. Every dollar goes to ACRES.</p></div></div>
-    <div class="kd-submit" id="kdSubmit" hidden>
-      <label class="kd-check"><input type="checkbox" id="kdOk"><span>I am this child's parent or guardian. I agree to the drawing, first name and age being shown and sold for ACRES.</span></label>
-      <button type="button" class="btn gold" id="kdHang">Hang my drawing <span>›</span></button>
-      <p class="kd-say" id="kdHangSay" aria-live="polite"></p>
-    </div>
-    <div class="kd-wall" id="kdWall"></div>
-    <p class="kd-note">Prototype: a drawing hangs on this device only, and nothing is sent. In a real gallery a parent would send it to ACRES, ACRES would approve it, and then everyone could see and buy it. Amounts are examples.</p>
-  </div>
-</section>
-
-<section class="kd alt" id="grownups">
+<section class="kd" id="grownups">
   <div class="wrap">
     <div class="kd-h"><div><h2>For parents and teachers.</h2></div></div>
     <div class="kd-notes">
-      <div><b>Nothing leaves this device</b><p>The drawing, the name and the card are made inside your browser. This site does not upload, store or see them. A photo of a paper drawing is read on your device only.</p></div>
-      <div><b>A class art-a-thon</b><p>Each child draws one animal and sends the card home. Families give to ACRES on ACRES' own Giving.sg page. The class counts the cards it sent, not the money.</p></div>
-      <div><b>The gallery needs ACRES</b><p>The wall above shows how it would work. Showing children's drawings to the public needs a body that can receive them with parents' consent and approve each one. That would be ACRES or a school, not this site.</p></div>
+      <div><b>The email goes to ACRES only</b><p>Sending an artwork opens your own mail app, addressed to ACRES. This site does not receive, store or see the email, the photographs or your details. A sketch made on this page stays on your device.</p></div>
+      <div><b>A class project</b><p>One animal each, one art lesson, one email from the teacher with every photograph attached. The class can follow its works on the shelf and see which found a home.</p></div>
+      <div><b>Consent and first names only</b><p>A work is shown with the child's first name and age, and only after a parent, guardian or teacher has agreed in the email. ACRES approves each one before it appears. No photographs of children are asked for or shown.</p></div>
     </div>
     <p class="kd-note">Prototype demo. This is not an ACRES programme and ACRES has not endorsed it. The photographs are real wild animals in Singapore, logged on iNaturalist and released by their photographers under CC0 or CC BY; each is credited on the card. This page takes no money: the giving link opens ACRES' own page on Giving.sg.</p>
   </div>
@@ -153,6 +172,23 @@
   </aside>
 </div>
 
+<div class="km-modal" id="kmModal" hidden role="dialog" aria-modal="true" aria-labelledby="kmTitle">
+  <div class="km-sheet">
+    <button type="button" class="km-x" id="kmClose" aria-label="Close">×</button>
+    <div class="km-pic" id="kmPic"></div>
+    <div class="km-tx">
+      <span class="km-sample">Sample listing</span>
+      <h2 id="kmTitle"></h2>
+      <p class="km-by" id="kmBy"></p>
+      <dl class="km-facts" id="kmFacts"></dl>
+      <b class="km-price" id="kmPrice"></b>
+      <button type="button" class="btn dark" disabled>Sample: not for sale</button>
+      <p class="km-why">A real listing would have an "Add to basket" button here. Checkout goes to ACRES on its own Giving.sg page, and ACRES arranges the hand-over with the family or school.</p>
+      <a class="btn gold" href="#send" id="kmSend">Send in a real one <span>›</span></a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="ft">
@@ -166,8 +202,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/basket.js?v=1205x" defer></script>
-<script src="assets/kids.js?v=1205x" defer></script>
-<script src="assets/site.js?v=1205x" defer></script>
+<script src="assets/basket.js?v=1206a" defer></script>
+<script src="assets/kids.js?v=1206a" defer></script>
+<script src="assets/site.js?v=1206a" defer></script>
 </body>
 </html>

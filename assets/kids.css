@@ -6,6 +6,47 @@ body:has(.kd-hero){background:#f6f1e4}
 .kd-hero h1 span{display:inline-block;color:#e2574c;transform:rotate(-2.5deg)}
 .kd-sub{font-size:clamp(18px,1.7vw,24px);line-height:1.4;max-width:30em;margin:22px 0 26px;color:#3b463e}
 .kd-hero .btn{font-family:var(--font);font-size:18px;padding:16px 28px;box-shadow:0 0 0 2px #17201a,0 6px 0 #17201a}
+.kd-cta{display:flex;gap:14px;flex-wrap:wrap}
+.kd-hero .btn.dark,.kd .btn.dark{background:#17201a;color:#fff;font-family:var(--font);font-size:18px;padding:16px 28px;box-shadow:0 0 0 2px #17201a,0 6px 0 #4a554d}
+.kd .btn.dark[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+/* the shelf */
+.km-filter{display:inline-flex;flex-wrap:wrap;gap:4px;background:#fff;padding:5px;border-radius:99px;box-shadow:0 0 0 2px #17201a;margin-bottom:24px}
+.km-filter button{font:650 15px/1 var(--font);padding:11px 16px;border:0;border-radius:99px;background:transparent;color:#4a554d;cursor:pointer}
+.km-filter button[aria-pressed=true]{background:#17201a;color:#fff}
+.km-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.km-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:3px;align-content:start;background:#fff;border-radius:26px;padding:10px 10px 18px;box-shadow:0 0 0 2px #17201a;transition:transform .25s var(--ease),box-shadow .25s}
+.km-c:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 0 0 2px #17201a,0 10px 0 #17201a}
+.km-c:focus-visible{outline:3px solid #e2574c;outline-offset:3px}
+.km-im{position:relative;display:block;aspect-ratio:1;border-radius:18px;background:#e9dfc8 center/cover;margin-bottom:10px}
+.km-im i{position:absolute;left:10px;top:10px;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#ffd76a;color:#17201a;padding:5px 10px;border-radius:99px;box-shadow:0 0 0 2px #17201a}
+.km-c b{font-size:22px;font-weight:700;letter-spacing:-.025em;padding:0 8px;color:#17201a}
+.km-m,.km-b{font-size:14.5px;color:#4a554d;padding:0 8px}.km-b{color:#6b756d}
+.km-c em{font-style:normal;font-size:26px;font-weight:700;letter-spacing:-.03em;padding:6px 8px 0;color:#1d6540}
+.km-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.km-steps div{background:#fff;border-radius:24px;padding:22px;box-shadow:0 0 0 2px #17201a}
+.km-steps i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffb21a;font-size:21px;font-weight:800;box-shadow:0 0 0 2px #17201a;transform:rotate(-6deg)}
+.km-steps b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin:14px 0 6px}
+.km-steps p{font-size:15.5px;line-height:1.45;color:#4a554d}
+.km-mail{margin-top:16px;display:flex;gap:16px 30px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#17201a;color:#fff;border-radius:28px;padding:26px}
+.km-mail div{flex:1 1 340px}.km-mail b{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em}
+.km-mail span{display:block;margin-top:6px;font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.78);max-width:44em}
+.km-mail .btn{font-family:var(--font);font-size:19px;padding:17px 30px}
+.km-modal{position:fixed;inset:0;z-index:260;background:rgba(23,32,26,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.km-modal[hidden]{display:none}
+.km-sheet{position:relative;background:#f6f1e4;border-radius:30px;overflow:hidden;width:min(1040px,100%);max-height:calc(100svh - 36px);display:grid;grid-template-columns:1.1fr 1fr;box-shadow:0 0 0 3px #17201a,0 14px 0 #17201a;animation:shIn .45s var(--ease)}
+.km-pic{background:#e9dfc8 center/cover;min-height:340px}
+.km-tx{padding:clamp(22px,3vw,40px);display:grid;gap:12px;align-content:center;justify-items:start;overflow-y:auto}
+.km-sample{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ffd76a;padding:5px 11px;border-radius:99px;box-shadow:0 0 0 2px #17201a}
+.km-tx h2{font-size:clamp(30px,3.6vw,50px);letter-spacing:-.04em;line-height:1;color:#17201a;max-width:none}
+.km-by{font-size:17px;color:#4a554d}
+.km-facts{display:grid;gap:6px;margin:4px 0;width:100%}
+.km-facts div{display:grid;grid-template-columns:110px 1fr;font-size:15.5px;border-top:1px solid rgba(23,32,26,.14);padding-top:6px}
+.km-facts dt{color:#6b756d}.km-facts dd{margin:0;font-weight:600}
+.km-price{font-size:44px;font-weight:700;letter-spacing:-.04em;color:#1d6540}
+.km-why{font-size:13.5px;line-height:1.45;color:#6b756d;max-width:32em}
+.km-tx .btn{font-family:var(--font);font-size:17px;padding:14px 24px}
+.km-tx .btn.gold{box-shadow:0 0 0 2px #17201a,0 5px 0 #17201a}
+.km-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#17201a;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .kd{padding:clamp(46px,6vw,84px) 0;background:#f6f1e4;color:#17201a}
 .kd.alt{background:#efe7d3}
 .kd-h{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
@@ -79,5 +120,5 @@ body:has(.kd-hero){background:#f6f1e4}
 .kd-notes b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
 .kd-notes p{font-size:15.5px;line-height:1.45;color:#4a554d;margin-top:8px}
 .kd-note{margin-top:22px;font-size:13px;line-height:1.55;color:#6b756d;max-width:86em}
-@media (max-width:900px){.kd-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.kd-studio,.kd-out,.kd-notes{grid-template-columns:1fr}.kd-colors{grid-template-columns:repeat(11,1fr)}.kd-ref{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.kd-out img{max-width:420px}}
+@media (max-width:900px){.km-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.km-steps{grid-template-columns:1fr}.km-sheet{grid-template-columns:1fr;overflow-y:auto}.km-pic{min-height:0;aspect-ratio:4/3}.kd-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.kd-studio,.kd-out,.kd-notes{grid-template-columns:1fr}.kd-colors{grid-template-columns:repeat(11,1fr)}.kd-ref{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.kd-out img{max-width:420px}}
 @media (max-width:560px){.kd-colors{grid-template-columns:repeat(6,1fr)}.kd-h i{width:46px;height:46px;font-size:22px}}

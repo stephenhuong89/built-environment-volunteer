@@ -83,7 +83,7 @@
       var u = 'url(' + art.toDataURL('image/jpeg', .85) + ')'; Array.prototype.forEach.call(document.querySelectorAll('#kdMocks .art'), function (e) { e.style.backgroundImage = u; });
       Array.prototype.forEach.call(document.querySelectorAll('#kdMocks .lbl'), function (e) { e.textContent = name ? 'By ' + name : animal.name; });
       $('#kdShare').hidden = !(navigator.canShare && window.File && navigator.canShare({ files: [new File([b], 'card.jpg', { type: 'image/jpeg' })] }));
-      $('#kdSubmit').hidden = false;
+      if ($('#kdSubmit')) $('#kdSubmit').hidden = false;
       $('#kdOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'image/jpeg', .92);
   }
   $('#kdMake').addEventListener('click', make);
@@ -96,8 +96,8 @@
     for (var i = 0; i < 8; i++) { var w = wall[i], tilt = ((i * 37) % 5 - 2) * 0.7;
       h += w ? '<figure class="on" style="--r:' + tilt + 'deg"><img src="' + w.img + '" alt="Drawing of a ' + esc(w.animal) + '"><figcaption><b>' + esc(w.who) + '</b><span>' + esc(w.animal) + '</span><div><button type="button" data-buy="card" data-i="' + i + '">Card · $5</button><button type="button" data-buy="print" data-i="' + i + '">Print · $20</button><button type="button" class="x" data-take="' + i + '" aria-label="Take it down">×</button></div></figcaption></figure>'
         : '<figure style="--r:' + tilt + 'deg"><div></div><figcaption><span>Waiting for an artist</span></figcaption></figure>'; }
-    $('#kdWall').innerHTML = h; }
-  $('#kdHang').addEventListener('click', function () {
+    if ($('#kdWall')) $('#kdWall').innerHTML = h; }
+  if ($('#kdHang')) $('#kdHang').addEventListener('click', function () {
     if (!strokes.length && !base) { $('#kdHangSay').textContent = 'Draw something first.'; return; }
     if (!$('#kdOk').checked) { $('#kdHangSay').textContent = 'A parent or guardian needs to tick the box first.'; return; } $('#kdHangSay').textContent = '';
     var name = ($('#kdName').value || '').trim().split(/\s+/)[0] || '', age = parseInt($('#kdAge').value, 10), who = (name || 'A young artist') + (age > 0 && age < 19 ? ', ' + age : '');
@@ -115,11 +115,39 @@
       k.fillStyle = '#3b463e'; k.font = '500 ' + 76 * u + 'px ' + F; k.fillText(w.animal + ' · Singapore, ' + new Date().getFullYear(), dx - 50 * u, dy + dh + 420 * u);
       k.fillStyle = '#8a9288'; k.font = '500 ' + 40 * u + 'px ' + F; k.fillText('Sold for ACRES, Singapore’s wildlife rescue charity · Built Environment Volunteer for ACRES · prototype demo', dx - 50 * u, CH - 170 * u);
       c.toBlob(function (b) { ok(b ? URL.createObjectURL(b) : ''); }, 'image/jpeg', .92); }; im.src = w.img; }); }
-  $('#kdWall').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
+  if ($('#kdWall')) $('#kdWall').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.take != null) { wall.splice(+b.dataset.take, 1); keep(); hang(); return; }
     var w = wall[+b.dataset.i], kind = b.dataset.buy; if (!w || !window.BEV_BASKET) return;
     window.BEV_BASKET.add({ id: 'kid-' + kind + '-' + w.who + '-' + w.animal, title: w.who + ' · ' + w.animal, sub: kind === 'print' ? 'A4 print file of the drawing' : 'Card file of the drawing', amount: kind === 'print' ? 20 : 5, thumb: w.img,
       get: function () { render(w, kind).then(function (u) { if (!u) return; var l = document.createElement('a'); l.href = u; l.download = 'drawing-' + kind + '.jpg'; document.body.appendChild(l); l.click(); l.parentNode.removeChild(l); }); } }); });
   hang();
   redraw();
+})();
+
+/* The shelf: artworks listed for sale, the way a shop lists products. Until real works are sent to ACRES these are sample
+   listings (pictures made by computer, labelled as samples, not for sale). */
+(function () {
+  'use strict';
+  var grid = document.getElementById('kmGrid'); if (!grid) return;
+  var $ = function (s) { return document.querySelector(s); };
+  var LIST = [
+    { id: 'pangolin', k: 'craft', title: 'Pangolin', what: 'Papier-mâché, poster paint', size: '32 cm long', by: 'A Primary 4 pupil', price: 60 },
+    { id: 'otters', k: 'paint', title: 'Otter family', what: 'Poster paint on paper', size: '42 × 30 cm', by: 'A Primary 3 pupil', price: 35 },
+    { id: 'hornbill', k: 'craft', title: 'Hornbill on a branch', what: 'Air-dry clay, painted', size: '14 cm tall', by: 'A Primary 5 pupil', price: 45 },
+    { id: 'kingfisher', k: 'print', title: 'Kingfisher', what: 'Torn-paper collage on card', size: '30 × 30 cm', by: 'A Primary 2 pupil', price: 30 },
+    { id: 'lizard', k: 'print', title: 'Monitor lizard', what: 'Two-colour lino print', size: '21 × 30 cm', by: 'A Secondary 1 student', price: 40 },
+    { id: 'civet', k: 'paint', title: 'Civet under the moon', what: 'Wax crayon and watercolour', size: '30 × 42 cm', by: 'A Primary 4 pupil', price: 35 }
+  ], show = 'all';
+  function draw() { grid.innerHTML = LIST.filter(function (x) { return show === 'all' || x.k === show; }).map(function (x) {
+      return '<button type="button" class="km-c" data-id="' + x.id + '"><span class="km-im" style="background-image:url(assets/img/kidart-' + x.id + '.jpg)"><i>Sample</i></span><b>' + x.title + '</b><span class="km-m">' + x.what + '</span><span class="km-b">' + x.by + '</span><em>$' + x.price + '</em></button>'; }).join(''); }
+  function open(x) { $('#kmPic').style.backgroundImage = 'url(assets/img/kidart-' + x.id + '.jpg)'; $('#kmTitle').textContent = x.title; $('#kmBy').textContent = 'By ' + x.by.charAt(0).toLowerCase() + x.by.slice(1) + ' (sample)';
+    $('#kmFacts').innerHTML = '<div><dt>Made of</dt><dd>' + x.what + '</dd></div><div><dt>Size</dt><dd>' + x.size + '</dd></div><div><dt>How many</dt><dd>One original</dd></div>'; $('#kmPrice').textContent = '$' + x.price;
+    $('#kmModal').hidden = false; document.body.classList.add('sh-open'); $('#kmClose').focus(); }
+  function close() { $('#kmModal').hidden = true; document.body.classList.remove('sh-open'); }
+  grid.addEventListener('click', function (e) { var b = e.target.closest('.km-c'); if (!b) return; open(LIST.filter(function (x) { return x.id === b.dataset.id; })[0]); });
+  $('#kmFilter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; show = b.dataset.k; Array.prototype.forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); }); draw(); });
+  $('#kmClose').addEventListener('click', close); $('#kmSend').addEventListener('click', close);
+  $('#kmModal').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#kmModal').hidden) close(); });
+  draw();
 })();

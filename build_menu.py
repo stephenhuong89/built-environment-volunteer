@@ -8,7 +8,7 @@ import glob, os, re, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CARET = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 TOP = [("index.html", "Live map"), ("why.html", "Why ACRES"), None, ("index.html#report", "Rescue, or not?"), ("give.html", "Corporate programme"), "shop"]
-SHOP = [("shop.html", "The shop"), ("kids.html", "Kids' studio and gallery"), ("adopt.html", "Adopt a wild neighbour"), ("auction.html", "Auction room")]
+SHOP = [("shop.html", "The shop"), ("kids.html", "Kids' art market"), ("adopt.html", "Adopt a wild neighbour"), ("auction.html", "Auction room")]
 SUB = [("volunteer.html", "What your trade can do"), ("impact.html", "Effective altruism"), ("heroes.html", "Site heroes"), ("insights.html", "What the data says"), ("election.html", "Wild Neighbour of the Year (demo)"), ("company.html", "For your director")]
 # While the site is a demo awaiting ACRES' agreement, every page asks search engines not to list it.
 # Set this to False (and delete the tag from the pages) when the site is ready to be found.
