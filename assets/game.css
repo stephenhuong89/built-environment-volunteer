@@ -312,7 +312,7 @@ body:has(.tz-hero) .shd-note{color:#5a6f8f}body:has(.tz-hero) .shd-note b{color:
 body:has(.tz-hero){--gf:'Fredoka',var(--font)}
 body:has(.tz-hero) :is(.tz-logo,.tz-hero h1,.tz-news h2,.tz-c>b,.shd h2,.gm-start h1,.ph figcaption b,.tz-bar nav a,.tz-play,.tz-go,.tz-kick){font-family:var(--gf)}
 body:has(.tz-hero) :is(.tz-hero h1,.tz-news h2,.shd h2,.gm-start h1){letter-spacing:-.01em}
-.wg-art{background:#7cc7f2}.wg-art img{max-height:94svh;object-position:center bottom}
+.wg-art{background:#7cc7f2}.wg-art img{max-height:94svh;object-position:center 35%}
 .wg-art b{left:var(--pad);top:clamp(16px,4.6vw,70px);bottom:auto;font:700 clamp(34px,6.6vw,116px)/.92 var(--gf);letter-spacing:-.01em;color:#fff;-webkit-text-stroke:clamp(3px,.5vw,9px) #0b1c3e;paint-order:stroke fill;text-shadow:0 clamp(4px,.6vw,10px) 0 #0b1c3e}
 .wg-art b i{font-style:normal;color:#ffd23f}
 .wg-art small{color:#0b1c3e;text-shadow:none;background:rgba(255,255,255,.75);padding:4px 9px;border-radius:99px}

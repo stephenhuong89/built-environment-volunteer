@@ -75,6 +75,16 @@
     var max = Math.max.apply(null, q.g.concat([1]));
     $('#sqBars').innerHTML = [['Birds', q.g[1]], ['Reptiles', q.g[2]], ['Mammals', q.g[0]], ['Frogs', q.g[3]]].map(function (x) { return '<div><span>' + x[0] + '</span><i><u style="width:' + Math.round(x[1] / max * 100) + '%"></u></i><b>' + fmt(x[1]) + '</b></div>'; }).join('');
     $('#sqRank').textContent = q.empty ? 'Nothing has been recorded here yet. A quiet square may simply be one nobody has looked at.' : q.pct >= 50 ? 'More kinds recorded than ' + q.pct + '% of Singapore’s squares.' : 'Most recorded here: ' + q.top.join(', ') + '.';
+    /* the valuation: the square read like a property listing. Every figure is the square's own count; the grade is its rank among all squares */
+    var top = Math.max(1, 100 - q.pct), grade = q.empty ? 'Undiscovered' : q.pct >= 95 ? 'Good Class Square' : q.pct >= 75 ? 'Prime district' : q.pct >= 40 ? 'Heartland favourite' : 'Up-and-coming',
+      nb = [['N', 1, 0], ['E', 0, 1], ['S', -1, 0], ['W', 0, -1]].map(function (d) { var x = BY[(q.r + d[1]) + '_' + (q.c + d[2])]; return d[0] + ' ' + (x ? fmt(x.n) : '0'); }).join(' · ');
+    $('#sqVal').innerHTML = '<div class="sq-val-h"><span>Valuation report</span><b class="g' + (q.empty ? 0 : q.pct >= 95 ? 4 : q.pct >= 75 ? 3 : q.pct >= 40 ? 2 : 1) + '">' + grade + '</b></div><dl>' +
+      '<div><dt>Ranking</dt><dd>' + (q.empty ? 'Unranked' : 'Top ' + top + '% of ' + fmt(D.list.length) + ' squares') + '</dd></div>' +
+      '<div><dt>Wildlife yield</dt><dd>' + fmt(q.n) + ' kinds per km²</dd></div>' +
+      '<div><dt>Comparables</dt><dd>' + nb + '</dd></div>' +
+      '<div><dt>Tenure</dt><dd>1 year, renewable</dd></div>' +
+      '<div><dt>Freehold</dt><dd>Stays with the animals</dd></div></dl>' +
+      '<p>' + (q.empty ? 'Agent’s note: nobody has viewed this one yet. First mover gets the bragging rights.' : q.pct >= 75 ? 'Agent’s note: location, location, location. Here that means water, old trees and quiet.' : 'Agent’s note: undervalued. One patient neighbour with a camera could move this square up the table.') + '</p>';
     var own = mine.filter(function (m) { return m.code === q.code; })[0];
     $('#sqState').textContent = own ? 'Sponsored by ' + own.name + ' (on this device)' : 'Not yet sponsored'; $('#sqState').className = 'sq-state' + (own ? ' on' : '');
     $('#sqPics').innerHTML = ''; q.pics = null; price();
