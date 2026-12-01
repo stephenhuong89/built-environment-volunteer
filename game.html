@@ -21,10 +21,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1206k">
-<link rel="stylesheet" href="assets/shop.css?v=1206k">
-<link rel="stylesheet" href="assets/game.css?v=1206k">
-<link rel="stylesheet" href="assets/square.css?v=1206k">
+<link rel="stylesheet" href="assets/site.css?v=1206s">
+<link rel="stylesheet" href="assets/shop.css?v=1206s">
+<link rel="stylesheet" href="assets/game.css?v=1206s">
+<link rel="stylesheet" href="assets/square.css?v=1206s">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -70,7 +70,7 @@
     <div class="gm-intro">
       <span class="shx-tag"><i></i>Game · prototype in development</span>
       <h1>Wild <span>Cards.</span></h1>
-      <p class="shx-sub">Walk your neighbourhood. Every wild animal recorded near you is a hidden card, waiting at the spot where it was seen. Get within 60 metres and it turns over.</p>
+      <p class="shx-sub">Find it. Frame it. Let it go. Every wild animal recorded near you is waiting at the spot where it was seen. Walk there, hold it in your lens with slow hands, and the card is yours. The animal never is.</p>
       <ul class="gm-rules"><li><b>You collect places, not animals.</b> The card is at a spot on the map, not on a living thing.</li><li><b>Never chase, feed or touch.</b> Nothing in this game rewards getting close.</li><li><b>See a real one?</b> Keep your distance, take a photograph, and add it to the record.</li></ul>
       <div class="gm-go"><button type="button" class="btn gold" id="gmHere">Start where I am <span>›</span></button><button type="button" class="btn ghost" id="gmDemo">Demo walk at Bishan Park</button></div>
       <p class="gm-err" id="gmErr" aria-live="polite"></p>
@@ -82,11 +82,18 @@
   </div>
   <div class="gm-reveal" id="gmReveal" hidden>
     <div class="gm-burst" id="gmBurst" aria-hidden="true"></div>
+    <div class="gm-lens" id="gmLens" hidden>
+      <div class="gm-ask" id="gmAsk"><b>Something is near.</b><span>Lift your phone and look around for it.</span><button type="button" class="btn gold" id="gmCamOn">Open my camera <span>›</span></button><button type="button" class="gm-skip" id="gmCamOff">Play without the camera</button></div>
+      <div class="gm-view" id="gmView" hidden><video id="gmCam" playsinline muted></video><div class="gm-blur" id="gmBlur"></div><i class="gm-ring" id="gmRing"></i><i class="gm-aim" aria-hidden="true"></i></div>
+      <p class="gm-lsay" id="gmLsay" aria-live="polite">Something is here. Keep it in the ring.</p>
+      <div class="gm-meter"><u id="gmMeter"></u></div>
+      <button type="button" class="gm-skip" id="gmSkip">Skip the camera</button>
+    </div>
     <div class="gm-card" id="gmCard">
       <div class="gm-back"><span>?</span></div>
       <div class="gm-front">
         <div class="gm-photo" id="gmPhoto"><em id="gmRare"></em></div>
-        <div class="gm-info"><h2 id="gmName"></h2><p class="gm-seen" id="gmSeen"></p><p class="gm-tip" id="gmTip"></p><p class="gm-hot">Hurt or trapped? Do not touch it. ACRES 9783 7782</p><p class="gm-by" id="gmBy"></p></div>
+        <div class="gm-info"><p class="gm-grade" id="gmGrade"></p><h2 id="gmName"></h2><p class="gm-seen" id="gmSeen"></p><p class="gm-tip" id="gmTip"></p><p class="gm-hot">Hurt or trapped? Do not touch it. ACRES 9783 7782</p><p class="gm-by" id="gmBy"></p></div>
       </div>
     </div>
     <button type="button" class="btn gold" id="gmKeep">Keep it</button>
@@ -102,10 +109,10 @@
     <h2>A game that sends people outside, <span>and leaves the animals alone.</span></h2>
     <div class="sq-steps">
       <div><i>01</i><b>Real animals, real places</b><p>Every card is a wild animal that somebody really recorded near you, with their own photograph. Nothing is invented and nothing is drawn by computer.</p></div>
-      <div><i>02</i><b>The walk is the game</b><p>Cards sit where the sighting was logged. You reach the place, not the animal, so there is never a reason to go close to one.</p></div>
-      <div><i>03</i><b>What it could become</b><p>Albums for every square of Singapore, streets against streets, school teams, and a golden edge on a card when its finder gives to ACRES. As an app, it could buzz as you pass one.</p></div>
+      <div><i>02</i><b>The shot, not the catch</b><p>Nothing is caught and nothing is kept. You reach the place, hold the animal in your lens without rushing, and let it go. Slow hands score best; grabbing scores worst.</p></div>
+      <div><i>03</i><b>What it could become</b><p>Animals that live only in certain places: mangrove, forest, shore. Rare ones that need tracks found first, or a visit at dusk. Albums for every square, school teams, and a golden edge on a card when its finder gives to ACRES.</p></div>
     </div>
-    <p class="shd-note"><b>How this works, plainly.</b> This is a first prototype to test the idea, not a finished game. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album is kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. This is not an ACRES programme and ACRES has not endorsed it.</p>
+    <p class="shd-note"><b>How this works, plainly.</b> This is a first prototype to test the idea, not a finished game. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance, and the camera picture, if you turn it on, never leaves your phone and is not recorded; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album is kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. This is not an ACRES programme and ACRES has not endorsed it.</p>
   </div>
 </section>
 
@@ -122,8 +129,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1206k"></script>
-<script src="assets/game.js?v=1206k" defer></script>
-<script src="assets/site.js?v=1206k" defer></script>
+<script src="assets/optout.js?v=1206s"></script>
+<script src="assets/game.js?v=1206s" defer></script>
+<script src="assets/site.js?v=1206s" defer></script>
 </body>
 </html>

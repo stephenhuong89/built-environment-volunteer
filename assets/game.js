@@ -59,17 +59,57 @@
   function check() { if (busy || !me) return; var b = nearest(); if (b && b.d <= REACH) show(b.t, true); else hud(); }
 
   /* ── a card turns over ── */
-  function show(t, fresh) { busy = true; var c = $('#gmCard');
+  /* ── the shot: hold the animal in the ring with slow hands. Nothing is caught; steadiness is the whole skill ── */
+  var GRADE = ['A glimpse', 'A good shot', 'A clean shot'], RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lens(t, done) { busy = true;
+    var box = $('#gmLens'), ask = $('#gmAsk'), view = $('#gmView'), ring = $('#gmRing'), blur = $('#gmBlur'), cam = $('#gmCam'), big = t.url.replace('medium', 'large');
+    var p = 0, slips = 0, was = false, px = -999, py = -999, t0 = 0, last = 0, live = true, stream = null, usingCam = false, gyro = false, a0 = null, b0 = null, yaw = 0, pitch = 0;
+    var off = (Math.random() < 0.5 ? -1 : 1) * (25 + Math.random() * 30);                       // where it sits: so many degrees left or right of where you first look
+    $('#gmCard').hidden = true; $('#gmKeep').hidden = true; ask.hidden = false; view.hidden = true; $('#gmLsay').textContent = ''; $('#gmMeter').style.width = '0%'; box.hidden = false; $('#gmReveal').hidden = false;
+    view.className = 'gm-view'; ring.style.backgroundImage = ''; ring.style.filter = ''; blur.style.backgroundImage = 'url(' + big + ')';
+    function pos(e) { var r = view.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }
+    function gone() { px = py = -999; }
+    function tilt(e) { var al = e.webkitCompassHeading != null ? 360 - e.webkitCompassHeading : e.alpha, be = e.beta; if (al == null || be == null) return;
+      if (a0 == null) { a0 = al; b0 = be; } gyro = true; yaw = ((al - a0 + 540) % 360) - 180; pitch = be - b0; }
+    function finish(g) { if (!live) return; live = false; window.removeEventListener('deviceorientation', tilt);
+      if (stream) { stream.getTracks().forEach(function (k) { k.stop(); }); cam.srcObject = null; }
+      box.hidden = true; $('#gmCard').hidden = false; $('#gmKeep').hidden = false; view.onpointermove = view.onpointerdown = view.onpointerleave = view.onpointerup = null; done(g); }
+    $('#gmSkip').onclick = function () { finish(0); };
+    function run() { ask.hidden = true; view.hidden = false; view.onpointermove = pos; view.onpointerdown = pos; view.onpointerleave = gone; view.onpointerup = function (e) { if (e.pointerType !== 'mouse') gone(); };
+      t0 = last = performance.now(); requestAnimationFrame(step); }
+    function step(now) { if (!live) return; var dt = Math.min(0.25, (now - last) / 1000), w = view.clientWidth, hh = view.clientHeight, q = (now - t0) / 1000, x, y, on; last = now;
+      if (usingCam && gyro) {                                                                    // turn your body: the animal stays put in the world, the phone is the window
+        x = w / 2 + (off + yaw) * (w / 46) + w * 0.05 * Math.sin(q * 1.3); y = hh / 2 + pitch * (hh / 44) + hh * 0.04 * Math.cos(q * 1.1);
+        on = Math.hypot(x - w / 2, y - hh / 2) < 70; view.classList.add('gy');
+      } else { x = w * (0.5 + 0.3 * Math.sin(q * 0.9) + 0.08 * Math.sin(q * 2.3)); y = hh * (0.5 + 0.26 * Math.cos(q * 0.7) + 0.08 * Math.sin(q * 1.9)); on = Math.hypot(px - x, py - y) < (usingCam ? 95 : 62); }
+      ring.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; if (was && !on) slips++; was = on; p = Math.max(0, Math.min(1, p + (on ? dt / 3 : -dt / 6)));
+      ring.classList.toggle('on', on); $('#gmMeter').style.width = (p * 100).toFixed(1) + '%';
+      var f = 'blur(' + ((usingCam ? 14 : 26) * (1 - p)).toFixed(1) + 'px) brightness(' + (0.55 + 0.45 * p).toFixed(2) + ')'; if (usingCam) ring.style.filter = f; else blur.style.filter = f;
+      $('#gmLsay').textContent = on ? 'Hold it… steady…' : usingCam && gyro ? (x < 0 ? 'It is to your left. Turn slowly.' : x > w ? 'It is to your right. Turn slowly.' : 'There. Bring it to the middle.') : p > 0.05 ? 'You lost it. Slowly now.' : 'Something is here. Keep it in the ring.';
+      if (p >= 1) { view.classList.add('flash'); setTimeout(function () { view.classList.remove('flash'); finish(slips <= 1 ? 2 : slips <= 4 ? 1 : 0); }, 260); return; }
+      requestAnimationFrame(step); }
+    /* both requests must be made inside the tap itself, or phones refuse them */
+    $('#gmCamOn').onclick = function () {
+      try { var D = window.DeviceOrientationEvent; if (D && D.requestPermission) D.requestPermission().then(function (r) { if (r === 'granted') window.addEventListener('deviceorientation', tilt); }).catch(function () {}); else window.addEventListener('deviceorientation', tilt); } catch (e) {}
+      var md = navigator.mediaDevices; if (!md || !md.getUserMedia) { run(); return; }
+      md.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (st) { if (!live) { st.getTracks().forEach(function (k) { k.stop(); }); return; }
+        stream = st; cam.srcObject = st; var pl = cam.play(); if (pl && pl.catch) pl.catch(function () {}); usingCam = true; view.classList.add('cam'); ring.style.backgroundImage = 'url(' + big + ')'; run(); }, function () { run(); }); };
+    $('#gmCamOff').onclick = run;
+  }
+
+  /* ── a card turns over ── */
+  function show(t, fresh) { if (fresh && !RM && !/[?&]nolens/.test(location.search)) lens(t, function (g) { card(t, true, g); }); else card(t, fresh, fresh ? 1 : (album[t.id] || {}).g); }
+  function card(t, fresh, grade) { busy = true; var c = $('#gmCard'); grade = grade == null ? 1 : grade;
     c.className = 'gm-card r' + t.r + (fresh ? '' : ' open'); $('#gmPhoto').style.backgroundImage = 'url(' + t.url.replace('medium', 'large') + ')';
-    $('#gmRare').textContent = RARE[t.r][1]; $('#gmName').textContent = t.name; $('#gmSeen').textContent = 'Seen here on ' + when(t.date) + ' · ' + t.n + (t.n === 1 ? ' record' : ' records') + ' nearby';
+    $('#gmRare').textContent = RARE[t.r][1]; $('#gmName').textContent = t.name; $('#gmGrade').textContent = GRADE[grade] + ' · left wild'; $('#gmSeen').textContent = 'Seen here on ' + when(t.date) + ' · ' + t.n + (t.n === 1 ? ' record' : ' records') + ' nearby';
     $('#gmTip').textContent = TIP[t.g] || 'Watch from a distance. If it is hurt or trapped, do not touch it.'; $('#gmBy').innerHTML = 'Photo: ' + esc(t.by) + ', ' + LIC[t.lic] + ' · <a href="https://www.inaturalist.org/observations/' + t.obs + '" target="_blank" rel="noopener">the record</a>';
-    $('#gmKeep').textContent = fresh ? 'Keep it' : 'Close'; $('#gmReveal').hidden = false;
-    if (fresh) { setTimeout(function () { c.classList.add('open'); burst(t.r); }, 650); album[t.id] = { name: t.name, url: t.url, r: t.r, by: t.by, lic: t.lic }; keep(); var m = marks[t.id]; if (m) { var e = m.getElement(); e.classList.add('got'); e.style.backgroundImage = 'url(' + t.url + ')'; } } }
+    $('#gmKeep').textContent = fresh ? 'Let it go' : 'Close'; $('#gmReveal').hidden = false;
+    if (fresh) { setTimeout(function () { c.classList.add('open'); burst(t.r); }, 650); album[t.id] = { name: t.name, url: t.url, r: t.r, g: grade, by: t.by, lic: t.lic }; keep(); var m = marks[t.id]; if (m) { var e = m.getElement(); e.classList.add('got'); e.style.backgroundImage = 'url(' + t.url + ')'; } } }
   function burst(r) { var b = $('#gmBurst'), n = 14 + r * 10, h = ''; for (var i = 0; i < n; i++) { var a = Math.random() * 360, d = 90 + Math.random() * 190; h += '<i style="--a:' + a + 'deg;--d:' + d + 'px;--t:' + (0.6 + Math.random() * 0.7) + 's"></i>'; } b.className = 'gm-burst r' + r; b.innerHTML = h; setTimeout(function () { b.innerHTML = ''; }, 1500); }
   $('#gmKeep').addEventListener('click', function () { $('#gmReveal').hidden = true; busy = false; hud(); setTimeout(check, 400); });
 
   /* ── the album ── */
-  $('#gmAlbumBtn').addEventListener('click', function () { var ids = Object.keys(album), h = ids.map(function (k) { var a = album[k]; return '<figure class="r' + a.r + '"><span style="background-image:url(' + esc(a.url) + ')"></span><figcaption><b>' + esc(a.name) + '</b><em>' + RARE[a.r][1] + '</em></figcaption></figure>'; }).join('');
+  $('#gmAlbumBtn').addEventListener('click', function () { var ids = Object.keys(album), h = ids.map(function (k) { var a = album[k]; return '<figure class="r' + a.r + '"><span style="background-image:url(' + esc(a.url) + ')"></span><figcaption><b>' + esc(a.name) + '</b><em>' + RARE[a.r][1] + ' · ' + GRADE[a.g == null ? 1 : a.g].toLowerCase() + '</em></figcaption></figure>'; }).join('');
     traces.forEach(function (t) { if (!album[t.id]) h += '<figure class="no"><span>?</span><figcaption><b>Hidden nearby</b><em>' + RARE[t.r][1] + '</em></figcaption></figure>'; });
     $('#gmAlbumGrid').innerHTML = h || '<p>No cards yet. Start walking.</p>'; $('#gmAlbum').hidden = false; });
   $('#gmAlbumClose').addEventListener('click', function () { $('#gmAlbum').hidden = true; });
