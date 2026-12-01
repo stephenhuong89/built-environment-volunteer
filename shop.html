@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The print room · Built Environment Volunteer for ACRES</title>
+<title>Shop (demo) · Built Environment Volunteer for ACRES</title>
 <link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
-<meta name="description" content="Real, verified photographs of Singapore's wild animals. Give to ACRES on Giving.sg, then take the full-size photograph and a certificate home. This page takes no money.">
-<meta property="og:title" content="The print room · Built Environment Volunteer for ACRES">
-<meta property="og:description" content="Real photographs of real wild animals in Singapore. Give to ACRES, take one home.">
+<meta name="description" content="A prototype shop for ACRES: type your street and watch its wild animals assemble into a poster, see it hung at home or on a site hoarding, and take home real, verified wildlife photographs. This page takes no money.">
+<meta property="og:title" content="Shop (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Type your street. Watch its wild animals lift off the map and become a poster. Every dollar to ACRES.">
 <meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/shop.html">
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1204h">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=1204s">
+<link rel="stylesheet" href="assets/shop.css?v=1204s">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -32,120 +35,150 @@
   <ul id="menu">
     <li><a href="index.html">Live map</a></li>
     <li><a href="why.html">Why ACRES</a></li>
-    <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
         <li><a href="volunteer.html">What your trade can do</a></li>
         <li><a href="impact.html">Effective altruism</a></li>
         <li><a href="heroes.html">Site heroes</a></li>
         <li><a href="insights.html">What the data says</a></li>
         <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
-        <li><a href="shop.html" aria-current="page">The print room (demo)</a></li>
         <li><a href="company.html">For your director</a></li>
       </ul>
     </li>
     <li><a href="index.html#report">Rescue, or not?</a></li>
     <li><a href="give.html">Corporate programme</a></li>
+    <li><a href="shop.html" aria-current="page">Shop (demo)</a></li>
   </ul>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
   <a class="btn" href="volunteer.html#join">Volunteer</a>
   <i class="prog" id="prog"></i>
 </nav>
 
-<section class="phero dark" id="top">
-  <div class="ph bg-owl" style="background-position:50% 22%"></div>
-  <div class="wrap">
-    <span class="eyebrow">The print room · prototype demo</span>
-    <h1>Give to ACRES. <span class="grad">Take a wild animal home.</span></h1>
+<section class="shx dark" id="top">
+  <div id="shMap" aria-hidden="true"></div>
+  <div class="shx-veil" aria-hidden="true"></div>
+  <div class="shx-grid" id="wn">
+    <div class="shx-tx">
+      <span class="shx-tag"><i></i>Shop · prototype demo</span>
+      <h1>Your street has <span>wild neighbours.</span></h1>
+      <p class="shx-sub">Type where you live or work. Watch every animal recorded there light up, and the real photographs lift off the map into a poster made only for that place.</p>
+      <p class="shx-xmas" id="shxSeason" hidden><b>Christmas idea</b> Type a friend's postal code and give them the wild neighbours of their own street.</p>
+      <form id="wnFind" class="wn-find"><input type="text" id="wnQ" placeholder="Postal code, road or estate" inputmode="text" autocomplete="off" aria-label="Place in Singapore"><button class="btn gold" type="submit">Show me <span>›</span></button></form>
+      <div class="wn-row"><button type="button" class="wn-here" id="wnHere">◎ Use where I am now</button></div>
+      <div class="wn-chips" id="wnChips" aria-label="Or try one of these">
+        <button type="button" data-lat="1.351" data-lng="103.848">Bishan</button><button type="button" data-lat="1.354" data-lng="103.944">Tampines</button><button type="button" data-lat="1.340" data-lng="103.706">Jurong West</button><button type="button" data-lat="1.405" data-lng="103.902">Punggol</button><button type="button" data-lat="1.348" data-lng="103.777">Bukit Timah</button><button type="button" data-lat="1.437" data-lng="103.786">Woodlands</button><button type="button" data-lat="1.283" data-lng="103.851">Raffles Place</button>
+      </div>
+      <p class="wn-say" id="wnSay" aria-live="polite">Pick a place. It takes about ten seconds.</p>
+      <div class="wn-count" id="wnCount" hidden><div><b id="wnSpecies">0</b><span>kinds of animal</span></div><div><b id="wnSight">0</b><span>verified sightings</span></div></div>
+      <div class="wn-out" id="wnOut" hidden>
+        <label class="wn-name"><span>Name on the poster</span><input type="text" id="wnName" maxlength="40" autocomplete="off"></label>
+        <button type="button" class="wn-gift" id="wnGift" aria-expanded="false" aria-controls="wnGiftBox">＋ Make it a gift</button>
+        <div class="wn-giftbox" id="wnGiftBox" hidden>
+          <label class="wn-name"><span>To</span><input type="text" id="wnTo" maxlength="28" autocomplete="off" placeholder="Their name"></label>
+          <label class="wn-name"><span>From</span><input type="text" id="wnFrom" maxlength="28" autocomplete="off" placeholder="Your name"></label>
+          <small>Their name goes across the top of the poster, and after you give you also get a gift card to send them. Names stay on this device.</small>
+        </div>
+        <p class="wn-list">On it: <span id="wnList"></span></p>
+        <button type="button" class="btn gold" id="wnNext">See it on your wall <span>↓</span></button>
+      </div>
+    </div>
+    <div class="shx-stage">
+      <div class="wn-frame" id="wnFrame"><canvas id="wnCanvas" width="2480" height="3508" aria-label="Your poster"></canvas><span class="wn-ph" id="wnPh">Your poster<br>assembles here</span></div>
+    </div>
   </div>
-  <span class="cap">A buffy fish owl at ACRES. Photo: ACRES</span>
+  <div class="wn-fly" id="wnFly" aria-hidden="true"></div>
+  <p class="shx-foot">Prototype demo, not an ACRES shop. What you type is sent to Esri or OpenStreetMap to find the place, and the spot, rounded to about 100 m, to iNaturalist for its sightings; this site keeps nothing. Imagery © Esri, Maxar, Earthstar Geographics.</p>
 </section>
 
-<section class="sec" id="room">
+<section class="shd" id="hang">
   <div class="wrap">
-    <p class="sh-demo rv"><b>Prototype demo.</b> This page shows how a photo shop for ACRES could work. It is not an ACRES shop and ACRES has not endorsed it. The photographs and the Giving.sg link are real; nothing is sold here and this page takes no money.</p>
-    <div class="pw wn rv" id="wn">
-      <span class="eyebrow">Only here · made from live records</span>
-      <h2>The wild animals of <span class="grad">your own street.</span></h2>
-      <p class="wn-sub">Type where you live or work. We look up every bird, mammal, reptile and frog that people have recorded within a kilometre, and lay the best photographs out as a poster with your neighbourhood's name on it. No two places make the same poster.</p>
-      <div class="wn-grid">
-        <div class="wn-ctl">
-          <form id="wnFind" class="wn-find"><input type="text" id="wnQ" placeholder="Road, estate or postal code" autocomplete="off" aria-label="Place in Singapore"><button class="btn gold" type="submit">Make my poster <span>›</span></button></form>
-          <button type="button" class="wn-here" id="wnHere">◎ Use where I am now</button>
-          <div class="wn-chips" id="wnChips" aria-label="Or try one of these">
-            <button type="button" data-lat="1.351" data-lng="103.848">Bishan</button><button type="button" data-lat="1.354" data-lng="103.944">Tampines</button><button type="button" data-lat="1.340" data-lng="103.706">Jurong West</button><button type="button" data-lat="1.405" data-lng="103.902">Punggol</button><button type="button" data-lat="1.348" data-lng="103.777">Bukit Timah</button><button type="button" data-lat="1.437" data-lng="103.786">Woodlands</button><button type="button" data-lat="1.283" data-lng="103.851">Raffles Place</button><button type="button" data-lat="1.307" data-lng="103.905">Marine Parade</button>
-          </div>
-          <p class="wn-say" id="wnSay" aria-live="polite">Pick a place to begin. It takes about ten seconds.</p>
-          <div class="wn-out" id="wnOut" hidden>
-            <label class="wn-name"><span>Name on the poster</span><input type="text" id="wnName" maxlength="40" autocomplete="off"></label>
-            <p class="wn-list">On it: <span id="wnList"></span></p>
-            <a class="btn gold" id="wnGive" href="https://www.giving.sg/acres" target="_blank" rel="noopener">1 · Give to ACRES on Giving.sg <span>›</span></a>
-            <div id="wnGet" hidden><button type="button" class="btn ghostw" id="wnSave">2 · Download the print file (A4 to A2) <span>›</span></button></div>
-            <small>Suggested gift: $25 for a home, $250 for an office, $1,000 for a site hoarding panel. The gift goes straight to ACRES; this page cannot see it.</small>
-          </div>
-        </div>
-        <div class="wn-frame"><canvas id="wnCanvas" width="2480" height="3508" aria-label="Your poster"></canvas><span class="wn-ph" id="wnPh">Your poster appears here</span></div>
-      </div>
-      <p class="wk">Your chosen spot is rounded to about 100 metres and sent to iNaturalist (for the sightings) and OpenStreetMap (for the place name); this site keeps nothing. Only photographs their owners released under CC0 or CC BY are used, and each is credited on the poster. Zoo and pet sightings are left out.</p>
+    <span class="eyebrow">Where it will hang</span>
+    <h2>One poster. <span>Three walls.</span></h2>
+    <div class="scn-tabs" id="scnTabs" role="group" aria-label="Where to hang it"><button type="button" data-s="home" aria-pressed="true">At home · $25</button><button type="button" data-s="office" aria-pressed="false">In the office · $250</button><button type="button" data-s="site" aria-pressed="false">On your hoarding · $10 a metre</button></div>
+    <div class="scn" id="scn" data-s="home">
+      <div class="scn-home"><div class="scn-art"></div></div>
+      <div class="scn-office"><div class="scn-art"></div><div class="scn-art b"></div><div class="scn-art c"></div></div>
+      <div class="scn-site"><div class="hd-pn"></div><div class="hd-pn"></div><div class="hd-pn"></div><div class="hd-pn"></div></div>
+      <span class="scn-tag">Room: illustration · the poster is real</span>
+      <p class="scn-empty">Pick a place above and your own poster appears in these rooms.</p>
     </div>
+    <div class="scn-buy">
+      <div><b id="scnWhat">Home print file, up to A2</b><span>Print it at any print shop. Every dollar goes to ACRES. Amounts are examples.</span></div>
+      <label class="wn-name" id="scnFirm" hidden><span>Your firm's name, for the hoarding</span><input type="text" id="wnFirm" maxlength="40" autocomplete="off" placeholder="e.g. your company"></label>
+      <label class="wn-name" id="scnLen" hidden><span>Length of your hoarding: <b id="hdM">100</b> m</span><input type="range" id="hdLen" min="20" max="500" step="10" value="100" aria-label="Length of hoarding in metres"></label>
+      <button type="button" class="btn gold" id="scnAdd">Add to basket · $25 <span>›</span></button>
+    </div>
+  </div>
+</section>
 
-    <div class="rare-head" style="margin-top:clamp(36px,5vw,64px)">
-      <div><span class="eyebrow rv">Real photographs, real sightings</span><h2 class="rv" style="max-width:none"><span id="shN">0</span> photographs. <span class="grad">Not one made by a computer.</span></h2></div>
-      <div><p class="lead rv">Each was taken in Singapore by a named person, logged as a wild sighting, and had its species confirmed by other naturalists. Give to ACRES, then the full-size photograph is yours.</p></div>
+<section class="shd alt" id="drop">
+  <div class="wrap drop">
+    <div class="drop-pic" id="dropPic"><div class="mk-in mk-tee-bg"><span class="pr"><i class="art" id="dropArt"></i><em class="lbl" id="dropLbl"></em></span></div><span class="mk-tag">Mock-up · the photograph is real</span></div>
+    <div class="drop-tx">
+      <span class="eyebrow">The drop · how a timed run would work</span>
+      <h2><span id="dropName">This month's animal</span> <span>on a T-shirt.</span></h2>
+      <p class="shx-sub">One photograph, one month, printed to order by a print partner. If enough people join before the clock runs out, everyone pays the lower price.</p>
+      <div class="drop-clock" id="dropClock" aria-label="Time left"><div><b>00</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>sec</span></div></div>
+      <div class="drop-bar"><i id="dropFill" style="width:0%"></i></div>
+      <p class="drop-line"><b id="dropN">0</b> of 50 joined · <b>$39</b> each now · <b>$29</b> each if 50 join</p>
+      <button type="button" class="btn gold" id="dropJoin">Join the drop · $39 <span>›</span></button>
+      <p class="wk">An example of the mechanism. No orders are being taken and nobody has joined: printing, posting and the group price need a print partner and a shop account owned by ACRES. The photograph and the clock are real.</p>
     </div>
-    <div class="sh-how rv">
-      <div><i>1</i><b>Choose a photograph</b><span>Every one links to its public sighting record.</span></div>
-      <div><i>2</i><b>Give to ACRES</b><span>On Giving.sg, straight to the charity. This page takes no money.</span></div>
-      <div><i>3</i><b>Take it home</b><span>Download the full-size photograph and a certificate with your name.</span></div>
+  </div>
+</section>
+
+<section class="shd" id="room">
+  <div class="wrap">
+    <div class="shd-head">
+      <div><span class="eyebrow">The collection</span><h2><span id="shN">0</span> photographs. <span>Not one made by a computer.</span></h2></div>
+      <div class="sh-nav"><button type="button" id="shPrev" aria-label="Earlier photographs">‹</button><button type="button" id="shNext" aria-label="More photographs">›</button></div>
     </div>
-    <div class="sh-filter rv" id="shFilter" role="group" aria-label="Show">
+    <div class="sh-filter" id="shFilter" role="group" aria-label="Show">
       <button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="Mam" aria-pressed="false">Mammals</button><button type="button" data-g="Ave" aria-pressed="false">Birds</button><button type="button" data-g="Rep" aria-pressed="false">Reptiles</button><button type="button" data-g="Amp" aria-pressed="false">Frogs</button>
     </div>
-    <div class="sh-grid" id="shGrid"></div>
-
-    <div class="ram rv" style="margin-top:18px">
-      <div>
-        <span class="eyebrow">Take photographs yourself?</span>
-        <h3>Your sighting can raise money without you sending us anything.</h3>
-        <p>Log it on iNaturalist as you already do, and set the photo's licence to CC BY. That licence is your consent: once other naturalists confirm the species, the photo qualifies and is picked up here the next morning. Change the licence back and it drops out the next morning, with nobody to ask. <span id="shPool">0</span> photographs in Singapore already qualify.</p>
-      </div>
-      <div class="ram-acts">
-        <a class="btn go" href="https://www.inaturalist.org/pages/help#licenses" target="_blank" rel="noopener">How to set the licence <span>›</span></a>
-        <a class="btn light edge" href="spot.html">Spotter's guide <span>›</span></a>
-        <span class="note">Nothing is uploaded to this site. Your photograph stays on iNaturalist, under your name.</span>
-      </div>
-    </div>
-
-    <p class="note rv" style="margin-top:16px"><b>How this works, plainly.</b> The photographers released these pictures under CC0 or CC BY, licences that let anyone use them, including commercially, with credit. So the photograph itself is free; what you are asked for is a gift to ACRES, and whether you give is between you and ACRES. This page cannot see your gift, takes no money and keeps no record of you. The certificate is made in your own browser from what you type, and says so. A gift on Giving.sg is a donation; buying is not involved, and ACRES has not endorsed this page. The photographers are not connected with this appeal. Pictures elsewhere on this site marked "Illustration" are computer-generated and are never offered here. Catalogue refreshed <span id="shBuilt"></span>.</p>
+  </div>
+  <div class="sh-strip" id="shGrid"></div>
+  <div class="wrap">
+    <p class="shd-note"><b>How this works, plainly.</b> Every photograph was taken in Singapore by a named person, logged as a wild sighting, and had its species confirmed by other naturalists. The photographers released them under CC0 or CC BY, licences that allow this use with credit; that licence is their consent, and a photographer who changes it drops out the next morning. They are not connected with this appeal. <span id="shPool">0</span> photographs in Singapore qualify today. This is a prototype: it is not an ACRES shop, ACRES has not endorsed it, nothing is sold here and this page takes no money. Checkout opens ACRES' own page on Giving.sg, where a gift is a donation. T-shirts, mugs and totes are shown as previews only. The three rooms above are computer-generated backdrops, marked as illustrations; no computer-made picture of an animal is ever offered here. Catalogue refreshed <span id="shBuilt"></span>.</p>
   </div>
 </section>
 
 <div class="sh-modal" id="shModal" hidden role="dialog" aria-modal="true" aria-labelledby="shName">
   <div class="sh-sheet">
     <button type="button" class="sh-x" id="shClose" aria-label="Close">×</button>
-    <div class="sh-pic" id="shPic"></div>
+    <div class="sh-view" id="shView" data-k="file">
+      <div class="sh-pic" id="shPic"></div>
+      <div class="mk mk-tee"><div class="mk-in"><span class="pr"><i class="art"></i><em class="lbl"></em></span></div></div>
+      <div class="mk mk-mug"><div class="mk-in"><span class="pr"><i class="art"></i></span></div></div>
+      <div class="mk mk-tote"><div class="mk-in"><span class="pr"><i class="art"></i><em class="lbl"></em></span></div></div>
+      <span class="mk-tag">Mock-up · the photograph is real</span>
+    </div>
     <div class="sh-tx">
-      <span class="sh-tag">Prototype demo</span><h2 id="shName"></h2><span class="sci" id="shSci"></span>
+      <span class="sh-tag">Prototype demo</span>
+      <h2 id="shName"></h2><span class="sci" id="shSci"></span>
       <p class="sh-proof" id="shProof"></p>
       <p class="sh-meta" id="shMeta"></p>
-      <div class="sh-step"><b>1 · Give to ACRES</b>
+      <div class="sh-step"><b>Take it home as</b>
+        <div class="sh-amt" id="shKind" role="group" aria-label="Product"><button type="button" data-k="file" aria-pressed="true">Photograph</button><button type="button" data-k="tee" aria-pressed="false">T-shirt</button><button type="button" data-k="mug" aria-pressed="false">Mug</button><button type="button" data-k="tote" aria-pressed="false">Tote</button></div>
         <div class="sh-amt" id="shAmt" role="group" aria-label="Amount"><button type="button" data-a="10">$10</button><button type="button" data-a="25">$25</button><button type="button" data-a="50">$50</button><button type="button" data-a="100">$100</button><button type="button" data-a="500">$500</button></div>
-        <a class="btn go" id="shGo" href="#" target="_blank" rel="noopener">Give to ACRES on Giving.sg <span>›</span></a>
-        <small>Giving.sg opens in a new tab; enter the amount there. Your gift goes straight to ACRES and may be tax deductible.</small>
-      </div>
-      <div class="sh-step" id="shStep2" hidden><b>2 · Take it home</b>
-        <a class="btn light edge" id="shDl" href="#" target="_blank" rel="noopener">Download the full-size photograph <span>›</span></a>
-        <label class="sh-who"><span>Name for the certificate</span><input type="text" id="shWho" maxlength="60" autocomplete="off" placeholder="Your name, or your company's"></label>
-        <button type="button" class="btn go" id="shCert">Make my certificate</button>
-        <div id="shCertOut" hidden><img id="shCertImg" alt="Your certificate"><a class="btn light edge" id="shCertDl" href="#">Save the certificate <span>›</span></a></div>
-        <small>Your name is not sent anywhere. The certificate is drawn on your own device.</small>
+        <button type="button" class="btn go" id="shAdd">Add to basket <span>›</span></button>
+        <small id="shKindNote">The full-size photograph, yours to print. Choose what to give.</small>
       </div>
     </div>
   </div>
 </div>
 
-<section class="sec next">
-  <div class="wrap"><a class="btn go" href="https://www.giving.sg/acres" target="_blank" rel="noopener">Donate <span>›</span></a><a class="btn light edge" href="company.html">For your director <span>›</span></a><a class="btn light edge" href="insights.html">What the data says <span>›</span></a><a class="link" href="index.html">Live map <span>›</span></a></div>
-</section>
+<button type="button" class="bk-pill" id="bkPill" hidden></button>
+<div class="bk" id="bk" hidden role="dialog" aria-modal="true" aria-label="Basket">
+  <aside class="bk-panel">
+    <header><b>Your basket</b><button type="button" id="bkClose" aria-label="Close">×</button></header>
+    <ul id="bkList"></ul>
+    <div class="bk-total"><span>Total, all to ACRES</span><b id="bkTotal">$0</b></div>
+    <div id="bkStep0"><button type="button" class="btn gold" id="bkGo">Check out <span>›</span></button><small>Giving.sg opens in a new tab. This page takes no money and cannot see your gift.</small></div>
+    <div id="bkStep1" hidden><p>Giving.sg is open in another tab. Give <b id="bkAmt">$0</b> to ACRES there, then come back.</p><button type="button" class="btn gold" id="bkDone">I have given. Unlock my files <span>›</span></button><button type="button" class="bk-link" id="bkBack">Change my basket</button></div>
+    <div id="bkStep2" hidden><p><b>Thank you.</b> Your files are unlocked above.</p><label class="wn-name"><span>Name for a certificate</span><input type="text" id="bkName" maxlength="60" autocomplete="off" placeholder="Your name, or your company's"></label><small>Your name is not sent anywhere. A gift card says the gift was made in the person's name; it is your own declaration, not a receipt from ACRES. In this demo a T-shirt, mug or tote gives you the artwork file; printing needs ACRES' print partner.</small></div>
+  </aside>
+</div>
 
 <footer>
   <div class="wrap">
@@ -160,9 +193,10 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1204h"></script>
-<script src="assets/poster.js?v=1204h" defer></script>
-<script src="assets/shop.js?v=1204h" defer></script>
-<script src="assets/site.js?v=1204h" defer></script>
+<script src="assets/optout.js?v=1204s"></script>
+<script src="assets/basket.js?v=1204s" defer></script>
+<script src="assets/poster.js?v=1204s" defer></script>
+<script src="assets/shop.js?v=1204s" defer></script>
+<script src="assets/site.js?v=1204s" defer></script>
 </body>
 </html>
