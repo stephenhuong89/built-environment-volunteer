@@ -1653,3 +1653,6 @@ form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;
 /* on the current page (yellow) and in the light phone menu the words go dark, and the badges keep their colour */
 .nav ul.sub a.sm[aria-current=page] span,.nav ul.sub a.sm[aria-current=page] span b,.nav.open ul.sub a.sm span,.nav.open ul.sub a.sm span b{color:#17120a;background:none;-webkit-text-fill-color:#17120a}
 .nav ul.sub a.sm-go[aria-current=page] span b,.nav.open ul.sub a.sm-go span b{background:#ffd23f}
+
+.sm-ab span{font-weight:800;color:#fff}.sm-ab b{color:#ff6b7d}
+.sm-ab i{width:17px;height:22px;border-radius:4px;margin:0 2.5px;background:linear-gradient(180deg,#e01a36 0 34%,#b30f25 34%);box-shadow:inset 0 0 0 1px rgba(246,211,122,.7)}.sm-ab i::before{content:"";width:6px;height:6px;border-radius:50%;background:#f6d37a;margin-top:-3px}

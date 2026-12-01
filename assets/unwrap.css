@@ -3,7 +3,7 @@ body:has(.uw-hero){background:#0b100d}
 .shx.uw-hero{background:radial-gradient(70% 60% at 88% 8%,rgba(242,89,28,.55),rgba(242,89,28,0) 70%),radial-gradient(50% 50% at 6% 96%,rgba(255,210,63,.22),rgba(255,210,63,0) 70%),#0b100d;overflow:hidden}
 .uw-in{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,70px);align-items:center;min-height:94svh;padding:132px var(--pad) 96px;max-width:1500px;margin:0 auto}
 .uw-tx{min-width:0}
-.uw-hero h1 span{background:linear-gradient(100deg,#ffd23f,#f2591c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shx.uw-hero h1 span{background:linear-gradient(100deg,#ffd23f,#f2591c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .uw-hero .shx-sub b{color:#ffd23f}
 .uw-tx .wn-find{max-width:100%}.uw-tx .wn-find input{min-width:0}
 .uw-demo{position:relative;height:min(74svh,640px);min-height:460px}
