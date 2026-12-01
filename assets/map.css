@@ -610,3 +610,12 @@ body.replay .wm-bottom,body.replay .wm-stack,body.replay #xTop,body.replay .wm-t
 /* the sea as a view inside the live map */
 .wm[data-view=sea] .wm-top{display:flex}
 .wm-top button[disabled]{cursor:default;opacity:1}
+
+/* who else works for wildlife: small pins for the bodies with a public address, and their line on a sighting card */
+.wm button.pin.ally{all:unset;display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer}
+.wm .pin.ally .lab{background:rgba(10,18,13,.86);color:#fff;font:650 11px/1 var(--font);letter-spacing:0;padding:5px 9px;border-radius:99px;box-shadow:0 0 0 1px rgba(207,232,154,.6),0 6px 16px rgba(0,0,0,.45);transform:none;white-space:nowrap}
+.wm .pin.ally .stem{width:1.5px;height:14px;background:rgba(207,232,154,.75)}
+.wm .pin.ally .dot{width:9px;height:9px;background:#cfe89a;box-shadow:0 0 0 3px rgba(207,232,154,.3);animation:none}
+.wm .pin.ally:hover .lab,.wm .pin.ally:focus-visible .lab{background:#cfe89a;color:#0a120d}
+.pp .who a{display:inline;margin:0;font-size:inherit}
+@media (max-width:899px){body:not(.explore) .wm .pin.ally .lab,body:not(.explore) .wm .pin.ally .stem{display:none}}

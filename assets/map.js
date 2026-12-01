@@ -192,6 +192,10 @@ map.on('style.load',function(){
     map.addLayer({id:'icons',type:'symbol',source:'obs',filter:['any',['==',['get','top'],1],['>=',['zoom'],12]],layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],9,.62,12,.7,15,.95],'icon-padding':['interpolate',['linear'],['zoom'],12,14,15,3],'symbol-sort-key':['get','sk'],'icon-allow-overlap':false}},'ring'); applyView(); }); });
   var el=document.createElement('div'); el.className='pin'; el.innerHTML='<div class="lab">ACRES Wildlife Rescue Centre<small>91 Jalan Lekar · where they are taken</small></div><div class="stem"></div><div class="dot"></div>';
   new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(ACRES).addTo(map);
+  ALLY.forEach(function(a){ if(a.own) return; var e=document.createElement('button'); e.type='button'; e.className='pin ally'; e.setAttribute('aria-label',a.n+', '+a.a);
+    e.innerHTML='<div class="lab">'+a.s+'</div><div class="stem"></div><div class="dot"></div>'; e.addEventListener('click',function(ev){ ev.stopPropagation(); showAlly(a.k); });
+    new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(a.ll).addTo(map); });
+  $$('[data-ally]').forEach(function(b){ b.addEventListener('click',function(){ $('#top').scrollIntoView({behavior:RM?'auto':'smooth'}); showAlly(b.getAttribute('data-ally')); }); });
   ready=true; draw(); card();
   if(!SHOT){
     var t0=performance.now();
@@ -229,11 +233,36 @@ function siteBlock(p){ var c=CLS[p.g]||'bug';
     (ACRES_GLUE.test(p.n)?'<span>ACRES freed this kind of animal from glue traps in 2024.</span>':'')+
     (on?'':'<span>ACRES still takes calls for any wild animal in real distress.</span>')+'</div>';
 }
+/* ── who else works for wildlife. Names, members and addresses as NParks, ACRES and each body publish them (read 2 Dec 2026).
+   A pin only where the body publishes an address the public can find. Working groups have no building, so they sit on the animal. ── */
+var WG_LIST='https://avs.nparks.gov.sg/outreach/resources/wildlife-working-groups/', NAT_COMM='https://biodiversitysg.nparks.gov.sg/community-in-nature/sg-nature-community/';
+var ALLY=[
+  {k:'acres',own:1,ll:ACRES,s:'ACRES',n:'ACRES Wildlife Rescue Centre',a:'91 Jalan Lekar',d:'Where rescued wild animals are taken. Rescue hotline 9783 7782, 7am to 1am.',u:'https://acres.org.sg/',ul:'acres.org.sg'},
+  {k:'nparks',ll:[103.8179136,1.3085088],s:'NParks',n:'National Parks Board',a:'Headquarters, 1 Cluny Road, Singapore Botanic Gardens',d:'The government agency for wildlife, through its Animal & Veterinary Service, which lists eight wildlife working groups it works with. Animal Response Centre: 1800-476-1600, 24 hours.',u:WG_LIST,ul:'NParks’ list of working groups'},
+  {k:'mandai',ll:[103.7940374,1.4037076],s:'Mandai',n:'Mandai Wildlife Group · Mandai Nature',a:'Mandai Wildlife Reserve, 80 Mandai Lake Road',d:'Mandai Nature is on the core committee of Our Wild Neighbours with ACRES, NParks and the Otter Working Group. Mandai Wildlife Group is a member of the Otter Working Group.',u:'https://www.mandainature.org/en/home.html',ul:'mandainature.org'},
+  {k:'nss',ll:[103.8853396,1.3134972],s:'Nature Society',n:'Nature Society (Singapore)',a:'510 Geylang Road, The Sunflower',d:'Co-chairs the Straw-headed Bulbul Working Group with NParks.',u:'https://www.nss.org.sg/',ul:'nss.org.sg'}
+];
+var WHO=[
+  [/otter/i,0,'Otter Working Group','NParks, NUS, ACRES, PAssion Wave, PUB, Mandai Wildlife Group and members of the public.',NAT_COMM],
+  [/pangolin/i,0,'Singapore Pangolin Working Group','On NParks’ list of wildlife working groups.',WG_LIST],
+  [/civet/i,0,'Civet Working Group','On NParks’ list of wildlife working groups.',WG_LIST],
+  [/macaque/i,0,'Long-tailed Macaque Working Group','On NParks’ list of wildlife working groups.',WG_LIST],
+  [/langur|surili/i,0,'Raffles’ Banded Langur Working Group','On NParks’ list of wildlife working groups.',WG_LIST],
+  [/straw-headed bulbul/i,0,'Straw-headed Bulbul Working Group','Formed in 2021, co-chaired by NParks and Nature Society (Singapore).','https://www.nparks.gov.sg/nature/community-in-nature/straw-headed-bulbul-working-group'],
+  [0,{Rep:1},'Reptile Working Group','On NParks’ list of wildlife working groups.',WG_LIST],
+  [0,{Rep:1,Amp:1},'Herpetological Society of Singapore','Enthusiasts who build public respect for Singapore’s reptiles and amphibians.','https://herpsocsg.com/']
+];
+function whoBlock(p){ var hit=WHO.filter(function(w){ return w[0]? w[0].test(p.n) : !!w[1][p.g]; }); if(!hit.length) return '';
+  return '<div class="site who"><small>Who else works on this animal</small>'+hit.map(function(w){ return '<span><a href="'+w[4]+'" target="_blank" rel="noopener">'+w[2]+' ›</a> '+w[3]+'</span>'; }).join('')+'</div>'; }
+function allyHtml(a){ return '<div class="pp"><div class="tx"><small>'+(a.own?'Where they are taken':'Also works for wildlife')+'</small><b>'+esc(a.n)+'</b><span>'+esc(a.a)+'</span><span>'+esc(a.d)+'</span>'+
+  '<a href="'+a.u+'" target="_blank" rel="noopener">'+esc(a.ul)+' ›</a>'+(a.own?'':'<em>Listed by CVC Engineers from public pages. Not a partner of this site.</em>')+'</div></div>'; }
+function showAlly(k){ var a=ALLY.filter(function(x){return x.k===k;})[0]; if(!a||!ready) return false; if(beyond) leaveBeyond(true);
+  show(a.ll,allyHtml(a)); if(!SHOT) map.easeTo({center:a.ll,zoom:Math.max(map.getZoom(),12.6),offset:[0,phone()?40:150],duration:900}); return true; }
 function obsHtml(p,x){ x=x||{};
   return '<div class="pp">'+(x.photo?'<div class="im" style="background-image:url('+esc(x.photo)+')"></div>':'')+'<div class="tx"><small>'+(GROUP[p.g]||'Animal')+' · '+ago(new Date(+p.t))+'</small><b>'+esc(p.n)+'</b>'+(x.sci&&x.sci!==p.n?'<i>'+esc(x.sci)+'</i>':'')+
     '<span class="ok'+(+p.q?'':' no')+'">'+(+p.q?'✓ Species confirmed by other naturalists':'Awaiting a second opinion on the species')+'</span>'+
     '<span>'+esc(area(p.p))+'</span>'+(x.by?'<em>Logged by '+esc(x.by)+' · '+esc(x.lic)+' · iNaturalist</em>':'<em>Loading the record…</em>')+
-    '<a href="https://www.inaturalist.org/observations/'+p.i+'" target="_blank" rel="noopener">Open on iNaturalist ›</a>'+siteBlock(p)+'<a class="rp" href="#report">Found one in trouble? Report it ›</a></div></div>'; }
+    '<a href="https://www.inaturalist.org/observations/'+p.i+'" target="_blank" rel="noopener">Open on iNaturalist ›</a>'+siteBlock(p)+whoBlock(p)+'<a class="rp" href="#report">Found one in trouble? Report it ›</a></div></div>'; }
 function popObs(p,ll){
   var pp=show(ll,obsHtml(p)); map.getSource('spot').setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:ll},properties:{}}]});
   if(SHOT) return;
@@ -253,7 +282,7 @@ function popProj(i){
     '<a class="rp" href="#report" data-loc="'+s[1]+','+s[0]+'">Found one here? What to do ›</a>'+
     '<em>An index from public sightings, not a forecast. Threatened species are not counted because their locations are hidden. Project shown without its name.</em></div></div>');
 }
-map.on('click',function(e){ if(!ready) return;
+map.on('click',function(e){ if(!ready) return; var tg=e.originalEvent&&e.originalEvent.target; if(tg&&tg.closest&&tg.closest('.pin.ally')) return;
   var box=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]], L=['dots'].concat(map.getLayer('icons')?['icons']:[]);
   if(explore&&F.view==='sea'){ var sq=map.getLayer('sea')&&map.queryRenderedFeatures(box,{layers:['seaw','sea']})[0]; if(sq){ var sp=sq.properties;
     if(sq.layer.id==='seaw'){ var w=SEA.works[sp.i]; show([w[0],w[1]],'<div class="pp"><div class="tx"><small>'+(w[3]==='planned'?'Planned, not started':'Under way')+'</small><b>'+esc(w[2])+'</b><span>'+esc(w[4])+' project, shown without its name.</span><a href="sea.html#crew">What a marine crew should do ›</a></div></div>'); }
