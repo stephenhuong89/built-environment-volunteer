@@ -21,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1205f">
-<link rel="stylesheet" href="assets/square.css?v=1205f">
-<link rel="stylesheet" href="assets/shop.css?v=1205f">
+<link rel="stylesheet" href="assets/site.css?v=1205j">
+<link rel="stylesheet" href="assets/square.css?v=1205j">
+<link rel="stylesheet" href="assets/shop.css?v=1205j">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -129,7 +129,24 @@
   </div>
 </section>
 
-<section class="shd" id="room">
+<section class="shd" id="pack">
+  <div class="wrap pkx">
+    <div class="pk-tx">
+      <span class="eyebrow">The pack · pay what you want</span>
+      <h2>Wild Singapore, <span>on every screen you own.</span></h2>
+      <p class="shx-sub">Twelve phone wallpapers, six for your desktop and a poster of thirty animals. All real photographs. Name your own price: give more, and more unlocks.</p>
+      <div class="pk-amt" id="pkAmt" role="group" aria-label="Amount"><button type="button" data-a="5">$5</button><button type="button" data-a="15" aria-pressed="true">$15</button><button type="button" data-a="30">$30</button><button type="button" data-a="50">$50</button><button type="button" data-a="100">$100</button><label><span>or</span><input type="text" id="pkOwn" inputmode="numeric" maxlength="6" placeholder="your own" aria-label="Your own amount in dollars"></label></div>
+      <ul class="pk-tiers" id="pkTiers"><li data-min="5"><b>$5 or more</b>6 phone wallpapers</li><li data-min="15"><b>$15 or more</b>all 12, plus 6 for your desktop</li><li data-min="30"><b>$30 or more</b>plus the poster of 30 animals, ready to print at A3</li></ul>
+      <p class="pk-gets" id="pkGets" aria-live="polite"></p>
+      <button type="button" class="btn gold" id="pkAdd">Add the pack <span>›</span></button>
+      <p class="wk">The files are made on your own device after checkout and come as one zip, with every photographer credited. Amounts are examples; every dollar goes to ACRES on its own Giving.sg page.</p>
+    </div>
+    <div class="pk-show" id="pkShow" aria-hidden="true"><div class="pk-ph a"><img alt=""></div><div class="pk-ph b"><img alt=""></div><div class="pk-ph c"><img alt=""></div></div>
+  </div>
+  <div class="pk-toast" id="pkToast" hidden role="status"></div>
+</section>
+
+<section class="shd alt" id="room">
   <div class="wrap">
     <div class="shd-head">
       <div><span class="eyebrow">The collection</span><h2><span id="shN">0</span> photographs. <span>Not one made by a computer.</span></h2></div>
@@ -195,11 +212,12 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1205f"></script>
-<script src="assets/basket.js?v=1205f" defer></script>
-<script src="assets/poster.js?v=1205f" defer></script>
-<script src="assets/shop.js?v=1205f" defer></script>
-<script src="assets/season.js?v=1205f" defer></script>
-<script src="assets/site.js?v=1205f" defer></script>
+<script src="assets/optout.js?v=1205j"></script>
+<script src="assets/basket.js?v=1205j" defer></script>
+<script src="assets/poster.js?v=1205j" defer></script>
+<script src="assets/pack.js?v=1205j" defer></script>
+<script src="assets/shop.js?v=1205j" defer></script>
+<script src="assets/season.js?v=1205j" defer></script>
+<script src="assets/site.js?v=1205j" defer></script>
 </body>
 </html>
