@@ -8,7 +8,7 @@ body:has(.sw-hero) .canopy{display:none}
 
 /* the cover */
 .sw-hero{position:relative;min-height:100svh;margin-top:-52px;color:#fff;overflow:hidden;isolation:isolate;background:#14110d;display:grid;align-items:end}
-.sw-hero-pic{position:absolute;inset:0;z-index:-2;background:#2a231b url(img/wear-hero.jpg) 72% center/cover no-repeat;animation:swDrift 26s ease-out both}
+.sw-hero-pic{position:absolute;inset:0;z-index:-2;background:#2a231b url(img/wear-crew.jpg) center 46%/cover no-repeat;animation:swDrift 26s ease-out both}
 @keyframes swDrift{from{transform:scale(1.08)}to{transform:scale(1)}}
 .sw-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,17,13,.9) 0%,rgba(20,17,13,.66) 30%,rgba(20,17,13,.08) 58%,rgba(20,17,13,.2) 100%),linear-gradient(0deg,rgba(20,17,13,.92) 0%,rgba(20,17,13,0) 34%),linear-gradient(180deg,rgba(20,17,13,.7) 0%,rgba(20,17,13,0) 20%)}
 .sw-cover{box-sizing:border-box;width:100%;max-width:1560px;margin:0 auto;padding:150px var(--pad) clamp(54px,7vw,96px);display:grid;gap:clamp(14px,2vw,24px)}
@@ -105,13 +105,13 @@ body:has(.sw-hero) .canopy{display:none}
 @media (max-width:900px){.sw-hero-pic{background-position:center 20%;background-size:auto 62%}.sw-you{display:none}}
 
 /* ---- Built Different: construction fashion and gym. The cover, basic training, the shoot, the booking ---- */
-.sw-hero-pic{background-position:center 38%}
+.sw-hero-pic{background-position:center 46%}
 .sw-hero h1.sw-mast{font-size:clamp(46px,7.4vw,124px);line-height:.84}
 .sw-hero h1.sw-mast span{display:block}
 .sw-cover{max-width:none;padding-left:var(--pad)}
 .sw-cover>*{max-width:min(46vw,640px)}
 .sw-hero::before{background:linear-gradient(90deg,rgba(20,17,13,.88) 0%,rgba(20,17,13,.62) 26%,rgba(20,17,13,0) 46%),linear-gradient(0deg,rgba(20,17,13,.9) 0%,rgba(20,17,13,0) 30%),linear-gradient(180deg,rgba(20,17,13,.78) 0%,rgba(20,17,13,0) 16%)}
-.sw-you{--you:20%}
+.sw-you{--you:15%}
 .sw-gym,.sw-book{background:#14110d;color:#f3e9d6;padding:clamp(64px,9vw,140px) 0}
 .sw-band{background:#ece5d6;color:#1b1a18;padding:clamp(64px,9vw,140px) 0}
 .sw-gym h2,.sw-band h2,.sw-book h2{margin:0;max-width:none;font:800 clamp(40px,6.4vw,104px)/.9 var(--font);letter-spacing:-.055em;text-transform:uppercase;color:inherit}
