@@ -21,11 +21,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1209a">
-<link rel="stylesheet" href="assets/square.css?v=1209a">
-<link rel="stylesheet" href="assets/shop.css?v=1209a">
-<link rel="stylesheet" href="assets/auction.css?v=1209a">
-<link rel="stylesheet" href="assets/adopt.css?v=1209a">
+<link rel="stylesheet" href="assets/site.css?v=1209g">
+<link rel="stylesheet" href="assets/square.css?v=1209g">
+<link rel="stylesheet" href="assets/shop.css?v=1209g">
+<link rel="stylesheet" href="assets/auction.css?v=1209g">
+<link rel="stylesheet" href="assets/adopt.css?v=1209g">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -107,6 +107,13 @@
   <div class="wrap">
     <span class="eyebrow">Choose</span>
     <h2>Sixteen passengers. <span>Whose ticket will you buy?</span></h2>
+    <div class="tk-board" id="tkBoard">
+      <div class="tk-bh"><b>Departures</b><span>One way · the wild</span><em id="tkClock" aria-hidden="true"></em></div>
+      <div class="tk-head" aria-hidden="true"><span>Flight</span><span>Passenger</span><span>Destination</span><span>Gate</span><span>Status</span></div>
+      <div class="tk-rows" id="tkRows"></div>
+      <p class="tk-bf">Each row is a kind of wild animal recorded in Singapore, not one named animal. A row shows "Boarding" on this device once you sponsor it.</p>
+    </div>
+    <h3 class="tk-sub">Or pick by face</h3>
     <div class="ad-grid" id="adGrid"></div>
     <div class="ad-panel" id="adPanel" hidden>
       <div class="ad-pic" id="adPic"><span id="adBy"></span></div>
@@ -114,11 +121,18 @@
         <span class="eyebrow">Living free this month</span>
         <h2 id="adName"></h2><span class="ad-sci" id="adSci"></span>
         <div class="ad-live" id="adLive"></div>
-        <div class="sh-amt" id="adAmt" role="group" aria-label="Amount"><button type="button" data-a="50" aria-pressed="true">$50</button><button type="button" data-a="100" aria-pressed="false">$100</button><button type="button" data-a="250" aria-pressed="false">$250</button></div>
+        <div class="sh-amt" id="adAmt" role="group" aria-label="Amount"><button type="button" data-a="50" aria-pressed="true"><small>Short hop</small>$50</button><button type="button" data-a="100" aria-pressed="false"><small>Long haul</small>$100</button><button type="button" data-a="250" aria-pressed="false"><small>Charter</small>$250</button></div>
+        <p class="tk-fare">Three example fares. ACRES would say what each one covers.</p>
         <label class="wn-name"><span>Sponsor's name, for the boarding pass</span><input type="text" id="adWho" maxlength="40" autocomplete="off"></label>
         <p class="sq-err" id="adErr" aria-live="polite"></p>
         <button type="button" class="btn gold" id="adAdd">Adopt <span>›</span></button>
         <p class="ad-own" id="adOwn"></p>
+      </div>
+      <div class="tk-pass" id="tkPass" aria-label="Your boarding pass, as it will be drawn">
+        <div class="tk-ph" id="tkPh"></div>
+        <div class="tk-main"><div class="tk-top"><b>TICKET HOME</b><span>ONE WAY</span></div>
+          <dl><div class="w"><dt>Passenger</dt><dd id="tkName">Your passenger</dd></div><div><dt>From</dt><dd>Rescue</dd></div><div><dt>To</dt><dd id="tkTo">The wild, Singapore</dd></div><div><dt>Sponsor</dt><dd id="tkWho">Your name</dd></div><div><dt>Issued</dt><dd id="tkDate"></dd></div><div><dt>Class</dt><dd>Free</dd></div><div><dt>Gift to ACRES</dt><dd id="tkAmt">$50</dd></div></dl></div>
+        <div class="tk-stub" aria-hidden="true"><i></i><span>FOUND · MENDED · SET FREE</span></div>
       </div>
     </div>
     <p class="shd-note"><b>How this works, plainly.</b> The numbers are verified sightings of that kind of animal in Singapore, read from iNaturalist as you open the page; they show where people looked as much as where the animal lives. Adopting is a gift to ACRES and nothing more: it gives no rights over any animal, and it cannot be tied to one named animal. Amounts are examples. This is a prototype: it is not an ACRES programme, this page takes no money and keeps no list, and your boarding pass is remembered on your own device only. The pass is a keepsake, not a travel document. A real scheme would be run by ACRES, which could tell the story of each animal it sends home. The tortoise flight is from news reports of November 2018; some give the number as 50.</p>
@@ -152,9 +166,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/basket.js?v=1209a" defer></script>
-<script src="assets/adopt.js?v=1209a" defer></script>
-<script src="assets/season.js?v=1209a" defer></script>
-<script src="assets/site.js?v=1209a" defer></script>
+<script src="assets/basket.js?v=1209g" defer></script>
+<script src="assets/adopt.js?v=1209g" defer></script>
+<script src="assets/season.js?v=1209g" defer></script>
+<script src="assets/site.js?v=1209g" defer></script>
 </body>
 </html>

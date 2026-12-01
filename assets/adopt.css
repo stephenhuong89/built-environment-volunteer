@@ -48,3 +48,45 @@ body:has(.ad-sea) .shd.alt{background:linear-gradient(180deg,#073358,#062a4a)}
 body:has(.ad-sea) .shd h2>span:last-child,body:has(.ad-sea) .shd h2>span+span{color:#8ff0e0}
 @media (max-width:900px){.shx.ad-sea{background:linear-gradient(180deg,rgba(3,26,52,.25) 0,rgba(3,26,52,0) 14%,rgba(4,33,59,0) 30%,#04213b 43%),#04213b url(img/home-sea.jpg) 78% top/auto 44% no-repeat}.ad-sea .au-grid{padding-top:calc(36svh + 20px)!important}}
 @media (prefers-reduced-motion:reduce){.ad-bub{display:none}}
+
+/* ---- the departures board and the live boarding pass ---- */
+.tk-board{margin-top:28px;background:#05080c;border-radius:22px;padding:18px clamp(12px,2vw,24px) 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px -34px #000;font-family:ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace}
+.tk-bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0 8px 12px}
+.tk-bh b{font:800 clamp(20px,2.2vw,30px)/1 var(--font);letter-spacing:.02em;color:#ffd23f;text-transform:uppercase}
+.tk-bh span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tk-bh em{margin-left:auto;font-style:normal;font-size:15px;color:#8ff0e0;letter-spacing:.08em}
+.tk-head,.tk-row{display:grid;grid-template-columns:76px minmax(0,1.5fr) minmax(0,1fr) 54px minmax(0,1.2fr);gap:10px;align-items:center}
+.tk-head{padding:0 12px 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.tk-rows{display:grid;gap:3px}
+.tk-row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:76px minmax(0,1.5fr) minmax(0,1fr) 54px minmax(0,1.2fr);gap:10px;align-items:center;cursor:pointer;width:100%;padding:9px 12px;border-radius:8px;background:#0e141b;color:#f4f1e8;font-size:14.5px;letter-spacing:.04em;text-transform:uppercase;transition:background .2s}
+.tk-row:hover{background:#17212c}.tk-row.cur{background:#1b2a3a;box-shadow:inset 3px 0 0 #ffd23f}
+.tk-row:focus-visible{outline:2px solid #ffd23f;outline-offset:1px}
+.tk-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-row span:first-child{color:#ffd23f}.tk-row span:nth-child(3){color:rgba(255,255,255,.72)}.tk-row span:nth-child(4){color:#8ff0e0}
+.tk-row span:last-child{color:#ff9d7a}.tk-row span.on{color:#7be36e}
+.tk-bf{margin:12px 8px 0;font:500 12.5px/1.5 var(--font);color:rgba(255,255,255,.55)}
+.tk-sub{margin:34px 0 0;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.tk-sub+.ad-grid{margin-top:14px}
+.ad-panel .sh-amt button small{display:block;font:600 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.tk-fare{margin:-4px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
+.tk-pass{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) minmax(0,.55fr);background:#f4f1e8;color:#0d1711;border-radius:22px;overflow:hidden;box-shadow:0 30px 50px -30px #000;min-height:230px}
+.tk-ph{background:#17211b center/cover no-repeat;min-height:160px}
+.tk-main{display:grid;grid-template-rows:auto 1fr}
+.tk-top{display:flex;justify-content:space-between;align-items:center;background:#1d6540;color:#fff;padding:12px 20px}.tk-top b{font:800 17px/1 var(--font);letter-spacing:.3em}.tk-top span{font:700 11px/1 var(--font);letter-spacing:.3em;color:#ffcf6b}
+.tk-main dl{margin:0;padding:16px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-content:center}
+.tk-main dl .w{grid-column:1/-1}
+.tk-main dt{font:700 10.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8a9288;margin-bottom:5px}
+.tk-main dd{margin:0;font:800 clamp(15px,1.5vw,20px)/1.1 var(--font);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-main .w dd{font-size:clamp(22px,2.6vw,34px)}.tk-main dd.dim{color:#b9b3a0}
+.tk-stub{border-left:3px dashed #b9b3a0;display:grid;align-content:center;justify-items:center;gap:12px;padding:16px 10px}
+.tk-stub i{width:76%;height:110px;background:repeating-linear-gradient(90deg,#0d1711 0 3px,transparent 3px 6px,#0d1711 6px 12px,transparent 12px 15px,#0d1711 15px 17px,transparent 17px 22px)}
+.tk-stub span{font:700 9.5px/1.3 var(--font);letter-spacing:.12em;color:#8a9288;text-align:center}
+@media (max-width:900px){.tk-head{display:none}.tk-row{grid-template-columns:54px minmax(0,1fr) auto;font-size:13px}.tk-row span:nth-child(3),.tk-row span:nth-child(4){display:none}.tk-pass{grid-template-columns:minmax(0,1fr)}.tk-ph{min-height:180px}.tk-stub{border-left:0;border-top:3px dashed #b9b3a0;grid-auto-flow:column;justify-content:center}.tk-stub i{width:140px;height:44px}.tk-main dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* panel fix: the passenger panel and its boarding pass must fit a phone */
+.ad-panel>*{min-width:0}
+.ad-tx{grid-template-columns:minmax(0,1fr)}.ad-tx>*{min-width:0;max-width:100%}.ad-panel .btn{white-space:normal;text-align:center;justify-content:center}
+@media (max-width:1000px){.ad-panel{grid-template-columns:minmax(0,1fr)!important}}
+
+/* fare row: three fares always side by side */
+.ad-panel .sh-amt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ad-panel .sh-amt button{text-align:center}

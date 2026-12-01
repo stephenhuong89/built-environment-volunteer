@@ -17,7 +17,7 @@
   var D1M = sg.getFullYear() + '-' + pad(sg.getMonth() + 1) + '-01', D1Y = sg.getFullYear() + '-01-01';
 
   function draw() { grid.innerHTML = items.map(function (x, i) { var own = mine.filter(function (m) { return m.id === x.id; })[0];
-      return '<button type="button" class="ad-c" data-i="' + i + '" aria-pressed="' + (x === cur) + '"><span style="background-image:url(' + esc(x.large) + ')"></span>' + (own ? '<i>Adopted by ' + esc(own.name) + '</i>' : '') + '<b>' + esc(x.name) + '</b></button>'; }).join(''); }
+      return '<button type="button" class="ad-c" data-i="' + i + '" aria-pressed="' + (x === cur) + '"><span style="background-image:url(' + esc(x.large) + ')"></span>' + (own ? '<i>Adopted by ' + esc(own.name) + '</i>' : '') + '<b>' + esc(x.name) + '</b></button>'; }).join(''); board(); }
   /* this month and this year, straight from the record */
   function life(x) { $('#adLive').innerHTML = '<p class="ad-wait">Reading this month’s sightings…</p>';
     var q = INAT + encodeURIComponent(x.sci);
@@ -31,7 +31,20 @@
     var own = mine.filter(function (m) { return m.id === x.id; })[0]; $('#adOwn').textContent = own ? 'Adopted by ' + own.name + ' on this device. Goal: home.' : ''; $('#adPanel').hidden = false; price(); life(x);
     if (history.replaceState) history.replaceState(null, '', '#a' + x.id); }
   function price() { $('#adAdd').innerHTML = 'Buy the ' + (cur ? esc(cur.name) : 'animal') + ' its ticket home · $' + fmt(amt) + ' <span>›</span>';
-    Array.prototype.forEach.call(document.querySelectorAll('#adAmt button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.a === amt); }); }
+    Array.prototype.forEach.call(document.querySelectorAll('#adAmt button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.a === amt); }); pass(); }
+  /* the departures board: the same sixteen, read like an airport board. Destination is the kind of place that animal lives in */
+  var DEST = { Rep: 'The undergrowth', Ave: 'The canopy', Mam: 'The forest', Amp: 'The pond' }, GATE = { Rep: 'R', Ave: 'B', Mam: 'M', Amp: 'A' };
+  function board() { var rows = $('#tkRows'); if (!rows) return; var n = {};
+    rows.innerHTML = items.map(function (x, i) { var own = mine.filter(function (m) { return m.id === x.id; })[0], k = GATE[x.g] || 'W'; n[k] = (n[k] || 0) + 1;
+      return '<button type="button" class="tk-row' + (x === cur ? ' cur' : '') + '" data-i="' + i + '"><span>WN ' + pad(i + 1) + '</span><span>' + esc(x.name) + '</span><span>' + (DEST[x.g] || 'The wild') + '</span><span>' + k + n[k] + '</span><span class="' + (own ? 'on' : '') + '">' + (own ? 'Boarding · ' + esc(own.name) : 'Needs a sponsor') + '</span></button>'; }).join(''); }
+  function clock() { var e = $('#tkClock'); if (!e) return; var t = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000); e.textContent = pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' SGT'; }
+  clock(); setInterval(clock, 30000);
+  /* the boarding pass, shown before anything is paid: the same fields the saved picture carries */
+  function pass() { if (!$('#tkPass')) return; var x = cur, who = ($('#adWho').value || '').trim();
+    $('#tkPh').style.backgroundImage = x ? 'url(' + x.large + ')' : ''; $('#tkName').textContent = x ? x.name : 'Your passenger'; $('#tkTo').textContent = x ? (DEST[x.g] || 'The wild') + ', Singapore' : 'The wild, Singapore';
+    $('#tkWho').textContent = who || 'Your name'; $('#tkWho').className = who ? '' : 'dim'; $('#tkAmt').textContent = '$' + fmt(amt); $('#tkDate').textContent = now.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  if ($('#tkRows')) $('#tkRows').addEventListener('click', function (e) { var b = e.target.closest('.tk-row'); if (!b) return; pick(items[+b.dataset.i]); $('#adPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  $('#adWho').addEventListener('input', pass);
   grid.addEventListener('click', function (e) { var b = e.target.closest('.ad-c'); if (!b) return; pick(items[+b.dataset.i]); $('#adPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   $('#adAmt').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { amt = +b.dataset.a; price(); } });
 
