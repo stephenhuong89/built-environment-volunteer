@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids' studio (demo) · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="A child picks a real wild animal of Singapore, draws it, and turns the drawing into a card to send to family with a link to give to ACRES. Nothing is uploaded. Prototype demo.">
+<meta property="og:title" content="Kids' studio (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Draw your wild neighbour. Turn it into a card that helps rescue it.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/kids.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1205f">
+<link rel="stylesheet" href="assets/square.css?v=1205f">
+<link rel="stylesheet" href="assets/shop.css?v=1205f">
+<link rel="stylesheet" href="assets/kids.css?v=1205f">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot cur" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html">What the data says</a></li>
+        <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
+        <li><a href="kids.html" aria-current="page">Kids' studio (demo)</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+    <li><a href="shop.html">Shop (demo)</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="kd-hero" id="top">
+  <div class="wrap">
+    <span class="kd-tag">Kids' studio · prototype demo</span>
+    <h1>Draw your <span>wild neighbour.</span></h1>
+    <p class="kd-sub">Pick a real animal that lives in Singapore. Draw it. Turn your drawing into a card that helps rescue it.</p>
+    <a class="btn gold" href="#pick">Start drawing <span>↓</span></a>
+  </div>
+</section>
+
+<section class="kd" id="pick">
+  <div class="wrap">
+    <div class="kd-h"><i>1</i><div><h2>Pick your animal.</h2><p>Every one of these is a real photograph of a wild animal in Singapore.</p></div></div>
+    <div class="kd-pick" id="kdPick"></div>
+  </div>
+</section>
+
+<section class="kd alt" id="draw">
+  <div class="wrap">
+    <div class="kd-h"><i>2</i><div><h2 id="kdDrawTitle">Now draw it.</h2><p>Use your finger or a mouse. Or draw on paper and add a photo of it.</p></div></div>
+    <div class="kd-studio">
+      <div class="kd-boardwrap"><canvas id="kdBoard" aria-label="Drawing board"></canvas><span class="kd-empty" id="kdEmpty">Draw here</span></div>
+      <aside class="kd-side">
+        <figure class="kd-ref"><div id="kdRef"></div><figcaption><b id="kdRefName"></b><span id="kdRefBy"></span></figcaption></figure>
+        <div class="kd-colors" id="kdColors" role="group" aria-label="Colour"><button type="button" data-c="#17201a" style="--c:#17201a" aria-label="Black" aria-pressed="true"></button><button type="button" data-c="#8a5a2b" style="--c:#8a5a2b" aria-label="Brown" aria-pressed="false"></button><button type="button" data-c="#e2574c" style="--c:#e2574c" aria-label="Red" aria-pressed="false"></button><button type="button" data-c="#ff9f1a" style="--c:#ff9f1a" aria-label="Orange" aria-pressed="false"></button><button type="button" data-c="#ffd23f" style="--c:#ffd23f" aria-label="Yellow" aria-pressed="false"></button><button type="button" data-c="#3fa34d" style="--c:#3fa34d" aria-label="Green" aria-pressed="false"></button><button type="button" data-c="#1d6540" style="--c:#1d6540" aria-label="Dark green" aria-pressed="false"></button><button type="button" data-c="#2e86de" style="--c:#2e86de" aria-label="Blue" aria-pressed="false"></button><button type="button" data-c="#7d5fff" style="--c:#7d5fff" aria-label="Purple" aria-pressed="false"></button><button type="button" data-c="#ff7eb6" style="--c:#ff7eb6" aria-label="Pink" aria-pressed="false"></button><button type="button" data-c="#ffffff" style="--c:#ffffff" aria-label="Eraser" aria-pressed="false" class="er"></button></div>
+        <div class="kd-sizes" id="kdSizes" role="group" aria-label="Brush size"><button type="button" data-w="5" aria-pressed="false" aria-label="Thin"><i style="--w:5px"></i></button><button type="button" data-w="10" aria-pressed="true" aria-label="Medium"><i style="--w:10px"></i></button><button type="button" data-w="26" aria-pressed="false" aria-label="Thick"><i style="--w:22px"></i></button></div>
+        <div class="kd-tools"><button type="button" id="kdUndo">Undo</button><button type="button" id="kdClear">Start again</button></div>
+        <label class="kd-file">Drew it on paper? Add a photo<input type="file" id="kdFile" accept="image/*"></label>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="kd" id="card">
+  <div class="wrap">
+    <div class="kd-h"><i>3</i><div><h2>Make your card.</h2><p>Your name is up to you. Nothing you type or draw leaves this device.</p></div></div>
+    <div class="kd-form">
+      <label><span>First name (optional)</span><input type="text" id="kdName" maxlength="16" autocomplete="off"></label>
+      <label class="s"><span>Age (optional)</span><input type="text" id="kdAge" maxlength="2" inputmode="numeric" autocomplete="off"></label>
+      <button type="button" class="btn gold" id="kdMake">Make my card <span>›</span></button>
+    </div>
+    <p class="kd-say" id="kdSay" aria-live="polite"></p>
+    <div class="kd-out" id="kdOut" hidden>
+      <img id="kdCard" alt="Your card with your drawing on it">
+      <div class="kd-do">
+        <h3>Send it to someone who loves you.</h3>
+        <p>Grandma, an uncle, your teacher. If they like your drawing, they can give to ACRES, who rescue wild animals in Singapore.</p>
+        <div class="kd-btns"><button type="button" class="btn gold" id="kdSave">Save my card</button><button type="button" class="btn dark" id="kdShare" hidden>Send it</button><a class="btn go" href="https://www.giving.sg/acres" target="_blank" rel="noopener">Give to ACRES <span>›</span></a></div>
+        <b class="kd-also">Your drawing could also go on</b>
+        <div class="kd-mocks" id="kdMocks"><div class="mk mk-tee"><div class="mk-in"><span class="pr"><i class="art"></i><em class="lbl"></em></span></div></div><div class="mk mk-mug"><div class="mk-in"><span class="pr"><i class="art"></i></span></div></div><div class="mk mk-tote"><div class="mk-in"><span class="pr"><i class="art"></i><em class="lbl"></em></span></div></div></div>
+        <small>The T-shirt, mug and bag are mock-ups. Printing them needs ACRES' own shop.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kd alt" id="grownups">
+  <div class="wrap">
+    <div class="kd-h"><div><h2>For parents and teachers.</h2></div></div>
+    <div class="kd-notes">
+      <div><b>Nothing leaves this device</b><p>The drawing, the name and the card are made inside your browser. This site does not upload, store or see them. A photo of a paper drawing is read on your device only.</p></div>
+      <div><b>A class art-a-thon</b><p>Each child draws one animal and sends the card home. Families give to ACRES on ACRES' own Giving.sg page. The class counts the cards it sent, not the money.</p></div>
+      <div><b>A gallery needs ACRES</b><p>Showing children's drawings in public, or running a competition, needs a body that can collect them with parents' consent. That would be ACRES or a school, not this site.</p></div>
+    </div>
+    <p class="kd-note">Prototype demo. This is not an ACRES programme and ACRES has not endorsed it. The photographs are real wild animals in Singapore, logged on iNaturalist and released by their photographers under CC0 or CC BY; each is credited on the card. This page takes no money: the giving link opens ACRES' own page on Giving.sg.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/acres" target="_blank" rel="noopener">ACRES on Giving.sg</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/kids.js?v=1205f" defer></script>
+<script src="assets/site.js?v=1205f" defer></script>
+</body>
+</html>

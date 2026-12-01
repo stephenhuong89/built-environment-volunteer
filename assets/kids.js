@@ -1,0 +1,92 @@
+/* Kids' studio (kids.html): a child picks a real wild animal of Singapore, draws it on screen (or photographs a paper
+   drawing), and the page turns the drawing into a card to send to family with ACRES' giving link.
+   Everything happens in the browser: the drawing, the name and the card are never uploaded or stored. */
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var board = $('#kdBoard'); if (!board) return;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var LIC = { 'cc0': 'CC0', 'cc-by': 'CC BY 4.0' }, F = 'Inter, "Segoe UI", system-ui, sans-serif', GIVE = 'giving.sg/acres';
+  var W = 1200, H = 900, g = board.getContext('2d'), strokes = [], base = null, cur = null, color = '#17201a', size = 10, animal = null, cardUrl = '', refIm = null;
+  board.width = W; board.height = H;
+
+  /* ── the board ── */
+  function paint(ctx, list) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    if (base) { var k = Math.min(W / base.width, H / base.height), w = base.width * k, h = base.height * k; ctx.drawImage(base, (W - w) / 2, (H - h) / 2, w, h); }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    list.forEach(function (s) { ctx.strokeStyle = s.c; ctx.fillStyle = s.c; ctx.lineWidth = s.w; var p = s.p;
+      if (p.length === 1) { ctx.beginPath(); ctx.arc(p[0][0], p[0][1], s.w / 2, 0, 6.2832); ctx.fill(); return; }
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+      for (var i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+      ctx.lineTo(p[p.length - 1][0], p[p.length - 1][1]); ctx.stroke(); }); }
+  function redraw() { paint(g, strokes); $('#kdEmpty').hidden = !!(strokes.length || base); stale(); }
+  function at(e) { var r = board.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+  board.addEventListener('pointerdown', function (e) { e.preventDefault(); board.setPointerCapture(e.pointerId); cur = { c: color, w: size, p: [at(e)] }; strokes.push(cur); redraw(); });
+  board.addEventListener('pointermove', function (e) { if (!cur) return; e.preventDefault(); cur.p.push(at(e)); paint(g, strokes); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { board.addEventListener(n, function () { cur = null; }); });
+  $('#kdColors').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; color = b.dataset.c;
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); });
+  $('#kdSizes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; size = +b.dataset.w;
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); });
+  $('#kdUndo').addEventListener('click', function () { strokes.pop(); redraw(); });
+  $('#kdClear').addEventListener('click', function () { strokes = []; base = null; $('#kdFile').value = ''; redraw(); });
+  /* a photograph of a paper drawing, read on this device only */
+  $('#kdFile').addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var im = new Image(), u = URL.createObjectURL(f);
+    im.onload = function () { base = im; strokes = []; redraw(); }; im.onerror = function () { say('That picture could not be opened. Try another.'); }; im.src = u; });
+  function say(t) { $('#kdSay').textContent = t; }
+
+  /* ── the animals: real, verified photographs from the shop's catalogue ── */
+  function choose(x, el) { animal = x; refIm = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#kdPick button'), function (b) { b.setAttribute('aria-pressed', b === el); });
+    $('#kdRef').style.backgroundImage = 'url(' + x.large + ')'; $('#kdRefName').textContent = x.name; $('#kdRefBy').textContent = 'Photo: ' + x.by + ', ' + LIC[x.lic];
+    $('#kdDrawTitle').textContent = 'Now draw the ' + x.name + '.';
+    var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { refIm = im; }; im.src = x.large + '?kd=1'; stale(); }
+  fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
+    var items = d.items.slice(0, 12);
+    $('#kdPick').innerHTML = items.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="false"><span style="background-image:url(' + esc(x.img) + ')"></span><b>' + esc(x.name) + '</b></button>'; }).join('');
+    $('#kdPick').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { choose(items[+b.dataset.i], b); $('#draw').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    choose(items[0], $('#kdPick button'));
+  }).catch(function () { $('#kdPick').innerHTML = '<p>The animals could not be loaded. Please reload.</p>'; });
+
+  /* ── the card: 1080 x 1350, made here ── */
+  function fit(c, text, x, y, maxW, sz, weight) { c.font = weight + ' ' + sz + 'px ' + F; while (c.measureText(text).width > maxW && sz > 18) { sz -= 2; c.font = weight + ' ' + sz + 'px ' + F; } c.fillText(text, x, y); }
+  function lines(c, text, x, y, maxW, lh) { var w = String(text).split(' '), l = ''; w.forEach(function (k) { var t = l ? l + ' ' + k : k; if (c.measureText(t).width > maxW && l) { c.fillText(l, x, y); y += lh; l = k; } else l = t; }); if (l) c.fillText(l, x, y); return y + lh; }
+  function drawing() { var c = document.createElement('canvas'); c.width = W; c.height = H; paint(c.getContext('2d'), strokes); return c; }
+  function stale() { $('#kdOut').hidden = true; }
+  function make() {
+    if (!strokes.length && !base) { say('Draw something first, or add a photo of your paper drawing.'); $('#draw').scrollIntoView({ behavior: 'smooth' }); return; }
+    say('');
+    var name = ($('#kdName').value || '').trim().split(/\s+/)[0] || '', age = parseInt($('#kdAge').value, 10), who = (name || 'A young artist') + (age > 0 && age < 19 ? ', age ' + age : '');
+    var CW = 1080, CH = 1350, c = document.createElement('canvas'), k = c.getContext('2d'), art = drawing(); c.width = CW; c.height = CH;
+    k.fillStyle = '#f6f1e4'; k.fillRect(0, 0, CW, CH);
+    k.fillStyle = '#1d6540'; k.font = '700 26px ' + F; k.fillText('J U N I O R   G U A R D I A N', 70, 96);
+    k.fillStyle = '#17201a'; fit(k, who, 70, 176, CW - 140, 70, 800);
+    k.fillStyle = '#3b463e'; fit(k, 'drew the ' + animal.name + ', a wild neighbour in Singapore.', 70, 228, CW - 140, 36, 500);
+    /* the drawing, taped to the card at a slight tilt */
+    var dw = 880, dh = dw * H / W, dx = (CW - dw) / 2, dy = 280;
+    k.save(); k.translate(CW / 2, dy + dh / 2); k.rotate(-0.018); k.shadowColor = 'rgba(60,45,20,.28)'; k.shadowBlur = 40; k.shadowOffsetY = 18;
+    k.fillStyle = '#ffffff'; k.fillRect(-dw / 2 - 16, -dh / 2 - 16, dw + 32, dh + 32); k.shadowColor = 'transparent';
+    k.drawImage(art, -dw / 2, -dh / 2, dw, dh);
+    k.fillStyle = 'rgba(255,207,107,.85)'; k.save(); k.translate(-dw / 2 + 30, -dh / 2 - 10); k.rotate(-0.5); k.fillRect(-70, -20, 140, 40); k.restore();
+    k.save(); k.translate(dw / 2 - 30, -dh / 2 - 10); k.rotate(0.5); k.fillRect(-70, -20, 140, 40); k.restore(); k.restore();
+    /* the real animal, small, credited */
+    var py = dy + dh + 70, ps = 210;
+    k.fillStyle = '#dcd8cb'; k.fillRect(70, py, ps, ps);
+    if (refIm) { var s = Math.max(ps / refIm.width, ps / refIm.height), sw = ps / s; k.drawImage(refIm, (refIm.width - sw) / 2, (refIm.height - sw) * 0.4, sw, sw, 70, py, ps, ps); }
+    k.fillStyle = '#1d6540'; k.font = '700 22px ' + F; k.fillText('THE REAL ONE', 310, py + 30);
+    k.fillStyle = '#17201a'; k.font = '500 30px ' + F; var y = lines(k, 'When one is hurt in Singapore, ACRES rescues it. Like my drawing? Help them.', 310, py + 74, CW - 380, 40);
+    k.fillStyle = '#e2574c'; k.font = '800 44px ' + F; k.fillText(GIVE, 310, Math.max(y + 22, py + ps - 6));
+    k.fillStyle = '#8a9288'; k.font = '500 18px ' + F;
+    k.fillText('Photo: ' + animal.by + ', ' + LIC[animal.lic] + ', via iNaturalist · Built Environment Volunteer for ACRES · prototype demo', 70, CH - 40);
+    c.toBlob(function (b) { if (!b) return; if (cardUrl) URL.revokeObjectURL(cardUrl); cardUrl = URL.createObjectURL(b); make.blob = b;
+      $('#kdCard').src = cardUrl; $('#kdOut').hidden = false;
+      var u = 'url(' + art.toDataURL('image/jpeg', .85) + ')'; Array.prototype.forEach.call(document.querySelectorAll('#kdMocks .art'), function (e) { e.style.backgroundImage = u; });
+      Array.prototype.forEach.call(document.querySelectorAll('#kdMocks .lbl'), function (e) { e.textContent = name ? 'By ' + name : animal.name; });
+      $('#kdShare').hidden = !(navigator.canShare && window.File && navigator.canShare({ files: [new File([b], 'card.jpg', { type: 'image/jpeg' })] }));
+      $('#kdOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'image/jpeg', .92);
+  }
+  $('#kdMake').addEventListener('click', make);
+  $('#kdSave').addEventListener('click', function () { if (!cardUrl) return; var l = document.createElement('a'); l.href = cardUrl; l.download = 'my-wild-neighbour.jpg'; document.body.appendChild(l); l.click(); l.parentNode.removeChild(l); });
+  $('#kdShare').addEventListener('click', function () { if (!make.blob) return; navigator.share({ files: [new File([make.blob], 'my-wild-neighbour.jpg', { type: 'image/jpeg' })], title: 'My wild neighbour', text: 'I drew a wild neighbour. Like it? Help ACRES rescue them: https://www.' + GIVE }).catch(function () {}); });
+  redraw();
+})();
