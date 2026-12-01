@@ -1560,3 +1560,43 @@ body.sh-open{overflow:hidden}
 .wn-ph[hidden]{display:none}
 form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;display:flex}
 @media (max-width:900px){.wn-grid{grid-template-columns:1fr}.wn-frame{max-width:340px}}
+
+/* ── Wild Neighbour of the Year (election.html) ── */
+.pw.el-top h2{max-width:none}
+.el-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.el-how div{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:20px;padding:18px}
+.el-how i{font-style:normal;display:block;font-size:40px;font-weight:650;letter-spacing:-.04em;line-height:1;color:#ffcf6b}
+.el-how b{display:block;font-size:18px;font-weight:650;letter-spacing:-.02em;margin-top:10px;line-height:1.2}
+.el-how span{display:block;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.8);margin-top:6px}
+.el-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.el-nums div{background:rgba(255,255,255,.07);border-radius:20px;padding:16px 18px}
+.el-nums b{display:block;font-size:clamp(34px,4vw,60px);font-weight:650;letter-spacing:-.05em;line-height:.95;color:#ffcf6b;font-variant-numeric:tabular-nums}
+.el-nums span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.76)}
+.el-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.elc{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.elc .im{aspect-ratio:16/10;background:#17211b center 38%/cover no-repeat;position:relative}
+.elc .st{position:absolute;left:12px;top:12px;font-style:normal;font-size:11px;font-weight:650;padding:4px 9px;border-radius:99px;background:rgba(13,23,17,.72);color:#fff;backdrop-filter:blur(6px)}
+.elc .no{position:absolute;right:12px;bottom:-22px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffb21a;color:#17120a;font-size:20px;font-weight:700;box-shadow:0 0 0 4px var(--card)}
+.elc .tx{padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.elc h3{font-size:22px;letter-spacing:-.025em;line-height:1.15;padding-right:52px}
+.elc .sl{font-style:italic;font-size:16.5px;line-height:1.35;color:var(--green)}
+.elc dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 0}
+.elc dl div{background:#fff;border-radius:14px;padding:10px 12px}
+.elc dt{font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.elc dd{margin:2px 0 0;font-size:22px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.elc .why{font-size:14px;line-height:1.45;color:var(--sub)}.elc .why b{color:var(--ink);font-weight:650}
+.elc .acts{margin-top:auto;padding-top:6px}.elc .acts .btn{font-family:var(--font);font-size:15px;padding:11px 18px}
+.elc small{font-size:12px;color:var(--faint)}.elc small a{color:var(--green2)}
+.el-table{display:grid;gap:8px;margin-top:20px}
+.elr{display:grid;grid-template-columns:44px 1.2fr 1fr auto 110px;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:14px 18px;text-decoration:none;color:inherit}
+.elr i{font-style:normal;font-size:22px;font-weight:650;color:var(--green2)}.elr b{font-size:18px;font-weight:650}.elr span{color:var(--sub);font-size:15px}
+.elr em{font-style:normal;font-size:24px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.elr small{color:var(--faint);font-size:13px;text-align:right}
+.el-empty{background:var(--card);border-radius:var(--r);padding:28px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
+.el-empty b{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em}.el-empty span{display:block;margin-top:6px;color:var(--sub)}
+.el-sheet{grid-template-columns:.8fr 1fr}
+.el-poster{background:#17211b;display:grid;place-items:center;padding:18px;max-height:calc(100svh - 36px)}
+.el-poster canvas{display:block;height:min(72svh,640px);width:auto;max-width:100%;aspect-ratio:2480/3508;border-radius:6px;box-shadow:0 20px 50px -18px rgba(0,0,0,.8)}
+.el-sheet #elOut{margin-top:14px}.el-sheet #elOut[hidden]{display:none}
+@media (max-width:1100px){.el-grid{grid-template-columns:1fr 1fr}.el-how{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.el-sheet{grid-template-columns:1fr}.el-poster canvas{height:auto;width:min(100%,300px)}.elr{grid-template-columns:34px 1fr auto;row-gap:2px}.elr span{grid-column:2}.elr small{grid-column:2/4;text-align:left}}
+@media (max-width:640px){.el-grid,.el-how{grid-template-columns:1fr}.el-nums{grid-template-columns:1fr}.el-nums div{display:flex;align-items:baseline;gap:12px}.el-nums span{margin:0}}

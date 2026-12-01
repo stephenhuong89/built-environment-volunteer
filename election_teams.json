@@ -1,0 +1,4 @@
+{
+  "how": "One entry per firm. team = the name shown on the league table; animal = one of the keys in build_election.py (squirrel, monitor, toad, clouded, bat, colugo, draco, civet, viper, python, otter, pangolin); url = the firm own fundraising page for ACRES on Giving.sg. The daily refresh reads each page total.",
+  "teams": []
+}

@@ -21,10 +21,15 @@ jobs:
           python build_guide.py         # photos and counts for the spotter's guide
           python build_beyond.py        # threatened animals by country, for the globe view
           python build_shop.py          # verified, openly licensed photographs for the print room
+      - name: Election candidates and Giving.sg totals
+        continue-on-error: true         # if Giving.sg cannot be read, the rest of the refresh still goes out
+        run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium   # a headless browser, to read totals off Giving.sg
+          python build_election.py      # candidates, and each team's Giving.sg total
       - name: Commit if changed
         run: |
           git config user.name "data-refresh"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/data/sightings.json assets/data/rare.json assets/data/guide.json assets/data/beyond.json assets/data/shop.json
+          git add assets/data/sightings.json assets/data/rare.json assets/data/guide.json assets/data/beyond.json assets/data/shop.json assets/data/election.json
           git diff --cached --quiet || git commit -m "Refresh wildlife data snapshot"
           git push
