@@ -10,6 +10,21 @@ CARET = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.
 TOP = [("index.html", "Live map"), ("why.html", "Why ACRES"), None, ("index.html#report", "Rescue, or not?"), ("give.html", "Corporate programme"), "shop"]
 SHOP = [("shop.html", "La Galerie"), ("square.html", "My grandfather's square"), ("kids.html", "Little Towkays"), ("wayhome.html", "Ticket Home"), ("auction.html", "Auction Night"), ("sitewear.html", "Built Different"), ("game.html", "Wild Neighbours GO")]
 SUB = [("volunteer.html", "What your trade can do"), ("impact.html", "Effective altruism"), ("heroes.html", "Site heroes"), ("insights.html", "What the data says"), ("election.html", "Wild Neighbour of the Year (demo)"), ("company.html", "For your director")]
+# The strip at the foot of every Shopres page: the other six, so nobody reaches a dead end.
+MORE = {"shop.html": ("Your street's wild neighbours, framed.", "background-image:url(assets/img/scene-home.jpg)"),
+        "square.html": ("A square kilometre with your name on it.", "background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 22px),linear-gradient(160deg,#ffcf6b,#3f8a4e 45%,#12382a)"),
+        "kids.html": ("Kids' art, sold for the wild.", "background-image:url(assets/img/kids-stars.jpg);background-position:72% center"),
+        "wayhome.html": ("Buy a wild neighbour its ticket home.", "background-image:url(assets/img/home-sea.jpg);background-position:74% center"),
+        "auction.html": ("Artists give. Collectors bid.", "background-image:url(assets/img/lot-night.jpg);background-position:68% center"),
+        "sitewear.html": ("Construction fashion and gym.", "background-image:url(assets/img/wear-crew.jpg)"),
+        "game.html": ("Spot them all. Catch none.", "background-image:url(assets/img/go-squad.jpg);background-position:56% center")}
+
+
+def more(page):
+    tiles = "".join('<a href="%s" style="%s"><b>%s</b><span>%s</span></a>' % (h, MORE[h][1], t, MORE[h][0]) for h, t in SHOP if h != page)
+    return '<!-- sr-more --><nav class="sr-more" aria-label="More from Shopres"><h2>More from <span>Shopres</span></h2><div>' + tiles + "</div></nav><!-- /sr-more -->" + chr(10) + chr(10)
+
+
 # While the site is a demo awaiting ACRES' agreement, every page asks search engines not to list it.
 # Set this to False (and delete the tag from the pages) when the site is ready to be found.
 BASE = "https://stephenhuong89.github.io/built-environment-volunteer/"   # where the site is published; change it if the address changes
@@ -41,6 +56,10 @@ for f in sorted(glob.glob("*.html")):
     s2, k = re.subn(r'<ul id="menu">.*?</ul>\s*(?=<button class="menu-btn")', lambda m: menu(f), s, count=1, flags=re.S)
     if ver:
         s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market|sitewear)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
+    if f in MORE:
+        s2 = re.sub(r"<!-- sr-more -->.*?<!-- /sr-more -->\s*", "", s2, flags=re.S)
+        at = '<div class="sr-seat">' if '<div class="sr-seat">' in s2 else "<footer>"
+        s2 = s2.replace(at, more(f) + at, 1)
     if DEMO_NOINDEX and 'name="robots"' not in s2:
         s2 = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + chr(10) + NOINDEX, s2, count=1)
     # link previews (WhatsApp, LinkedIn): these need full addresses, a relative picture path shows nothing

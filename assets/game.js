@@ -1,4 +1,4 @@
-/* Wild Cards (game.html): a prototype of a walking game. Real sightings near the player become hidden cards at the
+/* Wild Neighbours GO (game.html): a prototype of a walking game. Real sightings near the player become hidden cards at the
    places they were recorded. Walk to within 60 m of a place and its card turns over: the real photograph, the animal's
    name, how rare it is round here. You collect places, not animals: nothing rewards getting close to a living thing.
    Sightings and photographs come from iNaturalist (CC0 / CC BY only, each credited). The player's position stays in the
@@ -158,7 +158,7 @@
   $('#gmWalk').addEventListener('click', function () { var b = nearest(); if (!b || busy) return; var from = me.slice(), to = b.t.ll, far = b.d, t0 = performance.now(), ms = Math.min(4200, 1200 + far * 9), stop = Math.max(0, 1 - (REACH - 15) / far);
     (function step(t) { var k = Math.min(1, (t - t0) / ms), e = k * k * (3 - 2 * k) * stop; place([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]); if (k < 1 && !busy) requestAnimationFrame(step); })(t0); });
   if (/[?&]demo/.test(location.search)) setTimeout(function () { $('#gm').scrollIntoView(); $('#gmDemo').click(); }, 600);
-  /* the teaser quotes the real size of the world: every square counted for Own your square */
+  /* the teaser quotes the real size of the world: every square counted for My grandfather's square */
   fetch('assets/data/squares.json').then(function (r) { return r.json(); }).then(function (d) { var n = 0; d.cells.forEach(function (x) { n += x[3]; }); if ($('#tzSq')) { $('#tzSq').textContent = d.cells.length.toLocaleString('en-SG'); $('#tzSeen').textContent = n.toLocaleString('en-SG'); } }).catch(function () {});
   /* the mock-up screens lower down borrow real photographs from the shop's catalogue */
   fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {

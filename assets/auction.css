@@ -94,3 +94,6 @@ body:has(#auLots) .shx-foot{right:110px}
 .au-door small{font-size:13px;color:rgba(255,255,255,.66)}
 .au-doornote{margin-top:16px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.62);max-width:60em}
 @media (max-width:1000px){.au-billx .wrap,.au-doors{grid-template-columns:1fr}.au-act{column-gap:12px}.au-act em{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}.au-door{min-height:0}body:has(#auLots) .shx-foot{right:18px}.au-ill{bottom:auto;top:92px}}
+
+/* stage fix: on a phone the lot on stage must fit the screen (the bid box was setting the width) */
+@media (max-width:1000px){.au-focus,.au-stage{grid-template-columns:minmax(0,1fr)!important}.au-focus>*,.au-stage>*,.au-tx{min-width:0;max-width:100%}form.au-form{flex-wrap:wrap;max-width:100%}.au-form label{min-width:0;flex:1 1 180px}.au-form .btn{flex:1 1 auto;justify-content:center}}

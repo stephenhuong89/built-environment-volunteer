@@ -46,5 +46,5 @@ body:has(.ad-sea){background:#04213b}
 body:has(.ad-sea) .shd{background:linear-gradient(180deg,#062a4a,#04213b)}
 body:has(.ad-sea) .shd.alt{background:linear-gradient(180deg,#073358,#062a4a)}
 body:has(.ad-sea) .shd h2>span:last-child,body:has(.ad-sea) .shd h2>span+span{color:#8ff0e0}
-@media (max-width:900px){.shx.ad-sea{background:linear-gradient(180deg,rgba(3,26,52,.72),rgba(3,26,52,.5) 50%,rgba(3,26,52,.88)),#0a3a63 url(img/home-sea.jpg) 68% center/cover no-repeat}}
+@media (max-width:900px){.shx.ad-sea{background:linear-gradient(180deg,rgba(3,26,52,.25) 0,rgba(3,26,52,0) 14%,rgba(4,33,59,0) 30%,#04213b 43%),#04213b url(img/home-sea.jpg) 78% top/auto 44% no-repeat}.ad-sea .au-grid{padding-top:calc(36svh + 20px)!important}}
 @media (prefers-reduced-motion:reduce){.ad-bub{display:none}}

@@ -1,4 +1,4 @@
-/* Own your square (square.html): Singapore cut into one-kilometre squares, each raised by the number of kinds of wild animal
+/* My grandfather's square (square.html): Singapore cut into one-kilometre squares, each raised by the number of kinds of wild animal
    recorded there (assets/data/squares.json, build_squares.py). A visitor finds their square, sees who lives in it, and sponsors
    it for a year through the basket, which hands off to ACRES on Giving.sg. Prototype: this page takes no money and keeps no
    register; a sponsored square is remembered only on the visitor's own device. */

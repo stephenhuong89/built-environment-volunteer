@@ -100,3 +100,6 @@
 .sq-val dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed rgba(23,32,26,.22);font-size:13px;line-height:1.25}
 .sq-val dt{color:#6d6552}.sq-val dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .sq-val p{margin:0;font-size:12px;line-height:1.4;font-style:italic;color:#4a4636}
+
+/* sqx fix: on a phone the opening column must not grow past the screen (the search box was setting its width) */
+@media (max-width:1000px){.sqx-grid{grid-template-columns:minmax(0,1fr)!important}.sqx-tx{min-width:0}.sqx-tx .wn-find{max-width:100%}.sqx-tx .wn-find input{min-width:0;width:100%}}
