@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wild Cards, a walking game (prototype) · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="A prototype walking game: real wildlife sightings near you become hidden cards at the places they were recorded. Walk there and the card turns over. You collect places, not animals.">
+<meta property="og:title" content="Wild Cards, a walking game (prototype) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Walk your neighbourhood. Find who lives there. A prototype game for ACRES.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/game.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=1206k">
+<link rel="stylesheet" href="assets/shop.css?v=1206k">
+<link rel="stylesheet" href="assets/game.css?v=1206k">
+<link rel="stylesheet" href="assets/square.css?v=1206k">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html">What the data says</a></li>
+        <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shop (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="shop.html">The shop</a></li>
+        <li><a href="kids.html">Kids' art market</a></li>
+        <li><a href="wayhome.html">Adopt, then send home</a></li>
+        <li><a href="auction.html">Auction room</a></li>
+        <li><a href="game.html" aria-current="page">Game: Wild Cards</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="gm" id="gm">
+  <div id="gmMap"></div>
+  <div class="gm-start" id="gmStart">
+    <div class="gm-intro">
+      <span class="shx-tag"><i></i>Game · prototype in development</span>
+      <h1>Wild <span>Cards.</span></h1>
+      <p class="shx-sub">Walk your neighbourhood. Every wild animal recorded near you is a hidden card, waiting at the spot where it was seen. Get within 60 metres and it turns over.</p>
+      <ul class="gm-rules"><li><b>You collect places, not animals.</b> The card is at a spot on the map, not on a living thing.</li><li><b>Never chase, feed or touch.</b> Nothing in this game rewards getting close.</li><li><b>See a real one?</b> Keep your distance, take a photograph, and add it to the record.</li></ul>
+      <div class="gm-go"><button type="button" class="btn gold" id="gmHere">Start where I am <span>›</span></button><button type="button" class="btn ghost" id="gmDemo">Demo walk at Bishan Park</button></div>
+      <p class="gm-err" id="gmErr" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="gm-hud">
+    <div class="gm-top"><div class="gm-count"><b><span id="gmGot">0</span> of <span id="gmAll">0</span></b><span>cards found here</span><i><u id="gmBar"></u></i></div><button type="button" class="gm-album" id="gmAlbumBtn">My album · <b id="gmTotal">0</b></button></div>
+    <div class="gm-bot"><p id="gmSay" aria-live="polite"></p><button type="button" class="btn gold" id="gmWalk" hidden>Walk to it <span>›</span></button></div>
+  </div>
+  <div class="gm-reveal" id="gmReveal" hidden>
+    <div class="gm-burst" id="gmBurst" aria-hidden="true"></div>
+    <div class="gm-card" id="gmCard">
+      <div class="gm-back"><span>?</span></div>
+      <div class="gm-front">
+        <div class="gm-photo" id="gmPhoto"><em id="gmRare"></em></div>
+        <div class="gm-info"><h2 id="gmName"></h2><p class="gm-seen" id="gmSeen"></p><p class="gm-tip" id="gmTip"></p><p class="gm-hot">Hurt or trapped? Do not touch it. ACRES 9783 7782</p><p class="gm-by" id="gmBy"></p></div>
+      </div>
+    </div>
+    <button type="button" class="btn gold" id="gmKeep">Keep it</button>
+  </div>
+  <div class="gm-albumx" id="gmAlbum" hidden>
+    <div class="gm-sheet"><header><b>My album</b><button type="button" id="gmAlbumClose" aria-label="Close">×</button></header><div class="gm-grid" id="gmAlbumGrid"></div><button type="button" class="gm-reset" id="gmReset">Empty my album</button></div>
+  </div>
+</section>
+
+<section class="shd" id="about">
+  <div class="wrap">
+    <span class="eyebrow">In development</span>
+    <h2>A game that sends people outside, <span>and leaves the animals alone.</span></h2>
+    <div class="sq-steps">
+      <div><i>01</i><b>Real animals, real places</b><p>Every card is a wild animal that somebody really recorded near you, with their own photograph. Nothing is invented and nothing is drawn by computer.</p></div>
+      <div><i>02</i><b>The walk is the game</b><p>Cards sit where the sighting was logged. You reach the place, not the animal, so there is never a reason to go close to one.</p></div>
+      <div><i>03</i><b>What it could become</b><p>Albums for every square of Singapore, streets against streets, school teams, and a golden edge on a card when its finder gives to ACRES. As an app, it could buzz as you pass one.</p></div>
+    </div>
+    <p class="shd-note"><b>How this works, plainly.</b> This is a first prototype to test the idea, not a finished game. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album is kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. This is not an ACRES programme and ACRES has not endorsed it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/acres" target="_blank" rel="noopener">ACRES on Giving.sg</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/optout.js?v=1206k"></script>
+<script src="assets/game.js?v=1206k" defer></script>
+<script src="assets/site.js?v=1206k" defer></script>
+</body>
+</html>

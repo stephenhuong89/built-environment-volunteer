@@ -1,0 +1,92 @@
+/* Wild Cards (game.html): a prototype of a walking game. Real sightings near the player become hidden cards at the
+   places they were recorded. Walk to within 60 m of a place and its card turns over: the real photograph, the animal's
+   name, how rare it is round here. You collect places, not animals: nothing rewards getting close to a living thing.
+   Sightings and photographs come from iNaturalist (CC0 / CC BY only, each credited). The player's position stays in the
+   browser, except that the starting spot, rounded to about 100 m, is sent to iNaturalist to fetch what was seen nearby. */
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var host = $('#gm'); if (!host) return;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var LIC = { 'cc0': 'CC0', 'cc-by': 'CC BY' }, OPTOUT = window.BEV_OPTOUT || [], REACH = 60, RANGE = 0.6;
+  var RARE = [['common', 'Common'], ['uncommon', 'Uncommon'], ['rare', 'Rare'], ['legend', 'Legendary']];
+  var TIP = { Ave: 'A young bird on the ground is often fine: its parents are near. Watch from a distance before you call.', Mam: 'Never feed it and never corner it. Give it room and it will move on.', Rep: 'Keep back and keep pets away. Most snakes and lizards only want to leave.', Amp: 'Frogs breathe through their skin. Please do not pick one up.' };
+  var map = null, me = null, meMark = null, traces = [], marks = {}, watch = null, demo = false, busy = false, album = {};
+  try { album = JSON.parse(localStorage.getItem('bevCards') || '{}'); } catch (e) { album = {}; }
+  var J = function (u) { return fetch(u, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  function say(t) { $('#gmSay').textContent = t; }
+  function when(s) { var a = String(s || '').split('-'); return a.length === 3 ? (+a[2]) + ' ' + MON[+a[1] - 1] + ' ' + a[0] : ''; }
+  function dist(a, b) { var R = 6371000, p = Math.PI / 180, x = (b[0] - a[0]) * p * Math.cos((a[1] + b[1]) / 2 * p), y = (b[1] - a[1]) * p; return Math.sqrt(x * x + y * y) * R; }
+  function compass(a, b) { var d = Math.atan2((b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), b[1] - a[1]) * 180 / Math.PI; return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((d + 360) % 360) / 45) % 8]; }
+  function ring(c, m) { var out = []; for (var i = 0; i <= 48; i++) { var a = i / 48 * 2 * Math.PI; out.push([c[0] + m / 111320 * Math.cos(a) / Math.cos(c[1] * Math.PI / 180), c[1] + m / 110574 * Math.sin(a)]); } return { type: 'Feature', geometry: { type: 'LineString', coordinates: out }, properties: {} }; }
+  function keep() { try { localStorage.setItem('bevCards', JSON.stringify(album)); } catch (e) {} }
+
+  function initMap(c) {
+    var IMG = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    map = new maplibregl.Map({ container: 'gmMap', attributionControl: false, center: c, zoom: 16.2, pitch: 50, bearing: 0, maxZoom: 18, minZoom: 13,
+      style: { version: 8, sources: { sat: { type: 'raster', tiles: [IMG + 'World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 }, place: { type: 'raster', tiles: [IMG + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 } },
+        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05090a' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-brightness-max': 0.5, 'raster-saturation': -0.6 } }, { id: 'place', type: 'raster', source: 'place', paint: { 'raster-opacity': 0.7 } }] } });
+    map.on('load', function () { map.addSource('reach', { type: 'geojson', data: ring(c, REACH) });
+      map.addLayer({ id: 'reach', type: 'line', source: 'reach', paint: { 'line-color': '#ffcf6b', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } }); });
+    var el = document.createElement('div'); el.className = 'gm-me'; meMark = new maplibregl.Marker({ element: el }).setLngLat(c).addTo(map);
+  }
+  function place(c) { me = c; if (!map) initMap(c); meMark.setLngLat(c); if (map.getSource('reach')) map.getSource('reach').setData(ring(c, REACH)); map.easeTo({ center: c, duration: 600 }); check(); }
+
+  /* ── the hidden cards: one per kind of animal, at the place it was really seen ── */
+  function hunt(c) { say('Listening for your wild neighbours…');
+    return J('https://api.inaturalist.org/v1/observations?lat=' + c[1].toFixed(3) + '&lng=' + c[0].toFixed(3) + '&radius=' + RANGE + '&quality_grade=research&captive=false&iconic_taxa=Mammalia,Aves,Reptilia,Amphibia&photo_license=cc0,cc-by&order_by=votes&order=desc&per_page=200').then(function (d) {
+      var by = {}, n = {};
+      (d.results || []).forEach(function (o) { var t = o.taxon || {}, p = (o.photos || [])[0], u = o.user || {}, l = (o.location || '').split(',');
+        if (!p || !LIC[p.license_code] || l.length !== 2 || OPTOUT.indexOf(u.login) >= 0 || /domestic|feral/i.test(t.preferred_common_name || '') || (t.rank_level || 99) > 10) return;
+        n[t.id] = (n[t.id] || 0) + 1;
+        if (!by[t.id]) by[t.id] = { id: t.id, name: t.preferred_common_name || t.name, g: (t.iconic_taxon_name || '').slice(0, 3), oc: t.observations_count || 0, threat: /^(vu|en|cr)$|vulnerable|endangered/i.test(((t.conservation_status || {}).status || '') + '|' + ((t.conservation_status || {}).status_name || '')), ll: [+l[1], +l[0]], date: o.observed_on, by: u.name || u.login, lic: p.license_code, url: p.url.replace('square', 'medium'), obs: o.id }; });
+      var list = Object.keys(by).map(function (k) { by[k].n = n[k]; return by[k]; }).sort(function (a, b) { return a.n - b.n; });
+      /* rarity: a threatened status, or how seldom that kind of animal is recorded anywhere */
+      list.forEach(function (t) { t.r = t.threat || t.oc < 4000 ? 3 : t.oc < 15000 ? 2 : t.oc < 60000 ? 1 : 0; });
+      traces = list.slice(0, 30); pins(); return traces.length; }); }
+  function pins() { Object.keys(marks).forEach(function (k) { marks[k].remove(); }); marks = {};
+    traces.forEach(function (t) { var el = document.createElement('button'); el.type = 'button'; el.className = 'gm-pin r' + t.r + (album[t.id] ? ' got' : ''); el.setAttribute('aria-label', album[t.id] ? t.name : 'A hidden card');
+      if (album[t.id]) el.style.backgroundImage = 'url(' + t.url + ')';
+      el.addEventListener('click', function () { if (album[t.id]) show(t, false); else say('That one is ' + Math.round(dist(me, t.ll)) + ' m to the ' + compass(me, t.ll) + '. Walk within ' + REACH + ' m to turn it over.'); });
+      marks[t.id] = new maplibregl.Marker({ element: el }).setLngLat(t.ll).addTo(map); }); hud(); }
+  function nearest() { var best = null; traces.forEach(function (t) { if (album[t.id]) return; var d = dist(me, t.ll); if (!best || d < best.d) best = { t: t, d: d }; }); return best; }
+  function hud() { var got = traces.filter(function (t) { return album[t.id]; }).length, b = me ? nearest() : null;
+    $('#gmGot').textContent = got; $('#gmAll').textContent = traces.length; $('#gmBar').style.width = (traces.length ? got / traces.length * 100 : 0) + '%'; $('#gmTotal').textContent = Object.keys(album).length;
+    if (!traces.length) return;
+    if (!b) { say('You have turned over every card round here. Try another place.'); $('#gmWalk').hidden = true; return; }
+    say('Nearest hidden card: ' + Math.round(b.d) + ' m to the ' + compass(me, b.t.ll) + '.'); $('#gmWalk').hidden = !demo; }
+  function check() { if (busy || !me) return; var b = nearest(); if (b && b.d <= REACH) show(b.t, true); else hud(); }
+
+  /* ── a card turns over ── */
+  function show(t, fresh) { busy = true; var c = $('#gmCard');
+    c.className = 'gm-card r' + t.r + (fresh ? '' : ' open'); $('#gmPhoto').style.backgroundImage = 'url(' + t.url.replace('medium', 'large') + ')';
+    $('#gmRare').textContent = RARE[t.r][1]; $('#gmName').textContent = t.name; $('#gmSeen').textContent = 'Seen here on ' + when(t.date) + ' · ' + t.n + (t.n === 1 ? ' record' : ' records') + ' nearby';
+    $('#gmTip').textContent = TIP[t.g] || 'Watch from a distance. If it is hurt or trapped, do not touch it.'; $('#gmBy').innerHTML = 'Photo: ' + esc(t.by) + ', ' + LIC[t.lic] + ' · <a href="https://www.inaturalist.org/observations/' + t.obs + '" target="_blank" rel="noopener">the record</a>';
+    $('#gmKeep').textContent = fresh ? 'Keep it' : 'Close'; $('#gmReveal').hidden = false;
+    if (fresh) { setTimeout(function () { c.classList.add('open'); burst(t.r); }, 650); album[t.id] = { name: t.name, url: t.url, r: t.r, by: t.by, lic: t.lic }; keep(); var m = marks[t.id]; if (m) { var e = m.getElement(); e.classList.add('got'); e.style.backgroundImage = 'url(' + t.url + ')'; } } }
+  function burst(r) { var b = $('#gmBurst'), n = 14 + r * 10, h = ''; for (var i = 0; i < n; i++) { var a = Math.random() * 360, d = 90 + Math.random() * 190; h += '<i style="--a:' + a + 'deg;--d:' + d + 'px;--t:' + (0.6 + Math.random() * 0.7) + 's"></i>'; } b.className = 'gm-burst r' + r; b.innerHTML = h; setTimeout(function () { b.innerHTML = ''; }, 1500); }
+  $('#gmKeep').addEventListener('click', function () { $('#gmReveal').hidden = true; busy = false; hud(); setTimeout(check, 400); });
+
+  /* ── the album ── */
+  $('#gmAlbumBtn').addEventListener('click', function () { var ids = Object.keys(album), h = ids.map(function (k) { var a = album[k]; return '<figure class="r' + a.r + '"><span style="background-image:url(' + esc(a.url) + ')"></span><figcaption><b>' + esc(a.name) + '</b><em>' + RARE[a.r][1] + '</em></figcaption></figure>'; }).join('');
+    traces.forEach(function (t) { if (!album[t.id]) h += '<figure class="no"><span>?</span><figcaption><b>Hidden nearby</b><em>' + RARE[t.r][1] + '</em></figcaption></figure>'; });
+    $('#gmAlbumGrid').innerHTML = h || '<p>No cards yet. Start walking.</p>'; $('#gmAlbum').hidden = false; });
+  $('#gmAlbumClose').addEventListener('click', function () { $('#gmAlbum').hidden = true; });
+  $('#gmReset').addEventListener('click', function () { album = {}; keep(); $('#gmAlbum').hidden = true; if (map) pins(); });
+
+  /* ── starting: where you are, or a demo walk ── */
+  function begin(c, isDemo) { demo = isDemo; $('#gmStart').hidden = true; host.classList.add('on'); place(c);
+    hunt(c).then(function (n) { if (!n) { say('Nothing has been recorded within ' + RANGE * 1000 + ' m of here with a photograph we may use. Try the demo place.'); return; } hud(); check(); })
+      .catch(function () { say('The sightings could not be loaded just now. Please try again in a minute.'); }); }
+  $('#gmHere').addEventListener('click', function () { if (!navigator.geolocation) { $('#gmErr').textContent = 'This device will not share its location. Try the demo walk.'; return; } $('#gmErr').textContent = 'Finding where you are…';
+    navigator.geolocation.getCurrentPosition(function (p) { var c = [p.coords.longitude, p.coords.latitude];
+      if (!(c[1] > 1.15 && c[1] < 1.49 && c[0] > 103.59 && c[0] < 104.06)) { $('#gmErr').textContent = 'You seem to be outside Singapore. Try the demo walk.'; return; }
+      begin(c, false); watch = navigator.geolocation.watchPosition(function (q) { place([q.coords.longitude, q.coords.latitude]); }, function () {}, { enableHighAccuracy: true, maximumAge: 5000 }); },
+      function () { $('#gmErr').textContent = 'Location was not shared. Try the demo walk.'; }, { enableHighAccuracy: true, timeout: 12000 }); });
+  $('#gmDemo').addEventListener('click', function () { begin([103.8443, 1.3636], true); });
+  /* the demo walk: the dot strolls to the nearest hidden card, as feet would */
+  $('#gmWalk').addEventListener('click', function () { var b = nearest(); if (!b || busy) return; var from = me.slice(), to = b.t.ll, far = b.d, t0 = performance.now(), ms = Math.min(4200, 1200 + far * 9), stop = Math.max(0, 1 - (REACH - 15) / far);
+    (function step(t) { var k = Math.min(1, (t - t0) / ms), e = k * k * (3 - 2 * k) * stop; place([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]); if (k < 1 && !busy) requestAnimationFrame(step); })(t0); });
+  if (/[?&]demo/.test(location.search)) setTimeout(function () { $('#gmDemo').click(); }, 600);
+})();
