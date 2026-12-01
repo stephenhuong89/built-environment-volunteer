@@ -44,3 +44,10 @@ form.au-form{display:flex;gap:8px;margin:18px 0 0;max-width:440px;background:non
 .au-card em{font-style:normal;font-size:13.5px;color:rgba(255,255,255,.7);padding:0 6px}
 .au-mine{margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.7)}
 @media (max-width:1000px){.au-grid,.au-focus{grid-template-columns:1fr}.au-grid{padding:110px 18px 60px}.au-close{justify-self:start}.au-lots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* the hammer: the auction page's opening screen (scoped, because another page shares these classes) */
+body:has(#auLots) .shx.au{background:#05090a url(img/lot-gavel.jpg) 72% center/cover no-repeat}
+body:has(#auLots) .au-glow{background:linear-gradient(90deg,rgba(5,9,10,.94) 0%,rgba(5,9,10,.66) 36%,rgba(5,9,10,0) 64%),linear-gradient(0deg,rgba(5,9,10,.8),rgba(5,9,10,0) 26%)}
+body:has(#auLots) .au-grid{grid-template-columns:minmax(0,640px);justify-content:start;gap:34px}
+body:has(#auLots) .au-close{justify-self:start}
+@media (max-width:1000px){body:has(#auLots) .shx.au{background-position:80% center}body:has(#auLots) .au-glow{background:linear-gradient(180deg,rgba(5,9,10,.9) 0%,rgba(5,9,10,.6) 55%,rgba(5,9,10,.3) 100%)}}
