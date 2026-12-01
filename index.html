@@ -22,8 +22,8 @@
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1210p">
-<link rel="stylesheet" href="assets/map.css?v=1210p">
+<link rel="stylesheet" href="assets/site.css?v=1210s">
+<link rel="stylesheet" href="assets/map.css?v=1210s">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
@@ -198,10 +198,12 @@
   <div class="wrap">
     <div class="fc-head">
       <div><span class="fc-eye">Morning brief · <span id="mbDay"></span></span><h2><span id="fcHead">0</span> <span id="fcHeadA">crews to brief</span> <span class="g" id="fcHeadB">this week.</span></h2></div>
-      <p class="fc-stamp" id="fcStamp"></p>
+      <div class="fc-side"><span class="fc-mini" id="fcMini"></span><button type="button" class="fc-openbtn" id="fcOpen" aria-expanded="false" aria-controls="fcMore"><span>Open the brief</span><i aria-hidden="true"></i></button></div>
     </div>
+    <div class="fc-more" id="fcMore" hidden>
     <div class="fc-top">
       <div class="fc-hz" id="fcHz" role="tablist" aria-label="Which sites"></div>
+      <p class="fc-stamp" id="fcStamp"></p>
       <div class="fc-wx" id="fcWx" hidden></div>
     </div>
     <div class="fc-tiers" id="fcTiers" role="group" aria-label="The three orders"></div>
@@ -247,6 +249,7 @@
       <p><b>How sure.</b> High confidence: the counts, because they are records. Moderate: nearness to a project, because site positions are approximate. Low: absence, because a quiet area may only be unwatched. The brief is written by this page from public records each time it opens; no person edits it.</p>
       <p><b>Whose it is.</b> The brief and its orders are CVC Engineers&rsquo; reading of public records. This is not an ACRES bulletin. They are not an assessment by ACRES, NParks or any agency. Sightings from iNaturalist contributors; projects from public tender and planning records, shown without names; forest, water and roads &copy; OpenStreetMap contributors.</p>
     </details>
+    </div>
   </div>
 </section>
 
@@ -450,9 +453,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1210p" defer></script>
-<script src="assets/forecast.js?v=1210p" defer></script>
-<script src="assets/brief.js?v=1210p" defer></script>
-<script src="assets/map.js?v=1210p" defer></script>
+<script src="assets/site.js?v=1210s" defer></script>
+<script src="assets/forecast.js?v=1210s" defer></script>
+<script src="assets/brief.js?v=1210s" defer></script>
+<script src="assets/map.js?v=1210s" defer></script>
 </body>
 </html>

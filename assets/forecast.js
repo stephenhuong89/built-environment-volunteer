@@ -31,6 +31,18 @@
   function range(b) { return Math.round(Math.max(b[1], .01) * 100) + ' to ' + Math.round(Math.min(b[2], .99) * 100) + '%'; }
   function bars(x) { var n = x.sig != null ? 6 : 5, s = ''; for (var k = 0; k < n; k++) s += '<i class="' + ((x.sig != null ? k < x.sig.length : x.p >= [.2, .4, .6, .8, .95][k]) ? 'on' : '') + '"></i>'; return '<span class="fc-sig" style="color:' + COL[x.t] + '">' + s + '</span>'; }
 
+  /* the brief is one line until it is asked for: a click on its head, or any link that points into it */
+  var sec = $('#brief'), more = $('#fcMore'), ob = $('#fcOpen');
+  function openBrief(on, jump) { if (!more) return; var was = !more.hidden; more.hidden = !on; sec.classList.toggle('fc-open', on); ob.setAttribute('aria-expanded', on ? 'true' : 'false'); ob.firstElementChild.textContent = on ? 'Close the brief' : 'Open the brief';
+    if (on && !was) { more.classList.remove('fc-zoom'); void more.offsetWidth; more.classList.add('fc-zoom'); }
+    try { sessionStorage.setItem('bevBrief', on ? '1' : '0'); } catch (e) {}
+    if (jump) { var el = document.querySelector(jump); if (el) setTimeout(function () { el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }, 80); } }
+  if (more) { $('#brief .fc-head').addEventListener('click', function () { var on = more.hidden; openBrief(on, on ? '#brief' : null); });
+    var byHash = function () { if (location.hash === '#brief' || location.hash === '#forecast') openBrief(true, location.hash); };
+    window.addEventListener('hashchange', byHash); byHash();
+    document.addEventListener('click', function (e) { var a = e.target.closest('a[href="#brief"],a[href="#forecast"]'); if (a) openBrief(true, a.getAttribute('href')); });
+    try { if (more.hidden && sessionStorage.getItem('bevBrief') === '1') openBrief(true); } catch (e) {} }
+
   var t = '?t=' + Math.floor(Date.now() / 36e5), F, S, cur, B, DS = { week: [], next: [] }, hz = 'week', rows = [], sel = 2, groups = [], built = '';
   Promise.all([J('assets/data/forecast.json' + t), J('assets/data/sites.json' + t), opt('assets/data/radar.json' + t), opt('assets/data/layers.json' + t)]).then(function (a) {
     F = a[0]; S = a[1]; B = F.bands; var R = a[2], L = a[3];
@@ -55,6 +67,7 @@
   function horizon(h) { hz = h; rows = DS[h]; var Z = HZ[h], by = [0, 0, 0]; rows.forEach(function (x) { by[x.t]++; });
     Array.prototype.forEach.call($('#fcHz').children, function (b) { b.setAttribute('aria-selected', b.dataset.h === h ? 'true' : 'false'); });
     $('#fcHead').textContent = fmt(by[2]); $('#fcHeadA').textContent = Z.head[0]; $('#fcHeadB').textContent = Z.head[1];
+    $('#fcMini').innerHTML = [2, 1, 0].map(function (k) { return '<span><i class="fc-mk fc-mk' + k + '"></i><b>' + fmt(by[k]) + '</b>' + NAME[k] + '</span>'; }).join('');
     var di = cur.issued.split('-'); $('#fcStamp').innerHTML = h === 'week' ? '<b>Issued ' + di[2] + ' ' + MONU[+di[1] - 1] + ' ' + di[0].slice(2) + '</b>Valid ' + day(cur.from) + ' to ' + day(cur.to, 1) : '<b>Signals laid ' + day(built, 1) + '</b>Six signals per site';
     tiers.innerHTML = [2, 1, 0].map(function (k) { return '<button type="button" class="fc-t fc-' + KEY[k] + '" data-t="' + k + '" aria-pressed="false"><i class="fc-gl"></i><b>' + NAME[k] + '</b><em>' + fmt(by[k]) + '</em><span class="fc-bar"><i style="width:' + (rows.length ? by[k] / rows.length * 100 : 0) + '%"></i></span><u>' + Z.act[k] + '</u><small>' + Z.why[k] + '</small></button>'; }).join('');
     pick(by[2] ? 2 : (by[1] ? 1 : 0)); }
