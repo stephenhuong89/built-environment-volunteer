@@ -267,3 +267,34 @@ body.bk-open{overflow:hidden}
   .sh-strip .shc{width:74vw}
 }
 @media (prefers-reduced-motion:reduce){.shx .done .wn-frame,.shx-tag i{animation:none}}
+
+/* ---- La Galerie: the shop dressed as a salon. Deep green walls, brass, serif titles, every gift hung like a picture ---- */
+body.galerie{--brass:#d9b56a;--serif:'Cormorant Garamond','Times New Roman',serif}
+body.galerie .shx h1,body.galerie .shd h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:.98}
+body.galerie .shx h1{font-size:clamp(52px,7.2vw,118px)}
+body.galerie .shd h2{font-size:clamp(42px,5.6vw,84px)}
+body.galerie .shx h1 span,body.galerie .shd h2>span:last-child,body.galerie .shd h2>span+span{font-style:italic;font-weight:500}
+body.galerie .shd h2>span:last-child,body.galerie .shd h2>span+span{color:var(--brass)}
+body.galerie .shd{background:linear-gradient(90deg,rgba(217,181,106,.08) 1px,transparent 1px) 0 0/240px 100%,linear-gradient(180deg,#0e1f18,#0b1712)}
+body.galerie .shd.alt{background:linear-gradient(90deg,rgba(217,181,106,.08) 1px,transparent 1px) 120px 0/240px 100%,linear-gradient(180deg,#13281f,#0e1f18)}
+body.galerie .shd .eyebrow{font:600 12.5px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:14px}
+body.galerie .shd .eyebrow::after{content:"";flex:0 0 64px;height:1px;background:var(--brass);opacity:.7}
+body.galerie .shx-tag{letter-spacing:.2em;color:var(--brass)}body.galerie .shx-tag i{background:var(--brass)}
+body.galerie #gifts{position:relative;overflow:hidden}
+body.galerie #gifts::before,body.galerie #gifts::after{content:"";position:absolute;width:clamp(180px,22vw,340px);aspect-ratio:1/2;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20400%22%20fill%3D%22%234f9a70%22%3E%3Cpath%20d%3D%22M100%20400Q108%20220%2060%2012%22%20fill%3D%22none%22%20stroke%3D%22%234f9a70%22%20stroke-width%3D%224%22/%3E%3Cellipse%20cx%3D%22132%22%20cy%3D%22352%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-28%20132%20352%29%22/%3E%3Cellipse%20cx%3D%2270%22%20cy%3D%22338%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2828%2070%20338%29%22/%3E%3Cellipse%20cx%3D%22136%22%20cy%3D%22300%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-32%20136%20300%29%22/%3E%3Cellipse%20cx%3D%2266%22%20cy%3D%22286%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2832%2066%20286%29%22/%3E%3Cellipse%20cx%3D%22132%22%20cy%3D%22248%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-36%20132%20248%29%22/%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%22236%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2836%2060%20236%29%22/%3E%3Cellipse%20cx%3D%22124%22%20cy%3D%22198%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-40%20124%20198%29%22/%3E%3Cellipse%20cx%3D%2254%22%20cy%3D%22188%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2840%2054%20188%29%22/%3E%3Cellipse%20cx%3D%22112%22%20cy%3D%22150%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-44%20112%20150%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%22142%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2844%2048%20142%29%22/%3E%3Cellipse%20cx%3D%2298%22%20cy%3D%22106%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-50%2098%20106%29%22/%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2298%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2850%2044%2098%29%22/%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2262%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%28-58%2080%2062%29%22/%3E%3Cellipse%20cx%3D%2242%22%20cy%3D%2256%22%20rx%3D%2244%22%20ry%3D%2211%22%20transform%3D%22rotate%2858%2042%2056%29%22/%3E%3C/svg%3E") center/contain no-repeat;opacity:.2;pointer-events:none}
+body.galerie #gifts::before{right:-3%;top:-6%;transform:rotate(24deg)}body.galerie #gifts::after{left:-4%;bottom:-12%;transform:rotate(-150deg)}
+body.galerie #gifts .wrap{position:relative;z-index:1}
+body.galerie .gf{margin-top:54px}
+body.galerie .gf-c{background:none;border-radius:0;padding:30px 0 0;position:relative}
+body.galerie .gf-c::before{content:"";position:absolute;left:50%;top:0;width:44%;height:9px;transform:translateX(-50%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#f0d28a,#8a6a2a);box-shadow:0 16px 44px 12px rgba(255,220,140,.3)}
+body.galerie .gf-c:hover{background:none;box-shadow:none;transform:translateY(-6px)}
+body.galerie .gf-pic{margin:0 13px;border-radius:2px;box-shadow:0 0 0 1px #f0d28a,0 0 0 9px #6b4f22,0 0 0 10px #d9b56a,0 0 0 13px #2c200e,0 36px 50px -22px #000}
+body.galerie .gf-c>b{font:600 26px/1.1 var(--serif);letter-spacing:0;padding:26px 13px 0}
+body.galerie .gf-c>p{padding:0 13px}
+body.galerie .gf-c>em{font:italic 500 22px/1 var(--serif);color:var(--brass);padding:4px 13px 0}
+.sr-seat{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:34px var(--pad);background:#0b1712;border-top:1px solid rgba(217,181,106,.35);color:rgba(255,255,255,.78);text-align:left}
+.sr-seat i{font-style:normal;flex:none;display:grid;place-items:center;width:150px;height:64px;border:1.5px dashed rgba(217,181,106,.7);border-radius:6px;font:italic 500 19px/1 'Cormorant Garamond',serif;color:rgba(217,181,106,.8)}
+.sr-seat p{margin:0;max-width:34em;font-size:15px;line-height:1.5}
+.sr-seat p span{display:block;font:600 11.5px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;color:#d9b56a;margin-bottom:7px}
+.sr-seat p b{font:600 23px/1 'Cormorant Garamond',serif;color:#fff;margin-right:4px}
+.sr-seat a{color:#d9b56a;white-space:nowrap}

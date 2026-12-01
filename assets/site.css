@@ -1604,3 +1604,15 @@ form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;
 /* a plain menu item that carries a sub-menu (Shop) */
 .nav a.dd{display:inline-flex;align-items:center;gap:7px}.nav a.dd svg{width:10px;height:7px;flex:none;transition:transform .25s var(--ease)}
 .has-sub:hover a.dd svg,.nav li.has-sub:focus-within a.dd svg{transform:rotate(180deg)}
+
+/* the Shopres menu item: an orange pill, so the word lands at a glance */
+.nav a.dd,.nav.on ul a.dd{background:#f2591c;color:#fff;font-weight:750;letter-spacing:-.02em}
+.nav a.dd:hover,.nav.on ul a.dd:hover{background:#ff7337;color:#fff}
+.nav a.dd[aria-current=page],.nav.on ul a.dd[aria-current=page]{background:#f2591c;color:#fff;box-shadow:0 0 0 2px #fff}
+.nav a.dd .dm{font-size:.68em;font-weight:650;opacity:.9;margin-left:1px;align-self:flex-start;margin-top:-2px}
+
+/* the Shopres wordmark: the p of Shop and the a of acres share one bowl. Our own drawing. */
+.swm{display:inline-flex;align-items:baseline;white-space:nowrap}
+.swm svg{width:.76em;height:1.09em;flex:none;margin:0 .02em 0 .03em;align-self:baseline;transform:translateY(.27em);overflow:visible;transition:none!important}
+.nav a.dd .swm svg{width:.76em;height:1.09em;transform:translateY(.27em)!important}
+.swm svg .a{stroke:#ffe36e}.swm b{font-weight:inherit;color:#ffe36e}

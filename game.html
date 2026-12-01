@@ -19,12 +19,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1207j">
-<link rel="stylesheet" href="assets/shop.css?v=1207j">
-<link rel="stylesheet" href="assets/game.css?v=1207j">
-<link rel="stylesheet" href="assets/square.css?v=1207j">
+<link rel="stylesheet" href="assets/site.css?v=1208g">
+<link rel="stylesheet" href="assets/shop.css?v=1208g">
+<link rel="stylesheet" href="assets/game.css?v=1208g">
+<link rel="stylesheet" href="assets/square.css?v=1208g">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -49,14 +50,15 @@
     </li>
     <li><a href="index.html#report">Rescue, or not?</a></li>
     <li><a href="give.html">Corporate programme</a></li>
-    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shopres (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-label="Shopres, shop for ACRES (demo)" aria-current="page"><span class="swm" aria-hidden="true">Sho<svg viewBox="0 0 14 20"><circle cx="7" cy="9" r="4.3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M1.6 4v15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="a" d="M12.4 4.4V14" stroke-width="3" stroke-linecap="round"/></svg><b>cres</b></span><span class="dm">demo</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
-        <li><a href="shop.html">Shopres</a></li>
-        <li><a href="square.html">Own your square</a></li>
-        <li><a href="kids.html">Kids' art market</a></li>
-        <li><a href="wayhome.html">Adopt, then send home</a></li>
-        <li><a href="auction.html">Auction room</a></li>
-        <li><a href="game.html" aria-current="page">Game: Wild Neighbours GO</a></li>
+        <li><a href="shop.html">La Galerie</a></li>
+        <li><a href="square.html">My grandfather's square</a></li>
+        <li><a href="kids.html">Little Towkays</a></li>
+        <li><a href="wayhome.html">Ticket Home</a></li>
+        <li><a href="auction.html">Auction Night</a></li>
+        <li><a href="sitewear.html">Site Wear</a></li>
+        <li><a href="game.html" aria-current="page">Wild Neighbours GO</a></li>
       </ul>
     </li>
   </ul>
@@ -66,12 +68,12 @@
 </nav>
 
 <section class="tz-hero" id="top">
-  <div class="tz-bar"><a class="tz-logo" href="#top">Wild Neighbours <b>GO</b></a><nav><a href="#coming">What's coming</a><a href="#see">The shot</a><a href="#tools">Tools</a><a href="#look">Screens</a><a href="#score">Leaderboard</a><a href="#score">Top up</a></nav><a class="tz-play" href="#gm">Play the demo</a></div>
+  <div class="tz-bar"><a class="tz-logo" href="#top">Wild Neighbours <b>GO</b></a><nav><a href="#coming">What's coming</a><a href="#see">Snap</a><a href="#cards">Cards</a><a href="#tools">Backpack</a><a href="#look">Screens</a><a href="#score">Leaderboard</a><a href="#shop">Shop</a></nav><a class="tz-play" href="#gm">Play the demo</a></div>
   <div class="tz-in">
     <div class="tz-tx">
       <span class="tz-kick">Concept teaser</span>
       <h1>Wild Neighbours <b>GO</b></h1>
-      <p>Real animals. Your street. No catching.</p>
+      <p>Your street is the map. Go meet the neighbours.</p>
       <a class="tz-go" href="#gm" aria-label="Play the first level"><i></i><span>Play the first level</span></a>
     </div>
     <div class="tz-phones" aria-hidden="true">
@@ -80,41 +82,66 @@
         <i class="ph-pin a"></i><i class="ph-pin b"></i><i class="ph-pin c"></i><i class="ph-pin d"></i><i class="ph-pin e"><u>!</u></i>
         <i class="ph-av"><u></u></i>
         <div class="ph-hud"><i class="ph-prof">7</i><i class="ph-main"></i><div class="ph-near"><i></i><i></i><i></i></div></div></div></div>
-      <div class="tz-ph tz-pr"><div class="ph-s ph-cardx"><div class="ph-cd"><div class="ph-img" data-p="1"></div><em>Rare</em><b data-n>A wild neighbour</b><u>Fisher</u><span class="ph-hearts">♥♥♥<s>♥♥</s></span><small>Seen here · left wild</small></div></div></div>
+      <div class="tz-ph tz-pr"><div class="ph-s ph-cardx"><div class="wg-hold" data-wg="otter"></div></div></div>
     </div>
   </div>
   <small class="tz-ill">Concept · no release date yet</small>
 </section>
 
-<section class="tz-art"><img src="assets/img/go-key.jpg" alt="A father and daughter on a park connector at sunset, watching otters cross the path far ahead" loading="lazy"><b>They are already<br>out there.</b><small>Illustration</small></section>
+<section class="tz-art wg-art"><img src="assets/img/go-kids.jpg" alt="Cartoon: five children and two parents walk a canal path in a housing estate with their phones up, pointing at otters in the water. A hornbill flies over and a pangolin peeks out of a bush." loading="lazy"><b>Spot them all.<br><i>Catch none.</i></b><small>Illustration</small></section>
 
 <section class="tz-news" id="coming">
   <div class="wrap">
     <h2>What's coming</h2>
     <div class="tz-cards">
-      <a class="tz-c big" href="#look"><span data-p="1"></span><em>The world is already built</em><b><i id="tzSq">1,500</i> squares of Singapore, <i id="tzSeen">267,000</i> real sightings, ready to walk.</b></a>
-      <a class="tz-c big red" href="#look"><span></span><em>Rescue alerts</em><b>When ACRES is out on a real rescue, everyone plays at once, from wherever they are.</b></a>
-      <a class="tz-c" href="#look"><span data-p="5"></span><em>Sets</em><b>The mangrove, the night shift, the garden. Finish a home, not a list.</b></a>
-      <a class="tz-c" href="#score"><span data-p="9"></span><em>Teams</em><b>Your class against the block next door. Top 10 every week.</b></a>
-      <a class="tz-c" href="#score"><span data-p="11"></span><em>Top up</em><b>More film, golden frames, a family pass. Every dollar a gift to ACRES.</b></a>
+      <a class="tz-c big" href="#gm"><span class="tzv tzv-map"><i class="ph-pin" data-pp></i><i class="ph-pin" data-pp></i><i class="ph-pin" data-pp></i><i class="ph-pin" data-pp></i><i class="ph-av"><u></u></i></span><em>The world is already built</em><b><i id="tzSq">1,500</i> squares of Singapore, <i id="tzSeen">267,000</i> real sightings, ready to walk.</b></a>
+      <a class="tz-c big" href="#look"><span class="tzv tzv-alert"><i class="tzb"></i><u>2 h 14 min left</u><s><i></i></s></span><em>Rescue alerts</em><b>When ACRES is out on a real rescue, everyone plays at once, from wherever they are.</b></a>
+      <a class="tz-c" href="#look"><span class="tzv tzv-set"><i data-p="3"></i><i data-p="4"></i><i data-p="5"></i><i data-p="6"></i><i class="no">?</i><u>4 of 5</u></span><em>Sets</em><b>The mangrove, the night shift, the garden. Finish a home, not a list.</b></a>
+      <a class="tz-c" href="#score"><span class="tzv tzv-team"><i><b>1</b>Class 4B<u>18,420</u></i><i><b>2</b>Block 541<u>16,905</u></i><i><b>3</b>A site crew<u>15,210</u></i></span><em>Teams</em><b>Your class against the block next door. Top 10 every week.</b></a>
+      <a class="tz-c" href="#score"><span class="tzv tzv-top"><i class="tzo b"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 12v24M32 12v24" stroke="currentColor" stroke-width="4"/></svg></i><i class="tzo d"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><rect x="16" y="13" width="16" height="14" rx="2" fill="currentColor"/></svg></i><i class="tzo c"><svg viewBox="0 0 48 48"><path d="M24 40S7 29 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 11-17 22-17 22z" fill="currentColor"/></svg></i></span><em>Top up</em><b>More film, golden frames, a family pass. Every dollar a gift to ACRES.</b></a>
     </div>
   </div>
 </section>
 
-<section class="tz-split" id="see">
-  <div class="tz-sp-tx">
-    <h2>See them where they live.</h2>
-    <p>Lift your phone where an animal was really recorded and it appears in your camera. Turn slowly, bring it to the middle, hold steady. That is the shot. Then you let it go.</p>
-    <ul><li>Real animals, real photographs, real places</li><li>Slow hands score best</li><li>Nothing is caught, kept or fed</li></ul>
+<section class="wg-evo" id="see">
+  <div class="wrap">
+    <span class="wg-kick">How a neighbour becomes a card</span>
+    <h2>Snap it. <span>Meet it.</span> <i>Collect it.</i></h2>
+    <div class="wg-pick" id="wgPick" aria-label="Choose a neighbour"></div>
+    <div class="wg-steps">
+      <div class="wg-step"><em>1 · Snap</em><div class="wg-phone"><div class="wg-shot" id="wgShot"></div><i class="ph-ring"></i><span class="ph-say">Hold it… steady…</span><i class="ph-btn"></i></div><p>A real animal, where it was really seen.</p></div>
+      <i class="wg-arrow" aria-hidden="true"></i>
+      <div class="wg-step"><em>2 · Meet</em><div class="wg-meet"><span class="wg-new">New neighbour!</span><img id="wgMon" src="assets/img/mon-croc.jpg" alt=""><div class="wg-plate"><b id="wgNick">Salty</b><u id="wgSpecies">Saltwater crocodile</u></div></div><p>It joins your crew as a character.</p></div>
+      <i class="wg-arrow" aria-hidden="true"></i>
+      <div class="wg-step"><em>3 · Collect</em><div class="wg-slot" id="wgCard"></div><p>Its card: a power, its trust in you, and the real photo on the back. Tap it.</p></div>
+    </div>
+    <small class="wg-fine">The characters and cards are illustrations made for this concept. <span id="wgCredit"></span></small>
   </div>
-  <div class="tz-sp-ph"><div class="tz-hand"><div class="tz-screen"><div class="ph-img" data-p="2"></div><i class="ph-ring"></i><span class="ph-say">Hold it… steady…</span><i class="ph-btn"></i></div></div><small>Illustration · the animal on the screen is a real photograph</small></div>
 </section>
 
-<section class="tz-tools" id="tools">
+<section class="wg-set" id="cards">
   <div class="wrap">
-    <h2>Tools for your walk</h2>
-    <p>No balls, no traps, no bait. Five things, and none of them touches an animal.</p>
-    <div class="tz-its"><div class="tz-it a"><i><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="currentColor"/></svg></i><b>The lens</b><span>Your only tool. It frames; it never grabs.</span></div><div class="tz-it b"><i><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 12v24M32 12v24" stroke="currentColor" stroke-width="4"/></svg></i><b>Film rolls</b><span>Shots for the day. More by walking, or by topping up.</span></div><div class="tz-it c"><i><svg viewBox="0 0 48 48"><path d="M24 40S7 29 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 11-17 22-17 22z" fill="currentColor"/></svg></i><b>Trust</b><span>Earned by coming back and doing right by them.</span></div><div class="tz-it d"><i><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><rect x="16" y="13" width="16" height="14" rx="2" fill="currentColor"/></svg></i><b>Golden frames</b><span>For the card you are proudest of.</span></div><div class="tz-it e"><i><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" fill="currentColor"/><path d="M12 12a17 17 0 0 0 0 24M36 12a17 17 0 0 1 0 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></i><b>Rescue beacon</b><span>Lights up when ACRES is out on a real rescue.</span></div></div>
+    <span class="wg-kick">The cards</span>
+    <h2>Collect the set. <span>Swap your doubles.</span></h2>
+    <p class="wg-sub">Every card is a real neighbour with a real job. The shiny ones are the rare ones. Tap a card to see the real animal.</p>
+    <div class="wg-grid" id="wgGrid"></div>
+    <div class="wg-pack">
+      <button type="button" class="wg-pk" id="wgPk"><b>Walk pack</b><span>3 cards</span><i>Tap to open</i></button>
+      <div class="wg-pull"><p id="wgSay" aria-live="polite">Walk one kilometre, earn a pack. <b>Go on, open it.</b></p><div class="wg-tray" id="wgTray"></div></div>
+    </div>
+    <small class="wg-fine">Concept: six sample cards of a planned 300. Packs would be earned by walking and never sold, so nobody pays for a lucky draw.</small>
+  </div>
+</section>
+
+<section class="wg-bag" id="tools">
+  <div class="wrap">
+    <span class="wg-kick">Your backpack</span>
+    <h2>Five items. <span>None of them touches an animal.</span></h2>
+    <div class="wg-inv">
+      <div class="wg-bar"><b>Backpack</b><span>23 / 50</span></div>
+      <div class="wg-items" id="wgItems"><button type="button" class="wg-item on" data-t="The lens" data-d="Your only tool. It frames; it never grabs."><i class="wg-orb a"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="currentColor"/></svg></i><u>∞</u><b>The lens</b></button><button type="button" class="wg-item" data-t="Film rolls" data-d="Shots for the day. More by walking, or by topping up."><i class="wg-orb b"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 12v24M32 12v24" stroke="currentColor" stroke-width="4"/></svg></i><u>×12</u><b>Film rolls</b></button><button type="button" class="wg-item" data-t="Trust" data-d="Earned by coming back and doing right by them."><i class="wg-orb c"><svg viewBox="0 0 48 48"><path d="M24 40S7 29 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 11-17 22-17 22z" fill="currentColor"/></svg></i><u>×7</u><b>Trust</b></button><button type="button" class="wg-item" data-t="Golden frames" data-d="For the card you are proudest of."><i class="wg-orb d"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><rect x="16" y="13" width="16" height="14" rx="2" fill="currentColor"/></svg></i><u>×3</u><b>Golden frames</b></button><button type="button" class="wg-item" data-t="Rescue beacon" data-d="Lights up when ACRES is out on a real rescue."><i class="wg-orb e"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" fill="currentColor"/><path d="M12 12a17 17 0 0 0 0 24M36 12a17 17 0 0 1 0 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></i><u>×1</u><b>Rescue beacon</b></button></div>
+      <div class="wg-desc" id="wgDesc" aria-live="polite"><b>The lens</b><span>Your only tool. It frames; it never grabs.</span></div>
+    </div>
   </div>
   <div class="tz-hills" aria-hidden="true"></div>
 </section>
@@ -168,14 +195,22 @@
   </div>
 </section>
 
-<section class="shd alt" id="score">
+<section class="wg-board" id="score">
   <div class="wrap">
-    <span class="eyebrow">Scoring</span>
-    <h2>Nobody wins by catching. <span>You win by knowing and caring.</span></h2>
-    <div class="go-grid">
-      <div class="go-card"><b>What scores</b><ul><li><em>30</em>A clean shot, taken without rushing</li><li><em>50</em>A right answer about the animal</li><li><em>60</em>A rare neighbour</li><li><em>200</em>Four different powers in one place: a working neighbourhood</li><li><em>×2</em>During a rescue alert</li></ul></div>
-      <div class="go-card"><b>Top 10 this week <i>sample</i></b><ol><li>Class 4B, a primary school<em>18,420</em></li><li>Block 541 neighbours<em>16,905</em></li><li>A site crew<em>15,210</em></li><li>Class 3A<em>12,880</em></li><li>A family of five<em>11,340</em></li></ol><small>Teams, not names: a class, a block, a site crew. This table is a sample; a real one needs players and a server.</small></div>
-      <div class="go-card gold"><b>Top up, and ACRES earns</b><ul><li><em>$2</em>Film roll: more shots today</li><li><em>$3</em>Golden frame for a favourite card</li><li><em>$5</em>Back a live rescue, and get its card</li><li><em>$5 a month</em>Family pass</li></ul><small>Examples. Every top-up would be a gift to ACRES, less what the app stores keep. Nothing bought makes a player stronger than another: it buys more play and it funds rescues.</small></div>
+    <span class="wg-kick">Leaderboard</span>
+    <h2>Who is top <span>this week?</span></h2>
+    <div class="wg-bgrid">
+      <div class="wg-lb">
+        <div class="wg-bar"><b>Top 10</b><i>sample</i><nav id="wgTabs" aria-label="Show"><button type="button" class="on" data-k="all">Everyone</button><button type="button" data-k="school">Schools</button><button type="button" data-k="block">Blocks</button><button type="button" data-k="crew">Site crews</button><button type="button" data-k="family">Families</button></nav></div>
+        <div class="wg-podium" id="wgPodium"></div>
+        <ol class="wg-rows" id="wgRows"></ol>
+        <a class="wg-you" href="#gm"><b>?</b><span>Your team</span><em>Play level one ›</em></a>
+        <small>Teams, not names: a class, a block, a site crew, a family. Every team on this board is invented to show how it would look; a real board needs players and a server.</small>
+      </div>
+      <div class="wg-side" id="shop">
+        <div class="wg-xp"><b>How you score</b><ul><li><em>+30</em>A clean shot, taken without rushing</li><li><em>+50</em>A right answer about the animal</li><li><em>+60</em>A rare neighbour</li><li><em>+200</em>Four different powers in one place</li><li><em>×2</em>Everything, during a rescue alert</li></ul></div>
+        <div class="wg-shop"><b>Shop <i>examples</i></b><div class="wg-buy"><div><i class="wg-orb b"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 12v24M32 12v24" stroke="currentColor" stroke-width="4"/></svg></i><b>Film roll</b><span>$2</span></div><div><i class="wg-orb d"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><rect x="16" y="13" width="16" height="14" rx="2" fill="currentColor"/></svg></i><b>Golden frame</b><span>$3</span></div><div><i class="wg-orb e"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" fill="currentColor"/><path d="M12 12a17 17 0 0 0 0 24M36 12a17 17 0 0 1 0 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></i><b>Back a live rescue</b><span>$5</span></div><div><i class="wg-orb c"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="7" fill="currentColor"/><circle cx="33" cy="20" r="5" fill="currentColor"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13zM30 40c0-5-1-8-3-11 2-1 4-2 6-2 6 0 10 5 10 13z" fill="currentColor"/></svg></i><b>Family pass</b><span>$5 a month</span></div></div><small>Every top-up would be a gift to ACRES, less what the app stores keep. Nothing bought makes one player stronger than another: it buys more play and it funds rescues.</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -185,11 +220,11 @@
     <span class="eyebrow">In development</span>
     <h2>A game that sends people outside, <span>and leaves the animals alone.</span></h2>
     <div class="sq-steps">
-      <div><i>01</i><b>Real animals, real places</b><p>Every card is a wild animal that somebody really recorded near you, with their own photograph. Nothing is invented and nothing is drawn by computer.</p></div>
+      <div><i>01</i><b>Real animals, real places</b><p>Every card is a wild animal that somebody really recorded near you, with their own photograph on the back. The animal is never invented; the cartoon on the front is our drawing of it.</p></div>
       <div><i>02</i><b>Cards with powers, and no fighting</b><p>Each card carries the animal's real job in nature. Like a good party in a role-playing game, a neighbourhood wins when its powers are balanced, not when one card beats another.</p></div>
       <div><i>03</i><b>A rescue never draws a crowd</b><p>A rescue alert is played from anywhere and never shows where the animal is while it is being helped. People near a hurt animal are the last thing it needs.</p></div>
     </div>
-    <p class="shd-note"><b>How this works, plainly.</b> This page shows a concept. The part you can play is a first prototype in a web browser; levels across devices, teams, the weekly table, rescue alerts and top-ups need a proper app and a server, and rescue alerts need ACRES. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance, and the camera picture, if you turn it on, never leaves your phone and is not recorded; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album and score are kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. This is an original game and is not connected with any other walking game or its makers. This is not an ACRES programme and ACRES has not endorsed it.</p>
+    <p class="shd-note"><b>How this works, plainly.</b> This page shows a concept. The part you can play is a first prototype in a web browser; levels across devices, teams, the weekly table, rescue alerts and top-ups need a proper app and a server, and rescue alerts need ACRES. Sightings and photographs come from iNaturalist, limited to those their photographers released under CC0 or CC BY, each credited on its card. Your position is used inside your browser to measure distance, and the camera picture, if you turn it on, never leaves your phone and is not recorded; only the place you start from, rounded to about 100 m, is sent to iNaturalist to fetch nearby sightings. Your album and score are kept on your own device. Rarity is a rough guide: a threatened status, or how seldom that kind of animal is recorded on iNaturalist anywhere in the world. Play in daylight, watch the road, and stay on paths. The cartoon neighbours, the cards and the picture of the children are computer-made illustrations of original design. This is an original game and is not connected with any other walking game, card game or their makers. This is not an ACRES programme and ACRES has not endorsed it.</p>
   </div>
 </section>
 
@@ -206,8 +241,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1207j"></script>
-<script src="assets/game.js?v=1207j" defer></script>
-<script src="assets/site.js?v=1207j" defer></script>
+<script src="assets/optout.js?v=1208g"></script>
+<script src="assets/game.js?v=1208g" defer></script>
+<script src="assets/site.js?v=1208g" defer></script>
 </body>
 </html>

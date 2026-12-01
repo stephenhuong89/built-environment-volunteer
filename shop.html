@@ -19,14 +19,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1207j">
-<link rel="stylesheet" href="assets/square.css?v=1207j">
-<link rel="stylesheet" href="assets/shop.css?v=1207j">
+<link rel="stylesheet" href="assets/site.css?v=1208g">
+<link rel="stylesheet" href="assets/square.css?v=1208g">
+<link rel="stylesheet" href="assets/shop.css?v=1208g">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
-<body>
+<body class="galerie">
 <div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
@@ -48,14 +49,15 @@
     </li>
     <li><a href="index.html#report">Rescue, or not?</a></li>
     <li><a href="give.html">Corporate programme</a></li>
-    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shopres (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-label="Shopres, shop for ACRES (demo)" aria-current="page"><span class="swm" aria-hidden="true">Sho<svg viewBox="0 0 14 20"><circle cx="7" cy="9" r="4.3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M1.6 4v15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="a" d="M12.4 4.4V14" stroke-width="3" stroke-linecap="round"/></svg><b>cres</b></span><span class="dm">demo</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
-        <li><a href="shop.html" aria-current="page">Shopres</a></li>
-        <li><a href="square.html">Own your square</a></li>
-        <li><a href="kids.html">Kids' art market</a></li>
-        <li><a href="wayhome.html">Adopt, then send home</a></li>
-        <li><a href="auction.html">Auction room</a></li>
-        <li><a href="game.html">Game: Wild Neighbours GO</a></li>
+        <li><a href="shop.html" aria-current="page">La Galerie</a></li>
+        <li><a href="square.html">My grandfather's square</a></li>
+        <li><a href="kids.html">Little Towkays</a></li>
+        <li><a href="wayhome.html">Ticket Home</a></li>
+        <li><a href="auction.html">Auction Night</a></li>
+        <li><a href="sitewear.html">Site Wear</a></li>
+        <li><a href="game.html">Wild Neighbours GO</a></li>
       </ul>
     </li>
   </ul>
@@ -69,7 +71,7 @@
   <div class="shx-veil" aria-hidden="true"></div>
   <div class="shx-grid" id="wn">
     <div class="shx-tx">
-      <span class="shx-tag"><i></i>Shopres · prototype demo</span>
+      <span class="shx-tag"><i></i>La Galerie · Shopres · prototype demo</span>
       <h1>Your street has <span>wild neighbours.</span></h1>
       <p class="shx-sub">Type where you live or work. Watch every animal recorded there light up, and the real photographs lift off the map into a poster made only for that place.</p>
       <p class="shx-xmas" id="shxSeason" hidden><b>Christmas idea</b> Type a friend's postal code and give them the wild neighbours of their own street.</p>
@@ -103,7 +105,7 @@
 
 <section class="shd alt" id="gifts">
   <div class="wrap">
-    <span class="eyebrow"><span class="xmas-only">Christmas · </span>The gift guide</span>
+    <span class="eyebrow"><span class="xmas-only">Salon de Noël · </span>The gift guide</span>
     <h2>Four gifts <span>that rescue animals.</span></h2>
     <div class="gf">
       <a class="gf-c" href="#top"><div class="gf-pic gf-poster"><span><b>Make room.</b><i></i><i></i><i></i><i></i><i></i><i></i></span></div><b>The wild neighbours of their street</b><p>Type their postal code, not yours. Their name goes across the top, and you get a card to send them.</p><em>from $25 <span>›</span></em></a>
@@ -243,6 +245,8 @@
   </aside>
 </div>
 
+<div class="sr-seat"><i aria-hidden="true">Your mark</i><p><span>Marketplace partner</span><b>This seat is open.</b> Orange would suit. A marketplace that wants its name on this shelf speaks to ACRES, not to us: <a href="company.html">the corporate programme ›</a></p></div>
+
 <footer>
   <div class="wrap">
     <div class="ft">
@@ -256,14 +260,14 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1207j"></script>
-<script src="assets/slogans.js?v=1207j"></script>
-<script src="assets/basket.js?v=1207j" defer></script>
-<script src="assets/poster.js?v=1207j" defer></script>
-<script src="assets/gifts.js?v=1207j" defer></script>
-<script src="assets/pack.js?v=1207j" defer></script>
-<script src="assets/shop.js?v=1207j" defer></script>
-<script src="assets/season.js?v=1207j" defer></script>
-<script src="assets/site.js?v=1207j" defer></script>
+<script src="assets/optout.js?v=1208g"></script>
+<script src="assets/slogans.js?v=1208g"></script>
+<script src="assets/basket.js?v=1208g" defer></script>
+<script src="assets/poster.js?v=1208g" defer></script>
+<script src="assets/gifts.js?v=1208g" defer></script>
+<script src="assets/pack.js?v=1208g" defer></script>
+<script src="assets/shop.js?v=1208g" defer></script>
+<script src="assets/season.js?v=1208g" defer></script>
+<script src="assets/site.js?v=1208g" defer></script>
 </body>
 </html>

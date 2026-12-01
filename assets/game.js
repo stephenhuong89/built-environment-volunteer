@@ -51,10 +51,10 @@
   function initMap(c) {
     var IMG = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
     map = new maplibregl.Map({ container: 'gmMap', attributionControl: false, center: c, zoom: 16.2, pitch: 50, bearing: 0, maxZoom: 18, minZoom: 13,
-      style: { version: 8, sources: { sat: { type: 'raster', tiles: [IMG + 'World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 }, place: { type: 'raster', tiles: [IMG + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 } },
-        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05090a' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-brightness-max': 0.5, 'raster-saturation': -0.6 } }, { id: 'place', type: 'raster', source: 'place', paint: { 'raster-opacity': 0.7 } }] } });
+      style: { version: 8, sources: { sat: { type: 'raster', tiles: [IMG + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 } },
+        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#bfe8c9' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': 0.35, 'raster-contrast': 0.05 } }] } });
     map.on('load', function () { map.addSource('reach', { type: 'geojson', data: ring(c, REACH) });
-      map.addLayer({ id: 'reach', type: 'line', source: 'reach', paint: { 'line-color': '#ffcf6b', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } }); });
+      map.addLayer({ id: 'reach', type: 'line', source: 'reach', paint: { 'line-color': '#1f6fd0', 'line-width': 3, 'line-dasharray': [2, 2], 'line-opacity': 0.9 } }); });
     var el = document.createElement('div'); el.className = 'gm-me'; meMark = new maplibregl.Marker({ element: el }).setLngLat(c).addTo(map);
   }
   function place(c) { me = c; if (!map) initMap(c); meMark.setLngLat(c); if (map.getSource('reach')) map.getSource('reach').setData(ring(c, REACH)); map.easeTo({ center: c, duration: 600 }); check(); }
@@ -164,5 +164,77 @@
   fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
     Array.prototype.forEach.call(document.querySelectorAll('#phStrip [data-p], .tz-c [data-p], .tz-screen [data-p], .tz-phones [data-p]'), function (e) { var x = d.items[+e.dataset.p % d.items.length]; if (x) { e.style.backgroundImage = 'url(' + x.large + ')'; e.title = x.name + ' · photo ' + x.by; } });
     var nm = document.querySelector('.tz-phones [data-n]'), it = d.items[1 % d.items.length]; if (nm && it) nm.textContent = it.name;
-    var pins = document.querySelectorAll('#phStrip .ph-pin, #phStrip .ph-tray i, .tz-phones .ph-pin, .tz-phones .ph-near i'); Array.prototype.forEach.call(pins, function (e, i) { var x = d.items[(i + 8) % d.items.length]; if (x) e.style.backgroundImage = 'url(' + x.img + ')'; }); }).catch(function () {});
+    var pins = document.querySelectorAll('#phStrip .ph-pin, #phStrip .ph-tray i, .tz-phones .ph-near i'); Array.prototype.forEach.call(pins, function (e, i) { var x = d.items[(i + 8) % d.items.length]; if (x) e.style.backgroundImage = 'url(' + x.img + ')'; }); }).catch(function () {});
+})();
+
+
+/* ---- the game screens on the concept page: six sample neighbours as characters and collectible cards, the walk pack,
+   the backpack and the sample leaderboard. The characters are illustrations; the photograph on the back of each card is a
+   real one from iNaturalist (CC BY), credited. Nothing here is stored or sent. ---- */
+(function () {
+  'use strict';
+  if (!document.querySelector('.tz-hero')) return;
+  var $ = function (s) { return document.querySelector(s); }, each = function (l, f) { Array.prototype.forEach.call(l, f); };
+  var P = 'https://inaturalist-open-data.s3.amazonaws.com/photos/';
+  var MON = [
+    { k: 'croc', nick: 'Salty', name: 'Saltwater crocodile', pow: 'Hunter', c: '#d8483a', trust: 120, rare: 'Rare', job: 'Top of the food chain', pts: 60, fact: 'The largest living reptile on Earth. It keeps the mangrove in balance.', img: P + '363301507/medium.jpg', by: 'Kristof Zyskowski', obs: 205463381 },
+    { k: 'otter', nick: 'Smoothie', name: 'Smooth-coated otter', pow: 'Fisher', c: '#1a8fe0', trust: 90, rare: 'Rare', job: 'Fishes as a family', pts: 60, fact: 'Lives and hunts in a family group, and shares the canal with you.', img: P + '732617332/medium.jpg', by: 'Donald Davesne', obs: 399324791 },
+    { k: 'hornbill', nick: 'Casque', name: 'Oriental pied hornbill', pow: 'Seed spreader', c: '#e8901a', trust: 80, rare: 'Uncommon', job: 'Plants trees as it flies', pts: 40, fact: 'The mother seals herself inside a tree hole to raise her chicks. The father feeds them through a slit.', img: P + '727909078/medium.jpg', by: 'Donald Davesne', obs: 396908483 },
+    { k: 'pangolin', nick: 'Scales', name: 'Sunda pangolin', pow: 'Pest controller', c: '#1fa86f', trust: 150, rare: 'Legendary', job: 'Eats ants by the thousand', pts: 100, fact: 'Critically endangered. No teeth: it eats ants and termites with a long sticky tongue.', img: P + '14708914/medium.jpeg', by: 'John Baur', obs: 10559223 },
+    { k: 'python', nick: 'Retic', name: 'Reticulated python', pow: 'Pest controller', c: '#1fa86f', trust: 100, rare: 'Uncommon', job: 'Night rat patrol', pts: 40, fact: 'The longest snake in the world. In the city it mostly eats rats.', img: P + '329649049/medium.jpeg', by: 'Doreen', obs: 188355954 },
+    { k: 'kingfisher', nick: 'Collar', name: 'Collared kingfisher', pow: 'Hunter', c: '#d8483a', trust: 60, rare: 'Common', job: 'Sharp eyes on the canal', pts: 30, fact: 'Singapore’s most common kingfisher. It eats crabs, insects and lizards as well as fish.', img: P + '325387963/medium.jpeg', by: 'Huey', obs: 186221778 }
+  ];
+  var RC = { Common: '', Uncommon: '', Rare: ' foil', Legendary: ' foil legend' }, RS = { Common: '●', Uncommon: '◆', Rare: '★', Legendary: '★★' }, RANK = { Common: 0, Uncommon: 1, Rare: 2, Legendary: 3 };
+  function mon(k) { for (var i = 0; i < MON.length; i++) if (MON[i].k === k) return MON[i]; return MON[0]; }
+  function card(m, live) { var no = ('00' + (MON.indexOf(m) + 1)).slice(-3);
+    return '<div class="wg-card' + RC[m.rare] + '" style="--c:' + m.c + '"' + (live ? ' tabindex="0" role="button" aria-label="' + m.nick + ', the ' + m.name.toLowerCase() + '. Turn the card over"' : '') + '><div class="wg-in">' +
+      '<div class="wg-f"><div class="wg-top"><b>' + m.nick + '</b><span><small>Trust</small>' + m.trust + '</span></div><div class="wg-artw"><img src="assets/img/mon-' + m.k + '.jpg" alt="" loading="lazy"></div>' +
+      '<p class="wg-type"><i></i>' + m.pow + ' · ' + m.name + '</p><p class="wg-job"><b>' + m.job + '</b><em>+' + m.pts + '</em></p><p class="wg-fact">' + m.fact + '</p><div class="wg-foot"><span>' + RS[m.rare] + ' ' + m.rare + '</span><span>' + no + '/300</span></div></div>' +
+      '<div class="wg-b" data-back="' + m.img + '"><span>The real one</span><p>' + m.name + '<br>Photo: ' + m.by + ', CC BY · iNaturalist</p></div></div></div>'; }
+  function turn(c) { var b = c.querySelector('.wg-b'); if (b && !b.style.backgroundImage) b.style.backgroundImage = 'url(' + b.getAttribute('data-back') + ')'; c.classList.toggle('flip'); }
+  document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.wg-card[tabindex]'); if (c) turn(c); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('wg-card')) { e.preventDefault(); turn(e.target); } });
+
+  /* cards placed in the page by name (the phone in the hero) */
+  each(document.querySelectorAll('[data-wg]'), function (h) { h.innerHTML = card(mon(h.getAttribute('data-wg')), false); });
+
+  /* snap > meet > collect */
+  var pick = $('#wgPick'), timer = 0, cur = 0;
+  function show(i) { cur = i; var m = MON[i]; each(pick.children, function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    $('#wgShot').style.backgroundImage = 'url(' + m.img + ')'; $('#wgMon').src = 'assets/img/mon-' + m.k + '.jpg'; $('#wgMon').alt = 'Cartoon ' + m.name.toLowerCase();
+    $('#wgNick').textContent = m.nick; $('#wgSpecies').textContent = m.name; $('#wgCard').innerHTML = card(m, true);
+    $('#wgCredit').innerHTML = 'The photograph in the phone and on the back of the card: ' + m.name.toLowerCase() + ' in Singapore by ' + m.by + ', CC BY, <a href="https://www.inaturalist.org/observations/' + m.obs + '" target="_blank" rel="noopener">the record on iNaturalist</a>.';
+    var s = $('.wg-steps'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); }
+  function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+  if (pick) {
+    pick.innerHTML = MON.map(function (m) { return '<button type="button" style="background-image:url(assets/img/mon-' + m.k + '.jpg)" aria-label="' + m.nick + ', the ' + m.name.toLowerCase() + '"></button>'; }).join('');
+    each(pick.children, function (b, i) { b.addEventListener('click', function () { stop(); show(i); }); });
+    $('#wgCard').addEventListener('click', stop);
+    show(0);
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) timer = setInterval(function () { var r = $('.wg-steps').getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && !document.hidden) show((cur + 1) % MON.length); }, 5200);
+  }
+
+  /* the set, and the walk pack */
+  var grid = $('#wgGrid'); if (grid) grid.innerHTML = MON.map(function (m) { return card(m, true); }).join('');
+  var pk = $('#wgPk'), W = { Common: 5, Uncommon: 4, Rare: 2, Legendary: 1 }, opened = 0;
+  if (pk) pk.addEventListener('click', function () { var bag = [], out = [], best = null; MON.forEach(function (m, i) { for (var k = 0; k < W[m.rare]; k++) bag.push(i); });
+    while (out.length < 3) { var x = bag[Math.floor(Math.random() * bag.length)]; if (out.indexOf(x) < 0) out.push(x); }
+    out.forEach(function (i) { if (!best || RANK[MON[i].rare] > RANK[best.rare]) best = MON[i]; });
+    pk.classList.remove('shake'); void pk.offsetWidth; pk.classList.add('shake'); opened++;
+    setTimeout(function () { $('#wgTray').innerHTML = out.map(function (i) { return card(MON[i], true); }).join('');
+      $('#wgSay').innerHTML = (best.rare === 'Legendary' ? '<b>Legendary!</b> ' + best.nick + ' the ' + best.name.toLowerCase() + '.' : best.rare === 'Rare' ? '<b>A shiny one.</b> ' + best.nick + ' the ' + best.name.toLowerCase() + '.' : 'Three neighbours. Keep walking for a shiny one.') + ' <small style="opacity:.75;font-size:.6em">Pack ' + opened + '</small>'; }, 420); });
+
+  /* the backpack */
+  var items = $('#wgItems'); if (items) each(items.children, function (b) { b.addEventListener('click', function () { each(items.children, function (o) { o.classList.toggle('on', o === b); }); $('#wgDesc').innerHTML = '<b>' + b.getAttribute('data-t') + '</b><span>' + b.getAttribute('data-d') + '</span>'; }); });
+
+  /* the sample leaderboard: invented teams, to show how the board would look */
+  var TEAMS = [['Otter Squad · Class 4B', 'school', 18420, 'otter', 24, 1], ['Block 541 Hornbills', 'block', 16905, 'hornbill', 22, 1], ['Rebar Rangers', 'crew', 15210, 'croc', 21, -1], ['Class 3A Pangolins', 'school', 12880, 'pangolin', 19, 2],
+    ['A family of five', 'family', 11340, 'kingfisher', 18, 0], ['Canal Kingfishers', 'block', 10960, 'kingfisher', 17, 3], ['Tower Crane Crew', 'crew', 9870, 'python', 16, -2], ['Class 5C Pythons', 'school', 9120, 'python', 15, 0],
+    ['Sunday Walkers', 'family', 8450, 'otter', 14, 1], ['Formwork Falcons', 'crew', 7930, 'hornbill', 13, -1], ['Class 2D Crocs', 'school', 6210, 'croc', 11, 2], ['Block 77 Otters', 'block', 5880, 'otter', 10, 0],
+    ['Night Shift Owls', 'crew', 5100, 'pangolin', 9, 1], ['Grandpa and Co', 'family', 4760, 'croc', 8, 0], ['Level 9 Corridor', 'block', 4310, 'python', 8, -1]];
+  function board(kind) { var t = TEAMS.filter(function (x) { return kind === 'all' || x[1] === kind; }).slice(0, 10), av = function (x) { return '<span class="wg-av" style="background-image:url(assets/img/mon-' + x[3] + '.jpg)"></span>'; }, n = function (v) { return v.toLocaleString('en-SG'); };
+    var pod = function (x, p) { return x ? '<div class="wg-pod p' + p + '">' + av(x) + '<b>' + x[0] + '</b><em>' + n(x[2]) + '</em><s>' + p + '</s></div>' : '<div></div>'; };
+    $('#wgPodium').innerHTML = pod(t[1], 2) + pod(t[0], 1) + pod(t[2], 3);
+    $('#wgRows').innerHTML = t.slice(3).map(function (x, i) { return '<li><b>' + (i + 4) + '</b>' + av(x) + '<span>' + x[0] + '</span><u>Lv ' + x[4] + '</u><em>' + n(x[2]) + '</em><i class="' + (x[5] > 0 ? 'up' : x[5] < 0 ? 'dn' : '') + '">' + (x[5] > 0 ? '▲' + x[5] : x[5] < 0 ? '▼' + (-x[5]) : '–') + '</i></li>'; }).join(''); }
+  var tabs = $('#wgTabs'); if (tabs) { each(tabs.children, function (b) { b.addEventListener('click', function () { each(tabs.children, function (o) { o.classList.toggle('on', o === b); }); board(b.getAttribute('data-k')); }); }); board('all'); }
 })();

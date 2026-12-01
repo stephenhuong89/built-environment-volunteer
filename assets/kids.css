@@ -122,3 +122,19 @@ body:has(.kd-hero){background:#f6f1e4}
 .kd-note{margin-top:22px;font-size:13px;line-height:1.55;color:#6b756d;max-width:86em}
 @media (max-width:900px){.km-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.km-steps{grid-template-columns:1fr}.km-sheet{grid-template-columns:1fr;overflow-y:auto}.km-pic{min-height:0;aspect-ratio:4/3}.kd-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.kd-studio,.kd-out,.kd-notes{grid-template-columns:1fr}.kd-colors{grid-template-columns:repeat(11,1fr)}.kd-ref{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.kd-out img{max-width:420px}}
 @media (max-width:560px){.kd-colors{grid-template-columns:repeat(6,1fr)}.kd-h i{width:46px;height:46px;font-size:22px}}
+
+/* ---- the stars hero: child artists on stage, and every fan in the crowd is a wild animal (an illustration) ---- */
+.kd-hero.kd-stars{position:relative;background:linear-gradient(90deg,#141a3c 0,#141a3c 24%,rgba(20,26,60,.9) 34%,rgba(20,26,60,0) 54%),#141a3c url(img/kids-stars.jpg) right center/cover no-repeat;color:#fff;min-height:min(90svh,860px);display:grid;align-items:center;padding:clamp(90px,10vw,140px) 0 clamp(60px,7vw,100px)}
+.kd-stars .wrap{width:100%}
+.kd-stars .kd-tag{background:#ffd23f;color:#17120a;box-shadow:0 0 0 2px #17120a,0 4px 0 #17120a}
+.kd-stars h1{color:#fff;font-size:clamp(46px,6.6vw,112px);max-width:5.2em;line-height:.9;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.kd-stars h1 span{color:#ffd23f;transform:rotate(-3deg)}
+.kd-stars .kd-sub{color:#e3e7ff;max-width:23em;font-size:clamp(17px,1.5vw,21px)}.kd-stars .kd-sub b{display:block;color:#fff;font-size:1.18em;margin-bottom:8px}
+.kd-stars .btn.dark{background:#fff;color:#17120a;box-shadow:0 0 0 2px #17120a,0 6px 0 #17120a}
+.kd-ill{position:absolute;right:16px;bottom:12px;font-size:11.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px #000;max-width:60%;text-align:right}
+.kd-tick{background:#ffd23f;color:#17120a;overflow:hidden;border-block:3px solid #17201a;font:800 clamp(18px,2.2vw,30px)/1 var(--font);text-transform:uppercase;letter-spacing:.01em}
+.kd-tick div{display:flex;width:max-content;animation:kdTick 30s linear infinite}
+.kd-tick span{padding:15px 0 15px 30px;white-space:nowrap}.kd-tick span::after{content:"★";margin-left:30px;color:#e2574c}
+@keyframes kdTick{to{transform:translateX(-50%)}}
+@media (max-width:900px){.kd-hero.kd-stars{background:linear-gradient(180deg,rgba(13,16,44,.5),rgba(13,16,44,.92) 70%),#141a3c url(img/kids-stars.jpg) 72% top/auto 62% no-repeat;align-items:end;min-height:92svh}.kd-ill{max-width:none;left:16px;right:16px;text-align:left}}
+@media (prefers-reduced-motion:reduce){.kd-tick div{animation:none}}

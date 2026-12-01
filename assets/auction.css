@@ -45,9 +45,52 @@ form.au-form{display:flex;gap:8px;margin:18px 0 0;max-width:440px;background:non
 .au-mine{margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.7)}
 @media (max-width:1000px){.au-grid,.au-focus{grid-template-columns:1fr}.au-grid{padding:110px 18px 60px}.au-close{justify-self:start}.au-lots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* the hammer: the auction page's opening screen (scoped, because another page shares these classes) */
-body:has(#auLots) .shx.au{background:#05090a url(img/lot-gavel.jpg) 72% center/cover no-repeat}
-body:has(#auLots) .au-glow{background:linear-gradient(90deg,rgba(5,9,10,.94) 0%,rgba(5,9,10,.66) 36%,rgba(5,9,10,0) 64%),linear-gradient(0deg,rgba(5,9,10,.8),rgba(5,9,10,0) 26%)}
+/* the night: the auction page's opening screen, a gig with an auctioneer (scoped, because another page shares these classes) */
+body:has(#auLots) .shx.au{background:#07050a url(img/lot-night.jpg) right center/cover no-repeat}
+body:has(#auLots) .au-glow{background:linear-gradient(90deg,rgba(7,5,10,.95) 0%,rgba(7,5,10,.8) 34%,rgba(7,5,10,.25) 58%,rgba(7,5,10,0) 72%),linear-gradient(0deg,rgba(7,5,10,.92),rgba(7,5,10,0) 30%)}
 body:has(#auLots) .au-grid{grid-template-columns:minmax(0,640px);justify-content:start;gap:34px}
 body:has(#auLots) .au-close{justify-self:start}
-@media (max-width:1000px){body:has(#auLots) .shx.au{background-position:80% center}body:has(#auLots) .au-glow{background:linear-gradient(180deg,rgba(5,9,10,.9) 0%,rgba(5,9,10,.6) 55%,rgba(5,9,10,.3) 100%)}}
+@media (max-width:1000px){body:has(#auLots) .shx.au{background-position:74% center}body:has(#auLots) .au-glow{background:linear-gradient(180deg,rgba(5,9,10,.9) 0%,rgba(5,9,10,.6) 55%,rgba(5,9,10,.3) 100%)}}
+
+/* Auction Night: gig-poster voice. Amber and magenta are taken from the stage lights in the opening picture. */
+body:has(#auLots) .shx.au h1{line-height:.92}
+body:has(#auLots) .shx.au h1 span{background:linear-gradient(100deg,#ffcf6b,#ff8a5c 50%,#e85bb5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.au-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.au-grid .au-cta .btn{margin-top:0}
+.au-ill{position:absolute;right:16px;bottom:12px;font-size:11.5px;color:rgba(255,255,255,.8);text-shadow:0 1px 6px #000}
+body:has(#auLots) .shx-foot{right:110px}
+/* the bill: lots listed like a festival line-up, the giver as the act */
+.au-billx{position:relative;color:#fff;padding:clamp(48px,6vw,96px) 0;background:radial-gradient(70% 90% at 88% 0%,rgba(217,63,166,.34),rgba(217,63,166,0) 70%),radial-gradient(60% 80% at 8% 100%,rgba(255,178,26,.22),rgba(255,178,26,0) 70%),#0a070d;overflow:hidden}
+.au-billx .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center}
+.au-bill-h h2{font-size:clamp(40px,5.4vw,88px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:#fff;max-width:none}
+.au-bill-h h2 span{display:block;background:linear-gradient(100deg,#ffcf6b,#e85bb5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.au-bill-h p{margin-top:16px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.72);max-width:22em}
+.au-bill{display:grid}
+.au-act{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:baseline;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.16);transition:padding .3s var(--ease),background .3s}
+.au-act:first-child{border-top:1px solid rgba(255,255,255,.16)}
+.au-act:hover{padding-left:16px;background:linear-gradient(90deg,rgba(255,207,107,.14),rgba(255,207,107,0))}
+.au-act:focus-visible{outline:2px solid #ffcf6b;outline-offset:2px}
+.au-act i{font-style:normal;font:700 13px/1 var(--font);letter-spacing:.12em;color:#ffcf6b;grid-row:span 2;align-self:center}
+.au-act b{font-size:clamp(26px,3.6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1;text-transform:uppercase;color:#fff}
+.au-act:nth-child(n+2) b{font-size:clamp(23px,3vw,46px)}.au-act:nth-child(n+4) b{font-size:clamp(20px,2.4vw,36px);color:rgba(255,255,255,.88)}
+.au-act:hover b{color:#ffcf6b}
+.au-act span{grid-column:2;font-size:15px;color:rgba(255,255,255,.7);margin-top:4px}
+.au-act em{grid-column:3;grid-row:1/span 2;align-self:center;font-style:normal;font:650 14px/1 var(--font);color:#17120a;background:#ffcf6b;padding:8px 12px;border-radius:99px;white-space:nowrap}
+/* two doors: the artists' and the collectors' */
+.au-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.au-door{position:relative;overflow:hidden;border-radius:34px;padding:clamp(24px,3vw,44px);display:grid;gap:12px;align-content:start;justify-items:start;color:#fff;min-height:420px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.au-door.art{background:radial-gradient(90% 80% at 100% 0%,rgba(232,91,181,.55),rgba(232,91,181,0) 70%),linear-gradient(160deg,#2a1030,#120a16)}
+.au-door.col{background:radial-gradient(90% 80% at 100% 0%,rgba(255,178,26,.5),rgba(255,178,26,0) 70%),linear-gradient(160deg,#123f2c,#0b1510)}
+.au-di{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,36px);width:clamp(96px,13vw,190px);aspect-ratio:1;color:#f4e9d8;transform:rotate(12deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.au-di svg{width:100%;height:100%;display:block}
+.au-paddle{transform:rotate(-10deg)}
+.au-paddle::before{content:"";position:absolute;left:50%;top:0;width:78%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:#f4e9d8;box-shadow:inset 0 -8px 0 rgba(0,0,0,.1)}
+.au-paddle::after{content:"";position:absolute;left:50%;top:70%;width:13%;height:40%;border-radius:6px;transform:translateX(-50%);background:#c59a5a}
+.au-paddle u{position:absolute;left:0;right:0;top:0;height:78%;display:grid;place-items:center;text-decoration:none;font:800 clamp(34px,4.6vw,66px)/1 var(--font);letter-spacing:-.04em;color:#123f2c;z-index:1}
+.au-door em{font-style:normal;font:700 13px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#ffcf6b}
+.au-door>b{font-size:clamp(34px,4vw,62px);font-weight:800;letter-spacing:-.045em;line-height:.95;max-width:8em;margin-top:clamp(40px,7vw,110px)}
+.au-door ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.au-door li{font-size:15px;font-weight:600;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.au-door .btn{font-family:var(--font);font-size:18px;padding:16px 28px;margin-top:10px}
+.au-door small{font-size:13px;color:rgba(255,255,255,.66)}
+.au-doornote{margin-top:16px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.62);max-width:60em}
+@media (max-width:1000px){.au-billx .wrap,.au-doors{grid-template-columns:1fr}.au-act{column-gap:12px}.au-act em{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}.au-door{min-height:0}body:has(#auLots) .shx-foot{right:18px}.au-ill{bottom:auto;top:92px}}

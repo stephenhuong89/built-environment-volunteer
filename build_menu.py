@@ -8,7 +8,7 @@ import glob, os, re, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CARET = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 TOP = [("index.html", "Live map"), ("why.html", "Why ACRES"), None, ("index.html#report", "Rescue, or not?"), ("give.html", "Corporate programme"), "shop"]
-SHOP = [("shop.html", "Shopres"), ("square.html", "Own your square"), ("kids.html", "Kids' art market"), ("wayhome.html", "Adopt, then send home"), ("auction.html", "Auction room"), ("game.html", "Game: Wild Neighbours GO")]
+SHOP = [("shop.html", "La Galerie"), ("square.html", "My grandfather's square"), ("kids.html", "Little Towkays"), ("wayhome.html", "Ticket Home"), ("auction.html", "Auction Night"), ("sitewear.html", "Site Wear"), ("game.html", "Wild Neighbours GO")]
 SUB = [("volunteer.html", "What your trade can do"), ("impact.html", "Effective altruism"), ("heroes.html", "Site heroes"), ("insights.html", "What the data says"), ("election.html", "Wild Neighbour of the Year (demo)"), ("company.html", "For your director")]
 # While the site is a demo awaiting ACRES' agreement, every page asks search engines not to list it.
 # Set this to False (and delete the tag from the pages) when the site is ready to be found.
@@ -28,7 +28,7 @@ def menu(page):
         elif item == "shop":
             inside = page in [h for h, _ in SHOP]
             subs = "".join('\n        <li><a href="%s"%s>%s</a></li>' % (h, cur(h), t) for h, t in SHOP)
-            out.append('\n    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true"%s>Shopres (demo)%s</a>\n      <ul class="sub">%s\n      </ul>\n    </li>' % (' aria-current="page"' if inside else "", CARET, subs))
+            out.append('\n    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-label="Shopres, shop for ACRES (demo)"%s><span class="swm" aria-hidden="true">Sho<svg viewBox="0 0 14 20"><circle cx="7" cy="9" r="4.3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M1.6 4v15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="a" d="M12.4 4.4V14" stroke-width="3" stroke-linecap="round"/></svg><b>cres</b></span><span class="dm">demo</span>%s</a>\n      <ul class="sub">%s\n      </ul>\n    </li>' % (' aria-current="page"' if inside else "", CARET, subs))
         else:
             out.append('\n    <li><a href="%s"%s>%s</a></li>' % (item[0], cur(item[0]), item[1]))
     return '<ul id="menu">' + "".join(out) + "\n  </ul>\n  "
@@ -40,7 +40,7 @@ for f in sorted(glob.glob("*.html")):
     s = open(f, encoding="utf-8").read()
     s2, k = re.subn(r'<ul id="menu">.*?</ul>\s*(?=<button class="menu-btn")', lambda m: menu(f), s, count=1, flags=re.S)
     if ver:
-        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
+        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market|sitewear)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
     if DEMO_NOINDEX and 'name="robots"' not in s2:
         s2 = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + chr(10) + NOINDEX, s2, count=1)
     # link previews (WhatsApp, LinkedIn): these need full addresses, a relative picture path shows nothing

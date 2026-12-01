@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auction room (demo) · Built Environment Volunteer for ACRES</title>
+<title>Auction Night (demo) · Built Environment Volunteer for ACRES</title>
 <link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
-<meta name="description" content="How a timed charity auction for ACRES would look: artists, athletes and companies give a lot, people bid, and the winning bid goes to ACRES. Prototype with example lots; this page takes no bids and no money.">
-<meta property="og:title" content="Auction room (demo) · Built Environment Volunteer for ACRES">
-<meta property="og:description" content="Under the hammer, for the wild. A prototype auction room for ACRES.">
+<meta name="description" content="Auction Night: how a charity auction for ACRES could feel. Artists and makers give a piece, collectors bid, and the winning bid goes to ACRES. Prototype with example lots.">
+<meta property="og:title" content="Auction Night (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Artists give. Collectors bid. The wild wins. A prototype auction night for ACRES.">
 <meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/auction.html">
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1200">
@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1207j">
-<link rel="stylesheet" href="assets/square.css?v=1207j">
-<link rel="stylesheet" href="assets/shop.css?v=1207j">
-<link rel="stylesheet" href="assets/auction.css?v=1207j">
+<link rel="stylesheet" href="assets/site.css?v=1208g">
+<link rel="stylesheet" href="assets/square.css?v=1208g">
+<link rel="stylesheet" href="assets/shop.css?v=1208g">
+<link rel="stylesheet" href="assets/auction.css?v=1208g">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -47,14 +47,15 @@
     </li>
     <li><a href="index.html#report">Rescue, or not?</a></li>
     <li><a href="give.html">Corporate programme</a></li>
-    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shopres (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-label="Shopres, shop for ACRES (demo)" aria-current="page"><span class="swm" aria-hidden="true">Sho<svg viewBox="0 0 14 20"><circle cx="7" cy="9" r="4.3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M1.6 4v15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="a" d="M12.4 4.4V14" stroke-width="3" stroke-linecap="round"/></svg><b>cres</b></span><span class="dm">demo</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="sub">
-        <li><a href="shop.html">Shopres</a></li>
-        <li><a href="square.html">Own your square</a></li>
-        <li><a href="kids.html">Kids' art market</a></li>
-        <li><a href="wayhome.html">Adopt, then send home</a></li>
-        <li><a href="auction.html" aria-current="page">Auction room</a></li>
-        <li><a href="game.html">Game: Wild Neighbours GO</a></li>
+        <li><a href="shop.html">La Galerie</a></li>
+        <li><a href="square.html">My grandfather's square</a></li>
+        <li><a href="kids.html">Little Towkays</a></li>
+        <li><a href="wayhome.html">Ticket Home</a></li>
+        <li><a href="auction.html" aria-current="page">Auction Night</a></li>
+        <li><a href="sitewear.html">Site Wear</a></li>
+        <li><a href="game.html">Wild Neighbours GO</a></li>
       </ul>
     </li>
   </ul>
@@ -67,10 +68,10 @@
   <div class="au-glow" aria-hidden="true"></div>
   <div class="au-grid">
     <div>
-      <span class="shx-tag"><i></i>Auction room · prototype demo</span>
-      <h1>Under the hammer, <span>for the wild.</span></h1>
-      <p class="shx-sub">Artists, athletes, chefs and companies give something money cannot usually buy. You bid. Every dollar of the winning bid goes to ACRES.</p>
-      <a class="btn gold" href="#lots">See the lots <span>↓</span></a>
+      <span class="shx-tag"><i></i>Auction Night · prototype demo</span>
+      <h1>Artists give.<br>Collectors bid.<br><span>The wild wins.</span></h1>
+      <p class="shx-sub">One night, staged like a gig. A painting, a signed guitar, a seat at a chef's table go under the hammer, and every dollar of the winning bid goes to ACRES.</p>
+      <div class="au-cta"><a class="btn gold" href="#lots">See the lots <span>↓</span></a><a class="btn ghostw" href="#doors">Offer a piece <span>›</span></a></div>
     </div>
     <div class="au-close">
       <span>Bidding closes in</span>
@@ -78,7 +79,15 @@
       <small id="auEnds"></small>
     </div>
   </div>
-  <p class="shx-foot">Prototype demo with example lots. No artist, athlete, chef or company has offered anything, and ACRES is not running this auction. Bids stay on your own device. Pictures of lots are illustrations.</p>
+  <small class="au-ill">Illustration</small>
+  <p class="shx-foot">Prototype demo with example lots. No artist, athlete, chef or company has offered anything, and ACRES is not running this auction. Bids stay on your own device. Pictures of lots are illustrations, and the picture above shows no real event or person.</p>
+</section>
+
+<section class="au-billx" id="bill">
+  <div class="wrap">
+    <div class="au-bill-h"><span class="au-ex">Example line-up</span><h2>On the bill <span>tonight.</span></h2><p>Every giver is the act. These five are examples of who could play.</p></div>
+    <div class="au-bill" id="auBill"></div>
+  </div>
 </section>
 
 <section class="shd" id="lots">
@@ -102,19 +111,42 @@
   </div>
 </section>
 
+<section class="shd au-doorsx" id="doors">
+  <div class="wrap">
+    <span class="eyebrow">Two doors</span>
+    <h2>Stage door. <span>Front door.</span></h2>
+    <div class="au-doors">
+      <div class="au-door art">
+        <i class="au-di" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6C17 6 6 16.5 6 30c0 12 9 22 21 22 4 0 5-2.6 5-5 0-3-2-4-2-7 0-3 2.4-5 5.5-5H42c9 0 16-6 16-14C58 12.5 46.500 6 32 6z" fill="currentColor"/><circle cx="19" cy="28" r="4" fill="#d93fa6"/><circle cx="27" cy="17" r="4" fill="#ffb21a"/><circle cx="40" cy="16" r="4" fill="#7fe0b0"/><circle cx="48" cy="25" r="4" fill="#5aa9ff"/></svg></i>
+        <em>Artists &amp; makers</em>
+        <b>Put a piece on the block.</b>
+        <ul><li>A painting</li><li>A print</li><li>A signed instrument</li><li>A dinner</li><li>An hour of your craft</li></ul>
+        <a class="btn gold" href="mailto:comms.executive@acres.org.sg?subject=Auction%20Night%3A%20a%20piece%20for%20ACRES&amp;body=Dear%20ACRES%2C%0A%0AI%20would%20like%20to%20offer%20a%20piece%20for%20a%20charity%20auction%20in%20aid%20of%20ACRES.%20I%20saw%20the%20Auction%20Night%20concept%20on%20the%20Built%20Environment%20Volunteer%20site%20and%20understand%20that%20ACRES%20has%20not%20agreed%20to%20run%20it%20yet.%0A%0AWhat%20it%20is%20%28a%20painting%2C%20a%20print%2C%20a%20signed%20instrument%2C%20a%20dinner%2C%20an%20hour%20of%20my%20craft%20...%29%3A%0ATitle%20or%20short%20description%3A%0ASize%20or%20details%3A%0AWho%20made%20or%20signed%20it%3A%0ASuggested%20opening%20bid%3A%0ACan%20it%20be%20collected%20or%20delivered%20in%20Singapore%3A%0A%0AI%20own%20this%20piece%20or%20have%20the%20right%20to%20offer%20it%2C%20and%20I%20agree%20to%20it%20being%20shown%20and%20sold%20to%20raise%20funds%20for%20ACRES.%0A%0AMy%20name%20and%20phone%20number%3A%0A%0A%28Please%20attach%20one%20or%20two%20clear%20photographs.%29%0A">Offer a piece <span>›</span></a>
+        <small>Opens your own email, addressed to ACRES. CVC receives nothing.</small>
+      </div>
+      <div class="au-door col">
+        <i class="au-di au-paddle" aria-hidden="true"><u id="auPad">27</u></i>
+        <em>Collectors</em>
+        <b>Take a paddle.</b>
+        <ul><li>Bid from your phone</li><li>A late bid extends the clock</li><li>The winner pays ACRES</li></ul>
+        <a class="btn gold" href="#lots">See the lots <span>›</span></a>
+        <small>Demo: your paddle works on this device only.</small>
+      </div>
+    </div>
+    <p class="au-doornote">A concept. ACRES has not agreed to run an auction. Offers go straight to ACRES, which would decide what goes under the hammer.</p>
+  </div>
+</section>
+
 <section class="shd alt" id="how">
   <div class="wrap">
     <span class="eyebrow">How a real one would run</span>
-    <h2>The room is here. <span>The hammer is ACRES'.</span></h2>
+    <h2>The stage is here. <span>The hammer is ACRES'.</span></h2>
     <div class="sq-steps">
-      <div><i>01</i><b>Someone gives a lot</b><p>An artist, an athlete, a chef, a company. ACRES accepts it and checks it is genuine before it is listed.</p></div>
+      <div><i>01</i><b>An artist gives a piece</b><p>Or an athlete, a chef, a company. ACRES accepts it and checks it is genuine before it is listed.</p></div>
       <div><i>02</i><b>People bid until the clock stops</b><p>On an auction platform account owned by ACRES. Bidders register there, and a late bid extends the clock so nobody is beaten in the last second.</p></div>
       <div><i>03</i><b>The winner pays ACRES</b><p>Directly, through that platform. ACRES or the giver hands the lot over. Nothing passes through this site or through CVC.</p></div>
     </div>
-    <div class="sq-site">
-      <div><b>Have something worth bidding for?</b><span>A signed instrument, a seat at your table, an hour of your time, a wall of your hoarding. Lots are offered to ACRES, which decides what goes under the hammer.</span></div>
-    </div>
-    <p class="shd-note"><b>How this works, plainly.</b> This page shows how an auction for ACRES could look. Every lot is an example and every picture of a lot is an illustration: no person or company has given anything. A bid you place is kept in this browser tab only and is gone when you close it; nobody else sees it and nothing is owed. A real auction needs bidders who can be identified, bids that everyone can see, and payment, so it would run on an auction platform account that ACRES owns; several serve charities and usually keep a few per cent of each winning bid. A winning bid buys something, so it is not treated like a donation; ACRES would say how each lot is treated for tax. This is not an ACRES programme and ACRES has not endorsed it.</p>
+    <p class="shd-note"><b>How this works, plainly.</b> This page shows how an auction for ACRES could look. Every lot is an example and every picture is an illustration: no person or company has given anything, and the opening picture shows no real event or person. The Offer a piece button opens an email from you to ACRES; CVC does not receive or store it. A bid you place is kept in this browser tab only and is gone when you close it; nobody else sees it and nothing is owed. A real auction needs bidders who can be identified, bids that everyone can see, and payment, so it would run on an auction platform account that ACRES owns; several serve charities and usually keep a few per cent of each winning bid. A winning bid buys something, so it is not treated like a donation; ACRES would say how each lot is treated for tax. This is not an ACRES programme and ACRES has not endorsed it.</p>
   </div>
 </section>
 
@@ -131,8 +163,8 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/auction.js?v=1207j" defer></script>
-<script src="assets/season.js?v=1207j" defer></script>
-<script src="assets/site.js?v=1207j" defer></script>
+<script src="assets/auction.js?v=1208g" defer></script>
+<script src="assets/season.js?v=1208g" defer></script>
+<script src="assets/site.js?v=1208g" defer></script>
 </body>
 </html>

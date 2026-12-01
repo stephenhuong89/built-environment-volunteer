@@ -7,7 +7,7 @@
   if (!xmas || /[?&]nosnow/.test(location.search)) return;
   document.documentElement.classList.add('xmas');
   if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('shot')) return;
-  Array.prototype.forEach.call(document.querySelectorAll('section.shx'), function (host) {
+  Array.prototype.forEach.call(document.querySelectorAll('section.shx:not(.ad-sea)'), function (host) {
     var c = document.createElement('canvas'), g = c.getContext('2d'), flakes = [], W = 0, H = 0, seen = true, dpr = Math.min(2, window.devicePixelRatio || 1);
     c.className = 'snow'; c.setAttribute('aria-hidden', 'true'); host.appendChild(c);
     function size() { W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);

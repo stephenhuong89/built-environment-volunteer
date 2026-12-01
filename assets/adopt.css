@@ -27,3 +27,24 @@
 .ad-tx .btn{font-family:var(--font);font-size:17px;padding:15px 26px}
 .ad-own{font-size:14.5px;font-weight:600;color:#ff9c93}.ad-own:empty{display:none}
 @media (max-width:1000px){.ad-panel{grid-template-columns:1fr}}
+
+/* ---- Ticket Home under the sea: the hero is open water and a young turtle heading for it (an illustration) ---- */
+body:has(.ad-sea){background:#04213b}
+.shx.ad-sea{background:linear-gradient(90deg,rgba(3,26,52,.88),rgba(3,26,52,.52) 40%,rgba(3,26,52,0) 64%),linear-gradient(0deg,rgba(3,26,52,.8),rgba(3,26,52,0) 34%),#0a3a63 url(img/home-sea.jpg) 64% center/cover no-repeat}
+.ad-sea .au-glow{display:none}
+.ad-sea .au-grid{grid-template-columns:minmax(0,1fr)!important;gap:26px}
+.ad-sea .au-grid>div{max-width:min(660px,100%)}
+.ad-sea h1 span{background:linear-gradient(100deg,#ffe08a,#8ff0e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ad-sea .ad-how{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;backdrop-filter:none}
+.ad-sea .ad-how>span{color:#8ff0e0}
+.ad-sea .ad-how ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ad-sea .ad-how li{background:rgba(6,42,74,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:10px 16px;font-size:14.5px;box-shadow:inset 0 0 0 1px rgba(143,240,224,.35);border:0}
+.ad-bub{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ad-bub i{position:absolute;bottom:-40px;left:var(--x,50%);width:var(--s,10px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.12) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);opacity:.7;animation:adRise var(--t,10s) linear infinite;animation-delay:var(--d,0s)}
+@keyframes adRise{to{transform:translate(var(--w,20px),-112svh)}}
+.ad-ill{position:absolute;right:16px;bottom:12px;font-size:11.5px;color:rgba(255,255,255,.8);text-shadow:0 1px 6px #000}
+body:has(.ad-sea) .shd{background:linear-gradient(180deg,#062a4a,#04213b)}
+body:has(.ad-sea) .shd.alt{background:linear-gradient(180deg,#073358,#062a4a)}
+body:has(.ad-sea) .shd h2>span:last-child,body:has(.ad-sea) .shd h2>span+span{color:#8ff0e0}
+@media (max-width:900px){.shx.ad-sea{background:linear-gradient(180deg,rgba(3,26,52,.72),rgba(3,26,52,.5) 50%,rgba(3,26,52,.88)),#0a3a63 url(img/home-sea.jpg) 68% center/cover no-repeat}}
+@media (prefers-reduced-motion:reduce){.ad-bub{display:none}}
