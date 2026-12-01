@@ -100,7 +100,7 @@ function tween(el,to){ var id=el.id, from=tw[id]||0; tw[id]=to; if(SHOT||from===
   var t0=performance.now(); (function step(t){ var k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(from+(to-from)*e)); if(k<1)requestAnimationFrame(step); })(t0); }
 function applyView(){ if(!ready) return; var v=beyond?'beyond':(explore?F.view:'home'), vis=function(id,on){ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',on?'visible':'none'); };
   vis('heat',v==='home'||v==='wild'); vis('glow',v==='home'||v==='wild'); vis('clash',v==='meet'); var nx=v==='next', by=v==='beyond', se=v==='sea'; vis('dots',v!=='sites'&&!nx&&!by&&!se); vis('icons',v!=='sites'&&!nx&&!by&&!se); vis('ring',v!=='sites'&&!nx&&!by&&!se); vis('sea-h',se); vis('sea',se); vis('seaw',se); vis('spot',!by); vis('forest',nx); vis('forest-l',nx); vis('rdr-h',nx); vis('rdr',nx);
-  var od=v==='sites'; vis('proj',!od); vis('ord-h',od); vis('ord',od); vis('ord-t',od); vis('coast-l',od);
+  var od=v==='sites'; vis('proj',!od); vis('ord-h',od); vis('ord',od); vis('ord-ring',od); vis('ord-t',od); vis('coast-l',od); vis('spot',!by&&!od);
   if(!by&&map.getLayer('sat')){ map.setPaintProperty('sat','raster-brightness-max',od?.3:.56); map.setPaintProperty('sat','raster-saturation',od?-1:-.72); }
   $('#top').setAttribute('data-view',v); }
 function placeNear(s){ var best=null, bd=900; cur.forEach(function(o){ if(!o.p||/^(Singapore|SG|Central|East|West|North|South|North[- ]?east|Central Region)$/i.test(area(o.p))) return; var d=dist(o.y,o.x,s[1],s[0]); if(d<bd){ bd=d; best=o; } }); return best?' near '+esc(area(best.p)):''; }
@@ -198,10 +198,12 @@ map.on('style.load',function(){
   /* this week's orders: the glowing coastline and the three glyphs of the 'sites' view */
   map.addSource('ord',{type:'geojson',data:FC}); map.addSource('coast',{type:'geojson',data:FC});
   map.addLayer({id:'coast-l',type:'line',source:'coast',layout:{visibility:'none','line-join':'round'},paint:{'line-color':'#9be8a4','line-width':1.6,'line-opacity':.85,'line-blur':.6}});
-  map.addLayer({id:'ord-h',type:'circle',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none'},paint:{'circle-color':'#ff5a3c','circle-radius':14,'circle-blur':.6,'circle-opacity':['*',.3,['get','on']]}});
-  map.addLayer({id:'ord',type:'circle',source:'ord',filter:['<',['get','t'],2],layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,['match',['get','t'],1,4.2,2],15,['match',['get','t'],1,9,5]],'circle-color':['match',['get','t'],1,'#ffd166','#c9d3cc'],'circle-stroke-color':'#0b0f0d','circle-stroke-width':1,'circle-opacity':['case',['==',['get','on'],1],1,.18],'circle-stroke-opacity':['case',['==',['get','on'],1],1,.18]}});
-  (function(){ var c=document.createElement('canvas'); c.width=c.height=48; var x=c.getContext('2d'); x.beginPath(); x.moveTo(24,5); x.lineTo(44,41); x.lineTo(4,41); x.closePath(); x.fillStyle='#ff5a3c'; x.fill(); x.lineWidth=4; x.strokeStyle='#0b0f0d'; x.lineJoin='round'; x.stroke(); map.addImage('tri',x.getImageData(0,0,48,48),{pixelRatio:2}); })();
-  map.addLayer({id:'ord-t',type:'symbol',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none','icon-image':'tri','icon-size':['interpolate',['linear'],['zoom'],10,.8,15,1.6],'icon-allow-overlap':true},paint:{'icon-opacity':['case',['==',['get','on'],1],1,.25]}});
+  var ON=['get','on'], DIM=function(v,d){ return ['case',['==',ON,1],v,d]; };
+  map.addLayer({id:'ord-h',type:'circle',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none'},paint:{'circle-color':'rgba(0,0,0,0)','circle-radius':10,'circle-stroke-color':'#ff5a3c','circle-stroke-width':1.2,'circle-stroke-opacity':0}});
+  map.addLayer({id:'ord',type:'circle',source:'ord',filter:['<',['get','t'],2],layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,['match',['get','t'],1,3.6,1.6],15,['match',['get','t'],1,7,3.6]],
+    'circle-color':['match',['get','t'],1,'rgba(255,209,102,.16)','#c9d3cc'],'circle-stroke-color':['match',['get','t'],1,'#ffd166','#0b0f0d'],'circle-stroke-width':['match',['get','t'],1,1.6,.6],'circle-opacity':DIM(1,.15),'circle-stroke-opacity':DIM(1,.15)}});
+  map.addLayer({id:'ord-ring',type:'circle',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,7.5,15,13],'circle-color':'rgba(255,90,60,.14)','circle-stroke-color':'#ff5a3c','circle-stroke-width':1.4,'circle-opacity':DIM(1,.2),'circle-stroke-opacity':DIM(1,.2)}});
+  map.addLayer({id:'ord-t',type:'circle',source:'ord',filter:['==',['get','t'],2],layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.6,15,4.6],'circle-color':'#ff5a3c','circle-stroke-color':'#fff','circle-stroke-width':1,'circle-opacity':DIM(1,.25),'circle-stroke-opacity':DIM(.9,.2)}});
   fetch('assets/data/coast.json').then(function(r){return r.json();}).then(function(c){ map.getSource('coast').setData({type:'FeatureCollection',features:c.rings.map(function(r){return {type:'Feature',geometry:{type:'LineString',coordinates:r},properties:{}};})}); }).catch(function(){});
   var left=4; ['mam','ave','rep','bug'].forEach(function(c){ badge(c,function(){ if(--left) return;
     map.addLayer({id:'icons',type:'symbol',source:'obs',filter:['any',['==',['get','top'],1],['>=',['zoom'],12]],layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],9,.62,12,.7,15,.95],'icon-padding':['interpolate',['linear'],['zoom'],12,14,15,3],'symbol-sort-key':['get','sk'],'icon-allow-overlap':false}},'ring'); applyView(); }); });
@@ -220,7 +222,7 @@ map.on('style.load',function(){
   ready=true; draw(); card();
   if(!SHOT){
     var t0=performance.now();
-    (function pulse(t){ var k=((t-t0)%2200)/2200; map.setPaintProperty('ring','circle-radius',8+k*18); map.setPaintProperty('ring','circle-stroke-opacity',.9*(1-k)); if(explore&&F.view==='sites'&&map.getLayer('ord-h')) map.setPaintProperty('ord-h','circle-radius',11+Math.sin(k*6.283)*4+4); requestAnimationFrame(pulse); })(t0);
+    (function pulse(t){ var k=((t-t0)%2200)/2200; map.setPaintProperty('ring','circle-radius',8+k*18); map.setPaintProperty('ring','circle-stroke-opacity',.9*(1-k)); if(explore&&F.view==='sites'&&map.getLayer('ord-h')){ var e=1-Math.pow(1-k,3); map.setPaintProperty('ord-h','circle-radius',9+e*20); map.setPaintProperty('ord-h','circle-stroke-opacity',['*',.75*(1-e),['get','on']]); } requestAnimationFrame(pulse); })(t0);
     ['mousedown','touchstart','wheel'].forEach(function(e){map.getCanvas().addEventListener(e,function(){spin=false;},{passive:true});});
     (function drift(){ if(spin&&!RM&&!explore&&!document.hidden) map.setBearing(map.getBearing()+.012); requestAnimationFrame(drift); })();
     setInterval(function(){ if(!pop||!pop.isOpen()) card(); },5200);
@@ -319,11 +321,11 @@ map.on('click',function(e){ if(!ready) return; var tg=e.originalEvent&&e.origina
   if(explore&&F.view==='next'){ var q=map.getLayer('rdr')&&map.queryRenderedFeatures(box,{layers:['rdr']})[0]; if(q) popRdr(q.properties.i); return; }
   var f=map.queryRenderedFeatures(box,{layers:L})[0];
   if(f) return popObs(f.properties,f.geometry.coordinates.slice());
-  if(explore&&F.view==='sites'){ var oq=map.getLayer('ord')&&map.queryRenderedFeatures(box,{layers:['ord-t','ord']})[0]; if(oq) popProj(oq.properties.i); return; }
+  if(explore&&F.view==='sites'){ var oq=map.getLayer('ord')&&map.queryRenderedFeatures(box,{layers:['ord-t','ord-ring','ord']})[0]; if(oq) popProj(oq.properties.i); return; }
   var g=map.queryRenderedFeatures(e.point,{layers:['proj']})[0];
   if(g) return popProj(g.properties.i);
 });
-map.on('mousemove',function(e){ if(!ready) return; var L=['dots','proj'].concat(map.getLayer('icons')?['icons']:[]).concat(map.getLayer('ord')?['ord','ord-t']:[]);
+map.on('mousemove',function(e){ if(!ready) return; var L=['dots','proj'].concat(map.getLayer('icons')?['icons']:[]).concat(map.getLayer('ord')?['ord','ord-ring','ord-t']:[]);
   map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:L}).length?'pointer':''; });
 
 /* ── explore mode ── */
