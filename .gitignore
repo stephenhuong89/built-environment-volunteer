@@ -9,3 +9,5 @@ __pycache__/
 .claude/
 assets/data/_roads_raw.json
 assets/data/_water_raw.json
+assets/data/_squares_progress.json
+_work/

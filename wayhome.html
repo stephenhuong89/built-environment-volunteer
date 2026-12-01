@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adopt a wild neighbour (demo) · Built Environment Volunteer for ACRES</title>
+<title>The way home (demo) · Built Environment Volunteer for ACRES</title>
 <link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
-<meta name="description" content="Adopt a kind of wild animal that lives in Singapore for a year: a certificate now and a live page showing where it was recorded this month. Every dollar to ACRES. Prototype demo; this page takes no money.">
-<meta property="og:title" content="Adopt a wild neighbour (demo) · Built Environment Volunteer for ACRES">
-<meta property="og:description" content="Adopt a wild neighbour. Follow it all year. Every dollar to ACRES.">
-<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/adopt.html">
+<meta name="description" content="A wild animal does not need an owner. It needs the way back. Help one of Singapore's wild neighbours get home: found, mended and set free. Every dollar to ACRES. Prototype demo; this page takes no money.">
+<meta property="og:title" content="The way home (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Don't adopt them. Send them home. Every dollar to ACRES.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/wayhome.html">
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1206a">
-<link rel="stylesheet" href="assets/square.css?v=1206a">
-<link rel="stylesheet" href="assets/shop.css?v=1206a">
-<link rel="stylesheet" href="assets/auction.css?v=1206a">
-<link rel="stylesheet" href="assets/adopt.css?v=1206a">
+<link rel="stylesheet" href="assets/site.css?v=1206d">
+<link rel="stylesheet" href="assets/square.css?v=1206d">
+<link rel="stylesheet" href="assets/shop.css?v=1206d">
+<link rel="stylesheet" href="assets/auction.css?v=1206d">
+<link rel="stylesheet" href="assets/adopt.css?v=1206d">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
       <ul class="sub">
         <li><a href="shop.html">The shop</a></li>
         <li><a href="kids.html">Kids' art market</a></li>
-        <li><a href="adopt.html" aria-current="page">Adopt a wild neighbour</a></li>
+        <li><a href="wayhome.html" aria-current="page">Send one home</a></li>
         <li><a href="auction.html">Auction room</a></li>
       </ul>
     </li>
@@ -66,38 +66,53 @@
   <div class="au-glow" aria-hidden="true"></div>
   <div class="au-grid">
     <div>
-      <span class="shx-tag"><i></i>Adopt · prototype demo</span>
-      <h1>Adopt a <span>wild neighbour.</span></h1>
-      <p class="shx-sub">Pick an animal that lives in Singapore and stand behind it for a year. You get a certificate today, and a live page that shows how often and where your animal was seen this month.</p>
-      <a class="btn gold" href="#pick">Choose your animal <span>↓</span></a>
+      <span class="shx-tag"><i></i>The way home · prototype demo</span>
+      <h1>Don't adopt them. <span>Send them home.</span></h1>
+      <p class="shx-sub">A wild animal does not need an owner. It needs the way back. Pick a neighbour and help its kind get home: found, mended and set free.</p>
+      <a class="btn gold" href="#pick">Choose who goes home <span>↓</span></a>
     </div>
     <div class="au-close ad-how">
       <span>What you get</span>
-      <ul><li>A certificate with your name on it</li><li>A live page for your animal, read from the record every day</li><li>Every dollar goes to ACRES</li></ul>
+      <ul><li>A homecoming certificate with your name on it</li><li>A live page showing your animal's kind living free this month</li><li>Every dollar goes to ACRES</li></ul>
     </div>
   </div>
-  <p class="shx-foot">Prototype demo. You adopt a kind of animal, not one named individual: the animals stay wild and unowned. Stories of single rescued animals could only come from ACRES.</p>
+  <p class="shx-foot">Prototype demo. Nobody owns these animals, and nobody should. Your gift goes to ACRES' rescue work as a whole; this page cannot tie it to one named animal.</p>
+</section>
+
+<section class="shd alt" id="journey">
+  <div class="wrap">
+    <span class="eyebrow">The journey</span>
+    <h2>Every one of them is trying <span>to get home.</span></h2>
+    <div class="sq-steps">
+      <div><i>01</i><b>Found</b><p>Hit by a car, tangled in a net, taken from a smuggler. Someone calls, and a rescue team goes out.</p></div>
+      <div><i>02</i><b>Mended</b><p>Treated and cared for until it is strong enough to live wild again. Only as long as it takes, never for life.</p></div>
+      <div><i>03</i><b>Home</b><p>Set free where it belongs. For some that is a forest a few kilometres away. For some it is another country.</p></div>
+    </div>
+    <div class="sq-site">
+      <div><b>It has happened. 51 tortoises flew home.</b><span>In November 2018, ACRES, working with Singapore's authorities, the Indian government and Wildlife SOS, sent 51 smuggled Indian star tortoises from Singapore back to Karnataka in India. Singapore Airlines carried them free of charge.</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="shd" id="pick">
   <div class="wrap">
     <span class="eyebrow">Choose</span>
-    <h2>Sixteen neighbours. <span>Which one is yours?</span></h2>
+    <h2>Sixteen neighbours. <span>Who are you sending home?</span></h2>
     <div class="ad-grid" id="adGrid"></div>
     <div class="ad-panel" id="adPanel" hidden>
       <div class="ad-pic" id="adPic"><span id="adBy"></span></div>
       <div class="ad-tx">
-        <span class="eyebrow">Your animal this month</span>
+        <span class="eyebrow">Living free this month</span>
         <h2 id="adName"></h2><span class="ad-sci" id="adSci"></span>
         <div class="ad-live" id="adLive"></div>
-        <div class="sh-amt" id="adAmt" role="group" aria-label="Amount a year"><button type="button" data-a="50" aria-pressed="true">$50 a year</button><button type="button" data-a="100" aria-pressed="false">$100</button><button type="button" data-a="250" aria-pressed="false">$250</button></div>
-        <label class="wn-name"><span>Adopter's name, for the certificate</span><input type="text" id="adWho" maxlength="40" autocomplete="off"></label>
+        <div class="sh-amt" id="adAmt" role="group" aria-label="Amount"><button type="button" data-a="50" aria-pressed="true">$50</button><button type="button" data-a="100" aria-pressed="false">$100</button><button type="button" data-a="250" aria-pressed="false">$250</button></div>
+        <label class="wn-name"><span>Your name, for the certificate</span><input type="text" id="adWho" maxlength="40" autocomplete="off"></label>
         <p class="sq-err" id="adErr" aria-live="polite"></p>
-        <button type="button" class="btn gold" id="adAdd">Adopt <span>›</span></button>
+        <button type="button" class="btn gold" id="adAdd">Send one home <span>›</span></button>
         <p class="ad-own" id="adOwn"></p>
       </div>
     </div>
-    <p class="shd-note"><b>How this works, plainly.</b> The numbers are verified sightings of that kind of animal in Singapore, read from iNaturalist as you open the page; they show where people looked as much as where the animal lives. Adopting is a gift to ACRES and nothing more: it gives no rights over any animal. Amounts are examples. This is a prototype: it is not an ACRES programme, this page takes no money and keeps no list, and an adoption is remembered on your own device only. A real scheme would be run by ACRES, which could add stories of the animals it rescues.</p>
+    <p class="shd-note"><b>How this works, plainly.</b> The numbers are verified sightings of that kind of animal in Singapore, read from iNaturalist as you open the page; they show where people looked as much as where the animal lives. Sending one home is a gift to ACRES and nothing more: it gives no rights over any animal, and it cannot be tied to one named animal. Amounts are examples. This is a prototype: it is not an ACRES programme, this page takes no money and keeps no list, and your certificate is remembered on your own device only. A real scheme would be run by ACRES, which could tell the story of each animal it sends home. The tortoise flight is from news reports of November 2018; some give the number as 50.</p>
   </div>
 </section>
 
@@ -126,9 +141,9 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/basket.js?v=1206a" defer></script>
-<script src="assets/adopt.js?v=1206a" defer></script>
-<script src="assets/season.js?v=1206a" defer></script>
-<script src="assets/site.js?v=1206a" defer></script>
+<script src="assets/basket.js?v=1206d" defer></script>
+<script src="assets/adopt.js?v=1206d" defer></script>
+<script src="assets/season.js?v=1206d" defer></script>
+<script src="assets/site.js?v=1206d" defer></script>
 </body>
 </html>
