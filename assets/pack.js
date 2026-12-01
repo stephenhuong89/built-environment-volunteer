@@ -68,6 +68,7 @@
 
   fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
     items = d.items; show();
+    Array.prototype.forEach.call(document.querySelectorAll('#gfPack span'), function (e, i) { if (items[i]) e.style.backgroundImage = 'url(' + items[i].img + ')'; });
     /* three real wallpapers in the phones, drawn small */
     [0, 1, 2].forEach(function (i) { var x = items[i]; if (!x) return; load(x.large).then(function (im) { var im2 = document.querySelectorAll('#pkShow img')[i]; if (im2) im2.src = phone(x, im, 360, 780).toDataURL('image/jpeg', .85); }); });
   }).catch(function () {});

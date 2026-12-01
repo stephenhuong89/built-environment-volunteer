@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- demo: remove when ACRES agrees -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adopt a wild neighbour (demo) · Built Environment Volunteer for ACRES</title>
+<link rel="icon" type="image/png" href="assets/img/mark-96.png?v=1130zj">
+<meta name="description" content="Adopt a kind of wild animal that lives in Singapore for a year: a certificate now and a live page showing where it was recorded this month. Every dollar to ACRES. Prototype demo; this page takes no money.">
+<meta property="og:title" content="Adopt a wild neighbour (demo) · Built Environment Volunteer for ACRES">
+<meta property="og:description" content="Adopt a wild neighbour. Follow it all year. Every dollar to ACRES.">
+<meta property="og:url" content="https://stephenhuong89.github.io/built-environment-volunteer/adopt.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
+<meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1205x">
+<link rel="stylesheet" href="assets/square.css?v=1205x">
+<link rel="stylesheet" href="assets/shop.css?v=1205x">
+<link rel="stylesheet" href="assets/auction.css?v=1205x">
+<link rel="stylesheet" href="assets/adopt.css?v=1205x">
+<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ribbon"><b>CVC Engineers is an independent agent and advocate for this appeal.</b> It is not an official representative of ACRES. <a href="volunteer.html#who">What that means ›</a></div>
+
+<nav class="nav" id="nav" aria-label="Site">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512"><span class="bn"><b>Built Environment Volunteer</b><em>for ACRES</em></span><small>by CVC Engineers</small></a>
+  <ul id="menu">
+    <li><a href="index.html">Live map</a></li>
+    <li><a href="why.html">Why ACRES</a></li>
+    <li class="has-sub"><a class="spot" href="volunteer.html" aria-haspopup="true">Engineers &amp; contractors<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="volunteer.html">What your trade can do</a></li>
+        <li><a href="impact.html">Effective altruism</a></li>
+        <li><a href="heroes.html">Site heroes</a></li>
+        <li><a href="insights.html">What the data says</a></li>
+        <li><a href="election.html">Wild Neighbour of the Year (demo)</a></li>
+        <li><a href="company.html">For your director</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#report">Rescue, or not?</a></li>
+    <li><a href="give.html">Corporate programme</a></li>
+    <li class="has-sub"><a class="dd" href="shop.html" aria-haspopup="true" aria-current="page">Shop (demo)<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="sub">
+        <li><a href="shop.html">The shop</a></li>
+        <li><a href="kids.html">Kids' studio and gallery</a></li>
+        <li><a href="adopt.html" aria-current="page">Adopt a wild neighbour</a></li>
+        <li><a href="auction.html">Auction room</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="volunteer.html#join">Volunteer</a>
+  <i class="prog" id="prog"></i>
+</nav>
+
+<section class="shx au dark" id="top">
+  <div class="au-glow" aria-hidden="true"></div>
+  <div class="au-grid">
+    <div>
+      <span class="shx-tag"><i></i>Adopt · prototype demo</span>
+      <h1>Adopt a <span>wild neighbour.</span></h1>
+      <p class="shx-sub">Pick an animal that lives in Singapore and stand behind it for a year. You get a certificate today, and a live page that shows how often and where your animal was seen this month.</p>
+      <a class="btn gold" href="#pick">Choose your animal <span>↓</span></a>
+    </div>
+    <div class="au-close ad-how">
+      <span>What you get</span>
+      <ul><li>A certificate with your name on it</li><li>A live page for your animal, read from the record every day</li><li>Every dollar goes to ACRES</li></ul>
+    </div>
+  </div>
+  <p class="shx-foot">Prototype demo. You adopt a kind of animal, not one named individual: the animals stay wild and unowned. Stories of single rescued animals could only come from ACRES.</p>
+</section>
+
+<section class="shd" id="pick">
+  <div class="wrap">
+    <span class="eyebrow">Choose</span>
+    <h2>Sixteen neighbours. <span>Which one is yours?</span></h2>
+    <div class="ad-grid" id="adGrid"></div>
+    <div class="ad-panel" id="adPanel" hidden>
+      <div class="ad-pic" id="adPic"><span id="adBy"></span></div>
+      <div class="ad-tx">
+        <span class="eyebrow">Your animal this month</span>
+        <h2 id="adName"></h2><span class="ad-sci" id="adSci"></span>
+        <div class="ad-live" id="adLive"></div>
+        <div class="sh-amt" id="adAmt" role="group" aria-label="Amount a year"><button type="button" data-a="50" aria-pressed="true">$50 a year</button><button type="button" data-a="100" aria-pressed="false">$100</button><button type="button" data-a="250" aria-pressed="false">$250</button></div>
+        <label class="wn-name"><span>Adopter's name, for the certificate</span><input type="text" id="adWho" maxlength="40" autocomplete="off"></label>
+        <p class="sq-err" id="adErr" aria-live="polite"></p>
+        <button type="button" class="btn gold" id="adAdd">Adopt <span>›</span></button>
+        <p class="ad-own" id="adOwn"></p>
+      </div>
+    </div>
+    <p class="shd-note"><b>How this works, plainly.</b> The numbers are verified sightings of that kind of animal in Singapore, read from iNaturalist as you open the page; they show where people looked as much as where the animal lives. Adopting is a gift to ACRES and nothing more: it gives no rights over any animal. Amounts are examples. This is a prototype: it is not an ACRES programme, this page takes no money and keeps no list, and an adoption is remembered on your own device only. A real scheme would be run by ACRES, which could add stories of the animals it rescues.</p>
+  </div>
+</section>
+
+<button type="button" class="bk-pill" id="bkPill" hidden></button>
+<div class="bk" id="bk" hidden role="dialog" aria-modal="true" aria-label="Basket">
+  <aside class="bk-panel">
+    <header><b>Your basket</b><button type="button" id="bkClose" aria-label="Close">×</button></header>
+    <ul id="bkList"></ul>
+    <div class="bk-total"><span>Total, all to ACRES</span><b id="bkTotal">$0</b></div>
+    <div id="bkStep0"><button type="button" class="btn gold" id="bkGo">Check out <span>›</span></button><small>Giving.sg opens in a new tab. This page takes no money and cannot see your gift.</small></div>
+    <div id="bkStep1" hidden><p>Giving.sg is open in another tab. Give <b id="bkAmt">$0</b> to ACRES there, then come back.</p><button type="button" class="btn gold" id="bkDone">I have given. Unlock my files <span>›</span></button><button type="button" class="bk-link" id="bkBack">Change my basket</button></div>
+    <div id="bkStep2" hidden><p><b>Thank you.</b> Your files are unlocked above.</p><input type="hidden" id="bkName"><small>Nothing is sent anywhere. The certificate is your own declaration, not a receipt from ACRES.</small></div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h5>ACRES</h5><p>Animal Concerns Research and Education Society. Founded by Singaporeans in 2001. Registered charity and IPC, UEN T01SS0121K.</p><p>ACRES Wildlife Rescue Centre, 91 Jalan Lekar, Singapore 698917 · <a href="https://acres.org.sg" target="_blank" rel="noopener">acres.org.sg</a></p></div>
+      <div><h5>Found a wild animal in trouble?</h5><p>Wildlife rescue hotline <a href="tel:+6597837782">9783 7782</a>, 7am to 1am daily.</p><p>To donate: <a href="https://www.giving.sg/acres" target="_blank" rel="noopener">ACRES on Giving.sg</a> or <a href="https://acres.org.sg/donate/" target="_blank" rel="noopener">acres.org.sg/donate</a>. This page takes no money.</p></div>
+      <div><img class="flogo" src="assets/img/mark.png?v=1130zj" alt="" width="512" height="512" loading="lazy"><h5>About this page</h5><p>An appeal carried by CVC Engineers, a civil and structural engineering consultancy, as independent agent and advocate only. CVC is not an official representative of ACRES, collects no money and no personal data, and makes no commitments on ACRES' behalf. Programmes, volunteers, donations and all submitted details belong to ACRES.</p></div>
+    </div>
+    <p class="fine">Figures are from the ACRES CSR Deck 2026 (FYE 2023 to 2025), the ACRES Annual Report FY2024-25 and acres.org.sg. Comparisons marked “CVC estimate” are CVC Engineers' own and have not been measured by ACRES. All photographs of ACRES are ACRES' own, and sighting photos on the map are credited to their iNaturalist contributors. Pictures marked “Illustration” or “Drawn from the report” were computer-generated for this site; they show no real rescue and no real people. <span class="flinks"><a href="index.html">Live map</a> · <a href="radar.html">Clearing radar</a> · <a href="duty.html">Duty board for rescue teams</a> · <a href="spot.html">Spotter's guide</a></span></p>
+  </div>
+</footer>
+
+<a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
+
+<script src="assets/basket.js?v=1205x" defer></script>
+<script src="assets/adopt.js?v=1205x" defer></script>
+<script src="assets/season.js?v=1205x" defer></script>
+<script src="assets/site.js?v=1205x" defer></script>
+</body>
+</html>

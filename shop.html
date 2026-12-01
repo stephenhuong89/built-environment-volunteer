@@ -21,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=1205s">
-<link rel="stylesheet" href="assets/square.css?v=1205s">
-<link rel="stylesheet" href="assets/shop.css?v=1205s">
+<link rel="stylesheet" href="assets/site.css?v=1205x">
+<link rel="stylesheet" href="assets/square.css?v=1205x">
+<link rel="stylesheet" href="assets/shop.css?v=1205x">
 <script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
@@ -52,6 +52,8 @@
       <ul class="sub">
         <li><a href="shop.html" aria-current="page">The shop</a></li>
         <li><a href="kids.html">Kids' studio and gallery</a></li>
+        <li><a href="adopt.html">Adopt a wild neighbour</a></li>
+        <li><a href="auction.html">Auction room</a></li>
       </ul>
     </li>
   </ul>
@@ -95,6 +97,31 @@
   </div>
   <div class="wn-fly" id="wnFly" aria-hidden="true"></div>
   <p class="shx-foot">Prototype demo, not an ACRES shop. What you type is sent to Esri or OpenStreetMap to find the place, and the spot, rounded to about 100 m, to iNaturalist for its sightings; this site keeps nothing. Imagery © Esri, Maxar, Earthstar Geographics.</p>
+</section>
+
+<section class="shd alt" id="gifts">
+  <div class="wrap">
+    <span class="eyebrow"><span class="xmas-only">Christmas · </span>The gift guide</span>
+    <h2>Four gifts <span>that rescue animals.</span></h2>
+    <div class="gf">
+      <a class="gf-c" href="#top"><div class="gf-pic gf-poster"><span><b>Make room.</b><i></i><i></i><i></i><i></i><i></i><i></i></span></div><b>The wild neighbours of their street</b><p>Type their postal code, not yours. Their name goes across the top, and you get a card to send them.</p><em>from $25 <span>›</span></em></a>
+      <a class="gf-c" href="#gifts"><div class="gf-pic gf-square"><i style="--h:2"></i><i style="--h:5"></i><i style="--h:3"></i><i style="--h:7"></i><i style="--h:4"></i><i style="--h:6"></i><i style="--h:9"></i><i style="--h:4"></i><i style="--h:3"></i><i style="--h:5"></i><i style="--h:3"></i><i style="--h:6"></i><i style="--h:8"></i><i style="--h:5"></i><i style="--h:2"></i><i style="--h:4"></i><i style="--h:3"></i><i style="--h:5"></i><i style="--h:7"></i><i style="--h:6"></i></div><b>Their own square of Singapore</b><p>One square kilometre, with their name on it for a year and a guardian's certificate.</p><em>$100 a year <span>›</span></em></a>
+      <a class="gf-c" href="#pack"><div class="gf-pic gf-pack" id="gfPack"><span></span><span></span><span></span></div><b>Wild Singapore on their phone</b><p>Wallpapers and a poster of real photographs. You name the price.</p><em>from $5 <span>›</span></em></a>
+      <a class="gf-c" href="kids.html"><div class="gf-pic gf-kid"><span>Their drawing here</span></div><b>A child's own drawing, framed</b><p>A child draws a wild neighbour. Grandma buys the card or the print.</p><em>$5 or $20 <span>›</span></em></a>
+    </div>
+    <div class="gr">
+      <div class="gr-h"><b>Or give a piece of the rescue work.</b><span>Pick one, and you get a card to send. These four are examples: ACRES would set what each gift stands for.</span></div>
+      <div class="gr-who"><label class="wn-name"><span>To</span><input type="text" id="grTo" maxlength="28" autocomplete="off" placeholder="Their name"></label><label class="wn-name"><span>From</span><input type="text" id="grFrom" maxlength="28" autocomplete="off" placeholder="Your name"></label></div>
+      <div class="gr-list" id="grList">
+        <button type="button" data-a="15" data-t="Fuel for one rescue run"><em>Example</em><b>Fuel for one rescue run</b><span>$15</span></button>
+        <button type="button" data-a="30" data-t="A snake call-out"><em>Example</em><b>A snake call-out</b><span>$30</span></button>
+        <button type="button" data-a="50" data-t="A night on the rescue hotline"><em>Example</em><b>A night on the rescue hotline</b><span>$50</span></button>
+        <button type="button" data-a="100" data-t="A week of care for a rescued animal"><em>Example</em><b>A week of care for a rescued animal</b><span>$100</span></button>
+      </div>
+      <p class="sq-err" id="grErr" aria-live="polite"></p>
+    </div>
+    <p class="shd-note">Amounts are examples. Every gift is a donation to ACRES on its own Giving.sg page; this site takes no money.</p>
+  </div>
 </section>
 
 <section class="shd" id="hang">
@@ -154,16 +181,17 @@
 <section class="shd alt" id="room">
   <div class="wrap">
     <div class="shd-head">
-      <div><span class="eyebrow">The collection</span><h2><span id="shN">0</span> photographs. <span>Not one made by a computer.</span></h2></div>
+      <div><span class="eyebrow">The 30-day sale · one month, one collection</span><h2><span id="shN">0</span> photographs. <span>Not one made by a computer.</span></h2></div>
       <div class="sh-nav"><button type="button" id="shPrev" aria-label="Earlier photographs">‹</button><button type="button" id="shNext" aria-label="More photographs">›</button></div>
     </div>
+    <p class="sale-left">This month's collection closes in <b id="saleLeft">…</b>. Take a photograph home, put it on a shirt, or give one of the animals a name.</p>
     <div class="sh-filter" id="shFilter" role="group" aria-label="Show">
       <button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="Mam" aria-pressed="false">Mammals</button><button type="button" data-g="Ave" aria-pressed="false">Birds</button><button type="button" data-g="Rep" aria-pressed="false">Reptiles</button><button type="button" data-g="Amp" aria-pressed="false">Frogs</button>
     </div>
   </div>
   <div class="sh-strip" id="shGrid"></div>
   <div class="wrap">
-    <p class="shd-note"><b>How this works, plainly.</b> Every photograph was taken in Singapore by a named person, logged as a wild sighting, and had its species confirmed by other naturalists. The photographers released them under CC0 or CC BY, licences that allow this use with credit; that licence is their consent, and a photographer who changes it drops out the next morning. They are not connected with this appeal. <span id="shPool">0</span> photographs in Singapore qualify today. This is a prototype: it is not an ACRES shop, ACRES has not endorsed it, nothing is sold here and this page takes no money. Checkout opens ACRES' own page on Giving.sg, where a gift is a donation. T-shirts, mugs and totes are shown as previews only. The three rooms above are computer-generated backdrops, marked as illustrations; no computer-made picture of an animal is ever offered here. Catalogue refreshed <span id="shBuilt"></span>.</p>
+    <p class="shd-note"><b>How this works, plainly.</b> Every photograph was taken in Singapore by a named person, logged as a wild sighting, and had its species confirmed by other naturalists. The photographers released them under CC0 or CC BY, licences that allow this use with credit; that licence is their consent, and a photographer who changes it drops out the next morning. They are not connected with this appeal; in a real 30-day sale, Singapore photographers would each give one photograph by name. <span id="shPool">0</span> photographs in Singapore qualify today. This is a prototype: it is not an ACRES shop, ACRES has not endorsed it, nothing is sold here and this page takes no money. Checkout opens ACRES' own page on Giving.sg, where a gift is a donation. T-shirts, mugs and totes are shown as previews only. The three rooms above are computer-generated backdrops, marked as illustrations; no computer-made picture of an animal is ever offered here. Catalogue refreshed <span id="shBuilt"></span>.</p>
   </div>
 </section>
 
@@ -183,8 +211,9 @@
       <p class="sh-proof" id="shProof"></p>
       <p class="sh-meta" id="shMeta"></p>
       <div class="sh-step"><b>Take it home as</b>
-        <div class="sh-amt" id="shKind" role="group" aria-label="Product"><button type="button" data-k="file" aria-pressed="true">Photograph</button><button type="button" data-k="tee" aria-pressed="false">T-shirt</button><button type="button" data-k="mug" aria-pressed="false">Mug</button><button type="button" data-k="tote" aria-pressed="false">Tote</button></div>
+        <div class="sh-amt" id="shKind" role="group" aria-label="Product"><button type="button" data-k="file" aria-pressed="true">Photograph</button><button type="button" data-k="tee" aria-pressed="false">T-shirt</button><button type="button" data-k="mug" aria-pressed="false">Mug</button><button type="button" data-k="tote" aria-pressed="false">Tote</button><button type="button" data-k="name" aria-pressed="false">Name it</button></div>
         <div class="sh-amt" id="shAmt" role="group" aria-label="Amount"><button type="button" data-a="10">$10</button><button type="button" data-a="25">$25</button><button type="button" data-a="50">$50</button><button type="button" data-a="100">$100</button><button type="button" data-a="500">$500</button></div>
+        <label class="wn-name sh-nm" id="shNmBox" hidden><span>Its new name</span><input type="text" id="shNm" maxlength="24" autocomplete="off" placeholder="e.g. Uncle Lim"></label>
         <button type="button" class="btn go" id="shAdd">Add to basket <span>›</span></button>
         <small id="shKindNote">The full-size photograph, yours to print. Choose what to give.</small>
       </div>
@@ -217,13 +246,14 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/optout.js?v=1205s"></script>
-<script src="assets/slogans.js?v=1205s"></script>
-<script src="assets/basket.js?v=1205s" defer></script>
-<script src="assets/poster.js?v=1205s" defer></script>
-<script src="assets/pack.js?v=1205s" defer></script>
-<script src="assets/shop.js?v=1205s" defer></script>
-<script src="assets/season.js?v=1205s" defer></script>
-<script src="assets/site.js?v=1205s" defer></script>
+<script src="assets/optout.js?v=1205x"></script>
+<script src="assets/slogans.js?v=1205x"></script>
+<script src="assets/basket.js?v=1205x" defer></script>
+<script src="assets/poster.js?v=1205x" defer></script>
+<script src="assets/gifts.js?v=1205x" defer></script>
+<script src="assets/pack.js?v=1205x" defer></script>
+<script src="assets/shop.js?v=1205x" defer></script>
+<script src="assets/season.js?v=1205x" defer></script>
+<script src="assets/site.js?v=1205x" defer></script>
 </body>
 </html>

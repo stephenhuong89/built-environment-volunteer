@@ -40,15 +40,17 @@
   var KIND = { file: ['Photograph', 0, 'The full-size photograph, yours to print. Choose what to give.'],
     tee: ['T-shirt', 39, 'Preview. Printed to order by a print partner once ACRES opens its own shop; example price.'],
     mug: ['Mug', 25, 'Preview. Printed to order by a print partner once ACRES opens its own shop; example price.'],
-    tote: ['Tote bag', 29, 'Preview. Printed to order by a print partner once ACRES opens its own shop; example price.'] }, kind = 'file';
+    tote: ['Tote bag', 29, 'Preview. Printed to order by a print partner once ACRES opens its own shop; example price.'],
+    name: ['Name', 15, 'Give this very animal a name and get a naming certificate. The name is kept on your own device; no register exists, and the animal stays wild.'] }, kind = 'file';
   function price() { return KIND[kind][1] || amt; }
-  function setKind(k) { kind = k; $('#shView').setAttribute('data-k', k); $('#shAmt').hidden = k !== 'file'; $('#shKindNote').textContent = KIND[k][2];
+  function setKind(k) { kind = k; $('#shView').setAttribute('data-k', k); $('#shAmt').hidden = k !== 'file'; $('#shNmBox').hidden = k !== 'name'; $('#shKindNote').textContent = KIND[k][2];
     Array.prototype.forEach.call(document.querySelectorAll('#shKind button'), function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
     $('#shAdd').innerHTML = 'Add to basket · $' + fmt(price()) + ' <span>›</span>'; }
   function pick(a) { amt = a; Array.prototype.forEach.call(document.querySelectorAll('#shAmt button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.a === a); });
     $('#shAdd').innerHTML = 'Add to basket · $' + fmt(price()) + ' <span>›</span>'; }
-  function basket(x, k, a) { window.BEV_BASKET.add({ id: k + '-' + x.id, title: x.name + (k === 'file' ? '' : ' · ' + KIND[k][0]), sub: (k === 'file' ? 'Full-size photograph' : KIND[k][0] + ' artwork (preview)') + ' · photo ' + x.by + ', ' + LIC[x.lic], amount: a, thumb: x.img,
-    get: function () { window.open(x.orig, '_blank', 'noopener'); }, cert: function (name) { certificate(x, name, a); } }); }
+  function basket(x, k, a, nm) { var named = k === 'name';
+    window.BEV_BASKET.add({ id: k + '-' + x.id, title: x.name + (k === 'file' ? '' : named ? ' · named “' + nm + '”' : ' · ' + KIND[k][0]), sub: (k === 'file' ? 'Full-size photograph' : named ? 'Naming certificate' : KIND[k][0] + ' artwork (preview)') + ' · photo ' + x.by + ', ' + LIC[x.lic], amount: a, thumb: x.img,
+      get: function () { if (named) certificate(x, '', a, nm); else window.open(x.orig, '_blank', 'noopener'); }, cert: function (name) { certificate(x, name, a, nm); }, certLabel: named ? 'With my name' : 'Certificate' }); }
 
   /* the drop: one photograph on a T-shirt, with a clock running to the end of the month (Singapore time) */
   function drop() {
@@ -56,19 +58,22 @@
     $('#dropArt').style.backgroundImage = 'url(' + x.large + ')'; $('#dropName').textContent = 'The ' + x.name; if ($('#dropLbl')) $('#dropLbl').textContent = x.name;
     var now = new Date(), sg = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000), end = new Date(sg.getFullYear(), sg.getMonth() + 1, 1).getTime() - (sg.getTime() - now.getTime()), cells = document.querySelectorAll('#dropClock b');
     function tick() { var s = Math.max(0, Math.floor((end - Date.now()) / 1000)), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
-      for (var i = 0; i < 4; i++) cells[i].textContent = (v[i] < 10 ? '0' : '') + v[i]; }
+      for (var i = 0; i < 4; i++) cells[i].textContent = (v[i] < 10 ? '0' : '') + v[i];
+      if ($('#saleLeft')) $('#saleLeft').textContent = v[0] + (v[0] === 1 ? ' day ' : ' days ') + v[1] + (v[1] === 1 ? ' hour' : ' hours'); }
     tick(); setInterval(tick, 1000);
     $('#dropJoin').addEventListener('click', function () { basket(x, 'tee', 39); });
   }
 
   /* the certificate: the photograph full-size with a small band of words; drawn here, nothing is uploaded */
-  function certificate(x, name, a) {
+  function certificate(x, name, a, nm) {
     name = name || 'A friend of wildlife';
     var c = document.createElement('canvas'), W = 1600, H = 1000, g = c.getContext('2d'), F = 'Inter, "Segoe UI", system-ui, sans-serif'; c.width = W; c.height = H;
     function text() {
       var gr = g.createLinearGradient(0, H - 300, 0, H); gr.addColorStop(0, 'rgba(8,13,10,0)'); gr.addColorStop(.45, 'rgba(8,13,10,.72)'); gr.addColorStop(1, 'rgba(8,13,10,.94)'); g.fillStyle = gr; g.fillRect(0, H - 300, W, 300);
-      g.fillStyle = '#ffcf6b'; g.font = '700 17px ' + F; g.fillText('BUILT ENVIRONMENT VOLUNTEER · FOR ACRES · PROTOTYPE DEMO', 56, H - 142);
-      g.fillStyle = '#ffffff'; var size = 34, line = name + ' gave $' + fmt(a) + ' to ACRES for the ' + x.name + '.'; g.font = '600 ' + size + 'px ' + F;
+      if (nm) { var g2 = g.createLinearGradient(0, H - 460, 0, H - 280); g2.addColorStop(0, 'rgba(8,13,10,0)'); g2.addColorStop(1, 'rgba(8,13,10,.5)'); g.fillStyle = g2; g.fillRect(0, H - 460, W, 180);
+        g.fillStyle = '#ffffff'; var ns = 110; g.font = '800 ' + ns + 'px ' + F; while (g.measureText('“' + nm + '”').width > W - 112 && ns > 40) { ns -= 4; g.font = '800 ' + ns + 'px ' + F; } g.fillText('“' + nm + '”', 52, H - 190); }
+      g.fillStyle = '#ffcf6b'; g.font = '700 17px ' + F; g.fillText((nm ? 'NAMING CERTIFICATE · ' : '') + 'BUILT ENVIRONMENT VOLUNTEER · FOR ACRES · PROTOTYPE DEMO', 56, H - 142);
+      g.fillStyle = '#ffffff'; var size = 34, line = nm ? name + ' named this ' + x.name + ' and gave $' + fmt(a) + ' to ACRES.' : name + ' gave $' + fmt(a) + ' to ACRES for the ' + x.name + '.'; g.font = '600 ' + size + 'px ' + F;
       while (g.measureText(line).width > W - 112 && size > 22) { size -= 2; g.font = '600 ' + size + 'px ' + F; }
       g.fillText(line, 56, H - 96);
       g.fillStyle = 'rgba(255,255,255,.8)'; g.font = '500 17px ' + F; g.fillText(proof(x) + ' · record ' + x.id + ' on iNaturalist', 56, H - 62);
@@ -87,7 +92,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#shModal').hidden) close(); });
   $('#shAmt').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(+b.dataset.a); });
   $('#shKind').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setKind(b.dataset.k); });
-  $('#shAdd').addEventListener('click', function () { var x = cur, k = kind, a = price(); close(); basket(x, k, a); });
+  $('#shAdd').addEventListener('click', function () { var x = cur, k = kind, a = price(), nm = ($('#shNm').value || '').trim();
+    if (k === 'name' && !nm) { $('#shKindNote').textContent = 'Type a name for it first.'; $('#shNm').focus(); return; } close(); basket(x, k, a, nm); });
   $('#shFilter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; group = b.dataset.g; Array.prototype.forEach.call(this.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); });
 
   fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) { D = d; $('#shN').textContent = fmt(d.items.length); $('#shPool').textContent = fmt(d.pool); $('#shBuilt').textContent = d.built; draw(); drop();

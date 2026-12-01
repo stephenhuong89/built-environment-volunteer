@@ -1,0 +1,29 @@
+/* Adopt a wild neighbour (adopt.html). Loaded after the shop, square and auction styles. */
+.ad-how ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.ad-how li{font-size:17px;line-height:1.35;color:rgba(255,255,255,.88);padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:28px}
+.ad-c{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#17211b;transition:transform .3s var(--ease),box-shadow .3s}
+.ad-c:hover{transform:translateY(-5px)}
+.ad-c[aria-pressed=true]{box-shadow:0 0 0 3px #ffcf6b}
+.ad-c:focus-visible{outline:3px solid #ffcf6b;outline-offset:3px}
+.ad-c span{position:absolute;inset:0;background-size:cover;background-position:50% 40%;transition:transform .8s var(--ease)}
+.ad-c:hover span{transform:scale(1.08)}
+.ad-c b{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 13px;font-size:17px;font-weight:650;letter-spacing:-.02em;line-height:1.15;color:#fff;background:linear-gradient(0deg,rgba(5,9,10,.92),rgba(5,9,10,0))}
+.ad-c i{position:absolute;left:10px;top:10px;font-style:normal;font-size:11.5px;font-weight:700;background:#e2574c;color:#fff;padding:5px 9px;border-radius:99px}
+.ad-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,60px);align-items:center;margin-top:clamp(30px,4vw,56px);background:rgba(255,255,255,.04);border-radius:36px;padding:clamp(14px,2vw,26px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ad-panel[hidden]{display:none}
+.ad-pic{position:relative;aspect-ratio:4/3;border-radius:26px;background:#0f1512 center/cover no-repeat;overflow:hidden}
+.ad-pic span{position:absolute;left:12px;bottom:10px;font-size:11.5px;color:rgba(255,255,255,.8);background:rgba(5,9,10,.55);padding:4px 9px;border-radius:99px}
+.ad-tx{display:grid;gap:12px;align-content:center;justify-items:start;padding:6px 6px 6px 0}
+.ad-tx h2{font-size:clamp(30px,3.6vw,54px)}
+.ad-sci{font-style:italic;color:rgba(255,255,255,.6);margin-top:-8px}
+.ad-live{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px}
+.ad-live div{background:rgba(255,255,255,.07);border-radius:18px;padding:14px 16px}
+.ad-live b{display:block;font-size:clamp(36px,4vw,56px);font-weight:650;letter-spacing:-.045em;line-height:1;color:#ffcf6b;font-variant-numeric:tabular-nums}
+.ad-live span{font-size:13px;line-height:1.3;color:rgba(255,255,255,.72)}
+.ad-live p{grid-column:1/-1;font-size:15.5px;color:rgba(255,255,255,.86)}
+.ad-live .ad-wait{color:rgba(255,255,255,.6)}
+.ad-tx .sh-amt{background:rgba(255,255,255,.1)}.ad-tx .sh-amt button{color:rgba(255,255,255,.82)}.ad-tx .sh-amt button[aria-pressed=true]{background:#fff;color:#0d1711}
+.ad-tx .btn{font-family:var(--font);font-size:17px;padding:15px 26px}
+.ad-own{font-size:14.5px;font-weight:600;color:#ff9c93}.ad-own:empty{display:none}
+@media (max-width:1000px){.ad-panel{grid-template-columns:1fr}}

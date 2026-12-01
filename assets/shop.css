@@ -95,6 +95,40 @@ body:has(.shx){background:#070b09}
 .drop-line{margin-top:10px;font-size:16px;color:rgba(255,255,255,.82)}.drop-line b{color:#fff}
 .drop .btn{margin-top:20px}.drop .wk{display:block;margin-top:16px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.55);max-width:44em}
 
+/* the gift guide */
+.xmas-only{display:none}.xmas .xmas-only{display:inline}
+.gf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.gf-c{display:grid;gap:8px;align-content:start;text-decoration:none;color:#fff;background:rgba(255,255,255,.05);border-radius:28px;padding:12px 12px 20px;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.gf-c:hover{transform:translateY(-6px);background:rgba(255,255,255,.1);box-shadow:0 30px 50px -30px #000,0 0 0 2px rgba(255,207,107,.5)}
+.gf-c>b{font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.15;padding:6px 8px 0}
+.gf-c>p{font-size:14.5px;line-height:1.42;color:rgba(255,255,255,.72);padding:0 8px}
+.gf-c>em{font-style:normal;font-weight:650;font-size:16px;color:#ffcf6b;padding:2px 8px 0}
+.gf-pic{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#17211b center/cover no-repeat}
+.gf-poster{background-image:url(img/scene-home.jpg)}
+.gf-poster span{position:absolute;left:50%;top:8%;height:50%;aspect-ratio:2480/3508;transform:translateX(-50%);background:#f4f1e8;border:3px solid #1b1b1b;box-shadow:0 10px 14px -8px rgba(60,40,20,.6);display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:22% 8% 8%;box-sizing:border-box;align-content:start}
+.gf-poster span b{position:absolute;left:8%;top:6%;font-size:7px;font-weight:800;color:#0d1711;letter-spacing:-.02em}
+.gf-poster span i{aspect-ratio:1;background:#7fa58a}.gf-poster span i:nth-of-type(2n){background:#b9a26c}.gf-poster span i:nth-of-type(3n){background:#5c7f6a}
+.gf-square{display:grid;grid-template-columns:repeat(5,1fr);gap:5%;padding:12% 14% 10%;box-sizing:border-box;align-items:end;background:radial-gradient(90% 90% at 50% 100%,#17382a,#0b100d);transform-style:preserve-3d}
+.gf-square i{display:block;height:calc(var(--h)*7% + 16%);min-height:8px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#ffcf6b,#5fa04e 40%,#1d6540)}
+.gf-square i:nth-child(9){background:#fff;box-shadow:0 0 22px #ffcf6b}
+.gf-pack{background:radial-gradient(90% 90% at 50% 0%,#2b3a32,#0b100d)}
+.gf-pack span{position:absolute;top:12%;left:50%;width:27%;aspect-ratio:9/19;border-radius:12%/6%;background:#17211b center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.2),0 14px 20px -8px #000}
+.gf-pack span:nth-child(1){transform:translateX(-50%) rotate(-14deg) translateX(-70%)}.gf-pack span:nth-child(2){transform:translateX(-50%);z-index:1}.gf-pack span:nth-child(3){transform:translateX(-50%) rotate(14deg) translateX(70%)}
+.gf-kid{background:#e9dfc8;display:grid;place-items:center}
+.gf-kid span{width:62%;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:650;color:#8a7a5c;background:#fff;border:7px solid #7a5a3a;box-shadow:inset 0 0 0 5px #fbfaf6,0 12px 16px -10px rgba(60,45,20,.6);transform:rotate(-3deg)}
+
+.gr{margin-top:22px;border-radius:28px;padding:22px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;gap:14px}
+.gr-h b{display:block;font-size:24px;font-weight:650;letter-spacing:-.03em}.gr-h span{display:block;margin-top:4px;font-size:15px;color:rgba(255,255,255,.72);max-width:50em}
+.gr-who{display:flex;gap:10px;flex-wrap:wrap}.gr-who .wn-name{max-width:260px}
+.gr-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gr-list button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;align-content:space-between;min-height:132px;padding:16px;border-radius:20px;background:rgba(255,255,255,.07);transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.gr-list button:hover{transform:translateY(-4px);background:rgba(255,207,107,.14);box-shadow:inset 0 0 0 1px rgba(255,207,107,.5)}
+.gr-list button:focus-visible{outline:2px solid #ffcf6b;outline-offset:2px}
+.gr-list em{font-style:normal;justify-self:start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#17120a;background:#ffcf6b;padding:4px 9px;border-radius:99px}
+.gr-list b{font-size:19px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.gr-list span{font-size:26px;font-weight:650;letter-spacing:-.03em;color:#ffcf6b}
+.sale-left{margin-top:14px;font-size:17px;color:rgba(255,255,255,.82);max-width:44em}.sale-left b{color:#ffcf6b;font-variant-numeric:tabular-nums}
+
 /* the pack: pay what you want */
 .pkx{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,80px);align-items:center}
 .pk-amt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:24px}
@@ -158,7 +192,9 @@ body:has(.shx){background:#070b09}
 .sh-view .sh-pic{position:absolute;inset:0;min-height:0}
 .mk{position:absolute;inset:0;display:none;overflow:hidden;container-type:size;background:#141c18}
 .sh-view[data-k=tee] .mk-tee,.sh-view[data-k=mug] .mk-mug,.sh-view[data-k=tote] .mk-tote{display:block}
-.sh-view:not([data-k=file]) .sh-pic{display:none}
+.sh-view:not([data-k=file]):not([data-k=name]) .sh-pic{display:none}
+.sh-view[data-k=name] .mk-tag{display:none}
+.sh-nm[hidden]{display:none}.sh-modal .sh-nm{max-width:340px}
 /* the backdrop always covers its box and keeps its 4:3 shape, so the print stays in register with the product */
 .mk-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,133.9cqh);height:max(100cqh,74.7cqw);background:#141c18 center/cover no-repeat;container-type:size;animation:mkIn .9s var(--ease)}
 @keyframes mkIn{from{transform:translate(-50%,-50%) scale(1.06);opacity:.4}}
@@ -217,6 +253,7 @@ body.bk-open{overflow:hidden}
   .sh-modal .sh-tag{align-self:flex-start}
   .drop{grid-template-columns:1fr}.drop-pic{aspect-ratio:4/3}
   .pkx{grid-template-columns:1fr}.pk-show{max-width:380px}
+  .gf,.gr-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shx-stage{position:static;min-height:0}
   .sh-view{aspect-ratio:4/3;min-height:0}
   .shx-foot{position:static;padding:0 18px 22px}
