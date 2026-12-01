@@ -47,7 +47,7 @@
       g.fillStyle = '#cfe89a'; g.font = '700 40px ' + F; y = wrap(g, x.name, 640, y + 12, 510, 46);
       g.fillStyle = 'rgba(255,255,255,.72)'; g.font = '500 19px ' + F; y = wrap(g, proof(x) + '. Record ' + x.id + ' on iNaturalist.', 640, y + 14, 510, 27);
       wrap(g, 'Photograph by ' + x.by + ', ' + LIC[x.lic] + '.', 640, y + 4, 510, 27);
-      g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '500 15px ' + F; wrap(g, 'Self-declared: the giver made this certificate. Gifts go straight to ACRES on Giving.sg. ' + new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' }), 640, 566, 510, 21);
+      g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '500 15px ' + F; wrap(g, 'Prototype demo. Self-declared: the giver made this certificate. Gifts go straight to ACRES on Giving.sg. ' + new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' }), 640, 566, 510, 21);
       var out = $('#shCertOut'), url;
       try { url = c.toDataURL('image/png'); } catch (e) { url = ''; }
       if (url) { $('#shCertImg').src = url; $('#shCertDl').href = url; $('#shCertDl').setAttribute('download', 'acres-' + x.id + '-certificate.png'); out.hidden = false; }

@@ -1529,3 +1529,8 @@ body.sh-open{overflow:hidden}
 @media (max-width:1100px){.sh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.sh-grid{grid-template-columns:1fr 1fr}.sh-how{grid-template-columns:1fr}.sh-sheet{grid-template-columns:1fr;overflow-y:auto}.sh-pic{min-height:0;aspect-ratio:4/3}.sh-tx{max-height:none;overflow:visible}.sh-modal{padding:8px}.sh-sheet{max-height:calc(100svh - 16px);border-radius:22px}}
 @media (max-width:420px){.shc b{font-size:16px}.shc .by,.shc .ok{font-size:12.5px}}
+
+/* the print room is marked as a prototype demo */
+.sh-demo{background:#f6ecd9;color:#5c3d0a;border-radius:var(--r);padding:14px 20px;font-size:15.5px;line-height:1.45;margin:0 0 22px;box-shadow:inset 0 0 0 1.5px #e3c98d}
+.sh-demo b{color:#3d2805;font-weight:700}
+.sh-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#f6ecd9;color:#7a5410;padding:4px 10px;border-radius:99px;margin-bottom:10px}
