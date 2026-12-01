@@ -24,6 +24,14 @@
   /* score: knowing and caring, never catching */
   var score = 0, pending = null; try { score = +localStorage.getItem('bevScore') || 0; } catch (e) {}
   function points(n) { score += n; try { localStorage.setItem('bevScore', score); } catch (e) {} $('#gmPts').textContent = score.toLocaleString('en-SG'); $('#gmLv').textContent = 1 + Math.floor(Math.sqrt(score / 150)); }
+  /* powers: what that kind of animal does for the neighbourhood. Broad, well-established roles by family; an animal
+     that fits none keeps the plain truth that it is part of the food web. */
+  var POWER = { hunt: ['Hunter', 'Keeps other animals in balance by hunting them.'], pest: ['Pest controller', 'Eats the insects and rats that would otherwise overrun us.'], seed: ['Seed spreader', 'Eats fruit and plants new trees wherever it goes.'],
+    pollen: ['Pollinator', 'Carries pollen from flower to flower as it feeds.'], clean: ['Cleaner', 'Eats what has died, so nothing is left to rot.'], fish: ['Fisher', 'Hunts fish and shows that the water is alive.'], web: ['Neighbour', 'Eats something and feeds something. That is the food web.'] };
+  var RULES = [[/sunbird|spiderhunter|flowerpecker/i, 'pollen'], [/hornbill|bulbul|barbet|koel|green pigeon|fruit dove|starling|civet|squirrel|macaque|fruit bat|flying fox|oriole/i, 'seed'],
+    [/kingfisher|heron|egret|bittern|tern|cormorant|darter|otter|osprey|fish eagle|fish owl/i, 'fish'], [/eagle|hawk|kite|falcon|owl|crocodile|shikra|goshawk|baza|buzzard/i, 'hunt'],
+    [/crow|monitor|vulture|myna|adjutant/i, 'clean'], [/snake|python|cobra|viper|racer|krait|gecko|lizard|skink|agamid|frog|toad|swift|swallow|flycatcher|bee-eater|drongo|nightjar|woodpecker|tailorbird|fantail|shrew|bat|pangolin|warbler|shrike/i, 'pest']];
+  function power(name) { for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(name)) return RULES[i][1]; return 'web'; }
   var QUIZ = {
     Ave: [['A young bird is on the ground, feathered and hopping. What is usually best?', 'Leave it and watch from a distance', 'Take it home and feed it', 'Put it in the nearest tree'], ['A bird flies into your flat. What helps most?', 'Open the windows, dim the room, step back', 'Chase it with a towel', 'Shut every window']],
     Mam: [['A wild monkey or otter comes close. What do you do?', 'Stay calm, keep your distance, never feed it', 'Offer it a snack', 'Run at it to scare it'], ['Why should wild mammals never be fed?', 'They lose their fear and stop finding their own food', 'They do not like our food', 'It is fine in small amounts']],
@@ -36,9 +44,9 @@
     box.onclick = function (e) { var b = e.target.closest('button'); if (!b || box.dataset.done) return; box.dataset.done = '1'; var o = opts[+b.dataset.i];
       Array.prototype.forEach.call(box.querySelectorAll('button'), function (x, i) { x.className = opts[i].ok ? 'ok' : x === b ? 'no' : ''; x.disabled = true; });
       points(o.ok ? 50 : 10); box.insertAdjacentHTML('beforeend', '<em>' + (o.ok ? 'Right. +50' : 'Now you know. +10') + '</em>'); pending.stage = 2; $('#gmKeep').hidden = false; $('#gmKeep').textContent = 'Let it go'; bonus(); }; }
-  /* a full neighbourhood: at least one bird, one mammal and one reptile or frog from this place */
-  function bonus() { var has = {}; traces.forEach(function (t) { if (album[t.id]) has[t.g] = 1; }); var key = 'bevSet' + traces.map(function (t) { return t.id; }).slice(0, 3).join('');
-    try { if (has.Ave && has.Mam && (has.Rep || has.Amp) && !localStorage.getItem(key)) { localStorage.setItem(key, '1'); points(200); setTimeout(function () { say('A full neighbourhood: bird, mammal and reptile. +200'); }, 500); } } catch (e) {} }
+  /* a working neighbourhood: four different powers found in one place. Cards never fight; they score together */
+  function bonus() { var has = {}, n = 0; traces.forEach(function (t) { if (album[t.id] && t.p !== 'web' && !has[t.p]) { has[t.p] = 1; n++; } }); var key = 'bevSet' + traces.map(function (t) { return t.id; }).slice(0, 3).join('');
+    try { if (n >= 4 && !localStorage.getItem(key)) { localStorage.setItem(key, '1'); points(200); setTimeout(function () { say('A working neighbourhood: four different powers in one place. +200'); }, 500); } } catch (e) {} }
 
   function initMap(c) {
     var IMG = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -58,7 +66,7 @@
       (d.results || []).forEach(function (o) { var t = o.taxon || {}, p = (o.photos || [])[0], u = o.user || {}, l = (o.location || '').split(',');
         if (!p || !LIC[p.license_code] || l.length !== 2 || OPTOUT.indexOf(u.login) >= 0 || /domestic|feral/i.test(t.preferred_common_name || '') || (t.rank_level || 99) > 10) return;
         n[t.id] = (n[t.id] || 0) + 1;
-        if (!by[t.id]) by[t.id] = { id: t.id, name: t.preferred_common_name || t.name, g: (t.iconic_taxon_name || '').slice(0, 3), oc: t.observations_count || 0, threat: /^(vu|en|cr)$|vulnerable|endangered/i.test(((t.conservation_status || {}).status || '') + '|' + ((t.conservation_status || {}).status_name || '')), ll: [+l[1], +l[0]], date: o.observed_on, by: u.name || u.login, lic: p.license_code, url: p.url.replace('square', 'medium'), obs: o.id }; });
+        if (!by[t.id]) by[t.id] = { id: t.id, name: t.preferred_common_name || t.name, g: (t.iconic_taxon_name || '').slice(0, 3), oc: t.observations_count || 0, p: power(t.preferred_common_name || t.name || ''), threat: /^(vu|en|cr)$|vulnerable|endangered/i.test(((t.conservation_status || {}).status || '') + '|' + ((t.conservation_status || {}).status_name || '')), ll: [+l[1], +l[0]], date: o.observed_on, by: u.name || u.login, lic: p.license_code, url: p.url.replace('square', 'medium'), obs: o.id }; });
       var list = Object.keys(by).map(function (k) { by[k].n = n[k]; return by[k]; }).sort(function (a, b) { return a.n - b.n; });
       /* rarity: a threatened status, or how seldom that kind of animal is recorded anywhere */
       list.forEach(function (t) { t.r = t.threat || t.oc < 4000 ? 3 : t.oc < 15000 ? 2 : t.oc < 60000 ? 1 : 0; });
@@ -119,18 +127,18 @@
   function show(t, fresh) { if (fresh && !RM && !/[?&]nolens/.test(location.search)) lens(t, function (g) { card(t, true, g); }); else card(t, fresh, fresh ? 1 : (album[t.id] || {}).g); }
   function card(t, fresh, grade) { busy = true; var c = $('#gmCard'); grade = grade == null ? 1 : grade;
     c.className = 'gm-card r' + t.r + (fresh ? '' : ' open'); $('#gmPhoto').style.backgroundImage = 'url(' + t.url.replace('medium', 'large') + ')';
-    $('#gmRare').textContent = RARE[t.r][1]; $('#gmName').textContent = t.name; $('#gmGrade').textContent = GRADE[grade] + ' · left wild'; $('#gmSeen').textContent = 'Seen here on ' + when(t.date) + ' · ' + t.n + (t.n === 1 ? ' record' : ' records') + ' nearby';
+    $('#gmRare').textContent = RARE[t.r][1]; $('#gmName').textContent = t.name; $('#gmGrade').textContent = GRADE[grade] + ' · left wild'; $('#gmPow').innerHTML = '<b>' + POWER[t.p][0] + '</b>' + POWER[t.p][1]; $('#gmPow').className = 'gm-pow p-' + t.p; $('#gmSeen').textContent = 'Seen here on ' + when(t.date) + ' · ' + t.n + (t.n === 1 ? ' record' : ' records') + ' nearby';
     $('#gmTip').textContent = TIP[t.g] || 'Watch from a distance. If it is hurt or trapped, do not touch it.'; $('#gmBy').innerHTML = 'Photo: ' + esc(t.by) + ', ' + LIC[t.lic] + ' · <a href="https://www.inaturalist.org/observations/' + t.obs + '" target="_blank" rel="noopener">the record</a>';
     $('#gmKeep').textContent = fresh ? 'Know it? +50' : 'Close'; $('#gmReveal').hidden = false; $('#gmTip').hidden = false; $('#gmQuiz').hidden = true; delete $('#gmQuiz').dataset.done; pending = fresh ? { t: t, stage: 0 } : null;
     if (fresh) points([10, 20, 30][grade] + t.r * 20);
-    if (fresh) { setTimeout(function () { c.classList.add('open'); burst(t.r); }, 650); album[t.id] = { name: t.name, url: t.url, r: t.r, g: grade, by: t.by, lic: t.lic }; keep(); var m = marks[t.id]; if (m) { var e = m.getElement(); e.classList.add('got'); e.style.backgroundImage = 'url(' + t.url + ')'; } } }
+    if (fresh) { setTimeout(function () { c.classList.add('open'); burst(t.r); }, 650); album[t.id] = { name: t.name, url: t.url, r: t.r, g: grade, p: t.p, by: t.by, lic: t.lic }; keep(); var m = marks[t.id]; if (m) { var e = m.getElement(); e.classList.add('got'); e.style.backgroundImage = 'url(' + t.url + ')'; } } }
   function burst(r) { var b = $('#gmBurst'), n = 14 + r * 10, h = ''; for (var i = 0; i < n; i++) { var a = Math.random() * 360, d = 90 + Math.random() * 190; h += '<i style="--a:' + a + 'deg;--d:' + d + 'px;--t:' + (0.6 + Math.random() * 0.7) + 's"></i>'; } b.className = 'gm-burst r' + r; b.innerHTML = h; setTimeout(function () { b.innerHTML = ''; }, 1500); }
   $('#gmKeep').addEventListener('click', function () { if (pending && pending.stage === 0) { pending.stage = 1; ask(pending.t); return; }
     pending = null; $('#gmReveal').hidden = true; busy = false; hud(); setTimeout(check, 400); });
   points(0);
 
   /* ── the album ── */
-  $('#gmAlbumBtn').addEventListener('click', function () { var ids = Object.keys(album), h = ids.map(function (k) { var a = album[k]; return '<figure class="r' + a.r + '"><span style="background-image:url(' + esc(a.url) + ')"></span><figcaption><b>' + esc(a.name) + '</b><em>' + RARE[a.r][1] + ' · ' + GRADE[a.g == null ? 1 : a.g].toLowerCase() + '</em></figcaption></figure>'; }).join('');
+  $('#gmAlbumBtn').addEventListener('click', function () { var ids = Object.keys(album), h = ids.map(function (k) { var a = album[k]; return '<figure class="r' + a.r + '"><span style="background-image:url(' + esc(a.url) + ')"></span><figcaption><b>' + esc(a.name) + '</b><em>' + RARE[a.r][1] + ' · ' + POWER[a.p || 'web'][0] + '</em></figcaption></figure>'; }).join('');
     traces.forEach(function (t) { if (!album[t.id]) h += '<figure class="no"><span>?</span><figcaption><b>Hidden nearby</b><em>' + RARE[t.r][1] + '</em></figcaption></figure>'; });
     $('#gmAlbumGrid').innerHTML = h || '<p>No cards yet. Start walking.</p>'; $('#gmAlbum').hidden = false; });
   $('#gmAlbumClose').addEventListener('click', function () { $('#gmAlbum').hidden = true; });
@@ -149,9 +157,12 @@
   /* the demo walk: the dot strolls to the nearest hidden card, as feet would */
   $('#gmWalk').addEventListener('click', function () { var b = nearest(); if (!b || busy) return; var from = me.slice(), to = b.t.ll, far = b.d, t0 = performance.now(), ms = Math.min(4200, 1200 + far * 9), stop = Math.max(0, 1 - (REACH - 15) / far);
     (function step(t) { var k = Math.min(1, (t - t0) / ms), e = k * k * (3 - 2 * k) * stop; place([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]); if (k < 1 && !busy) requestAnimationFrame(step); })(t0); });
-  if (/[?&]demo/.test(location.search)) setTimeout(function () { $('#gmDemo').click(); }, 600);
+  if (/[?&]demo/.test(location.search)) setTimeout(function () { $('#gm').scrollIntoView(); $('#gmDemo').click(); }, 600);
+  /* the teaser quotes the real size of the world: every square counted for Own your square */
+  fetch('assets/data/squares.json').then(function (r) { return r.json(); }).then(function (d) { var n = 0; d.cells.forEach(function (x) { n += x[3]; }); if ($('#tzSq')) { $('#tzSq').textContent = d.cells.length.toLocaleString('en-SG'); $('#tzSeen').textContent = n.toLocaleString('en-SG'); } }).catch(function () {});
   /* the mock-up screens lower down borrow real photographs from the shop's catalogue */
   fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
-    Array.prototype.forEach.call(document.querySelectorAll('#phStrip [data-p]'), function (e) { var x = d.items[+e.dataset.p % d.items.length]; if (x) { e.style.backgroundImage = 'url(' + x.large + ')'; e.title = x.name + ' · photo ' + x.by; } });
-    var pins = document.querySelectorAll('#phStrip .ph-pin, #phStrip .ph-tray i'); Array.prototype.forEach.call(pins, function (e, i) { var x = d.items[(i + 8) % d.items.length]; if (x) e.style.backgroundImage = 'url(' + x.img + ')'; }); }).catch(function () {});
+    Array.prototype.forEach.call(document.querySelectorAll('#phStrip [data-p], .tz-c [data-p], .tz-screen [data-p], .tz-phones [data-p]'), function (e) { var x = d.items[+e.dataset.p % d.items.length]; if (x) { e.style.backgroundImage = 'url(' + x.large + ')'; e.title = x.name + ' · photo ' + x.by; } });
+    var nm = document.querySelector('.tz-phones [data-n]'), it = d.items[1 % d.items.length]; if (nm && it) nm.textContent = it.name;
+    var pins = document.querySelectorAll('#phStrip .ph-pin, #phStrip .ph-tray i, .tz-phones .ph-pin, .tz-phones .ph-near i'); Array.prototype.forEach.call(pins, function (e, i) { var x = d.items[(i + 8) % d.items.length]; if (x) e.style.backgroundImage = 'url(' + x.img + ')'; }); }).catch(function () {});
 })();
