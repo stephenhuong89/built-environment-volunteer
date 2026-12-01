@@ -7,7 +7,7 @@
   var grid = $('#shGrid'); if (!grid) return;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fmt = function (n) { return Number(n || 0).toLocaleString('en-SG'); };
-  var GIVE = 'https://www.giving.sg/donate/campaign/together-for-wildlife-acres-wildlife-sanctuary-expansion';
+  var GIVE = 'https://www.giving.sg/acres';
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var LIC = { 'cc0': 'CC0', 'cc-by': 'CC BY 4.0' }, D = null, cur = null, amt = 25, group = 'all';
   function when(s) { var a = String(s || '').split('-'); return a.length === 3 ? (+a[2]) + ' ' + MON[+a[1] - 1] + ' ' + a[0] : ''; }

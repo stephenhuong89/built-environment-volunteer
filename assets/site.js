@@ -237,7 +237,7 @@
       'Four things a company can do, from free upwards:',
       '1. Put the rescue hotline poster on our hoarding (free).',
       '2. Lend skilled staff time to the sanctuary’s building works.',
-      '3. Donate to the sanctuary expansion (250% tax deduction).',
+      '3. Donate to ACRES (250% tax deduction).',
       '4. Book an ACRES talk or volunteering day ($1,000 to $5,000).', '']
       .concat(withFigure ? [figure, ''] : [])
       .concat(['Could we talk about it this week?', '', 'Thanks']).join('\n');
