@@ -1,4 +1,4 @@
-/* The way home (wayhome.html): nobody adopts or owns a wild animal here. A visitor picks a kind of animal and gives so
+/* Adopt, then send home (wayhome.html): adoption here is never for keeps. A visitor adopts a kind of animal and gives so
    that its kind can get home: found, mended, set free. They get a certificate and a live page that shows, from
    iNaturalist, how often and where that animal was recorded living free in Singapore this month.
    Prototype: this page takes no money and keeps no list; a certificate is remembered on the visitor's own device. */
@@ -17,7 +17,7 @@
   var D1M = sg.getFullYear() + '-' + pad(sg.getMonth() + 1) + '-01', D1Y = sg.getFullYear() + '-01-01';
 
   function draw() { grid.innerHTML = items.map(function (x, i) { var own = mine.filter(function (m) { return m.id === x.id; })[0];
-      return '<button type="button" class="ad-c" data-i="' + i + '" aria-pressed="' + (x === cur) + '"><span style="background-image:url(' + esc(x.large) + ')"></span>' + (own ? '<i>Home, thanks to ' + esc(own.name) + '</i>' : '') + '<b>' + esc(x.name) + '</b></button>'; }).join(''); }
+      return '<button type="button" class="ad-c" data-i="' + i + '" aria-pressed="' + (x === cur) + '"><span style="background-image:url(' + esc(x.large) + ')"></span>' + (own ? '<i>Adopted by ' + esc(own.name) + '</i>' : '') + '<b>' + esc(x.name) + '</b></button>'; }).join(''); }
   /* this month and this year, straight from the record */
   function life(x) { $('#adLive').innerHTML = '<p class="ad-wait">Reading this month’s sightings…</p>';
     var q = INAT + encodeURIComponent(x.sci);
@@ -28,9 +28,9 @@
     }).catch(function () { if (cur === x) $('#adLive').innerHTML = '<p class="ad-wait">The record is not answering just now. Try again in a minute.</p>'; }); }
   function pick(x) { cur = x; draw();
     $('#adPic').style.backgroundImage = 'url(' + x.large + ')'; $('#adName').textContent = x.name; $('#adSci').textContent = x.sci; $('#adBy').textContent = 'Photo: ' + x.by + ', ' + LIC[x.lic];
-    var own = mine.filter(function (m) { return m.id === x.id; })[0]; $('#adOwn').textContent = own ? 'Sent home by ' + own.name + ' on this device.' : ''; $('#adPanel').hidden = false; price(); life(x);
+    var own = mine.filter(function (m) { return m.id === x.id; })[0]; $('#adOwn').textContent = own ? 'Adopted by ' + own.name + ' on this device. Goal: home.' : ''; $('#adPanel').hidden = false; price(); life(x);
     if (history.replaceState) history.replaceState(null, '', '#a' + x.id); }
-  function price() { $('#adAdd').innerHTML = 'Send the ' + (cur ? esc(cur.name) : 'animal') + ' home · $' + fmt(amt) + ' <span>›</span>';
+  function price() { $('#adAdd').innerHTML = 'Adopt the ' + (cur ? esc(cur.name) : 'animal') + ' until it is home · $' + fmt(amt) + ' <span>›</span>';
     Array.prototype.forEach.call(document.querySelectorAll('#adAmt button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.a === amt); }); }
   grid.addEventListener('click', function (e) { var b = e.target.closest('.ad-c'); if (!b) return; pick(items[+b.dataset.i]); $('#adPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   $('#adAmt').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { amt = +b.dataset.a; price(); } });
@@ -38,8 +38,8 @@
   /* the certificate: the photograph, with a small band of words */
   function certificate(x, name, a) { var c = document.createElement('canvas'), W = 1600, H = 1000, g = c.getContext('2d'); c.width = W; c.height = H;
     function text() { var gr = g.createLinearGradient(0, H - 320, 0, H); gr.addColorStop(0, 'rgba(8,13,10,0)'); gr.addColorStop(.45, 'rgba(8,13,10,.74)'); gr.addColorStop(1, 'rgba(8,13,10,.95)'); g.fillStyle = gr; g.fillRect(0, H - 320, W, 320);
-      g.fillStyle = '#ffcf6b'; g.font = '700 18px ' + F; g.fillText('T H E   W A Y   H O M E', 56, H - 158);
-      g.fillStyle = '#ffffff'; var size = 40, line = name + ' helped the ' + x.name + ' get home.'; g.font = '700 ' + size + 'px ' + F; while (g.measureText(line).width > W - 112 && size > 22) { size -= 2; g.font = '700 ' + size + 'px ' + F; } g.fillText(line, 56, H - 106);
+      g.fillStyle = '#ffcf6b'; g.font = '700 18px ' + F; g.fillText('A D O P T E D ,   U N T I L   I T   I S   H O M E', 56, H - 158);
+      g.fillStyle = '#ffffff'; var size = 40, line = name + ' adopted the ' + x.name + ', to help it get home.'; g.font = '700 ' + size + 'px ' + F; while (g.measureText(line).width > W - 112 && size > 22) { size -= 2; g.font = '700 ' + size + 'px ' + F; } g.fillText(line, 56, H - 106);
       var o = { day: 'numeric', month: 'long', year: 'numeric' };
       g.fillStyle = 'rgba(255,255,255,.82)'; g.font = '500 19px ' + F; g.fillText('Found, mended, set free · $' + fmt(a) + ' to ACRES, Singapore’s wildlife rescue charity · ' + now.toLocaleDateString('en-SG', o), 56, H - 68);
       g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '500 15px ' + F; g.fillText('Photograph by ' + x.by + ', ' + LIC[x.lic] + ' · declared by the giver · Built Environment Volunteer for ACRES · prototype demo', 56, H - 36);
@@ -48,8 +48,8 @@
     im.onload = function () { var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); text(); }; im.onerror = text; im.src = x.orig + '?ad=1'; }
   $('#adAdd').addEventListener('click', function () { var x = cur, a = amt, name = ($('#adWho').value || '').trim(); if (!x) return;
     if (!name) { $('#adErr').textContent = 'Type your name first.'; $('#adWho').focus(); return; } $('#adErr').textContent = '';
-    window.BEV_BASKET.add({ id: 'adopt-' + x.id, title: 'The way home · ' + x.name, sub: 'For ' + name + ' · certificate and a live page', amount: a, thumb: x.img,
-      get: function () { certificate(x, name, a); mine = mine.filter(function (m) { return m.id !== x.id; }); mine.push({ id: x.id, name: name }); try { localStorage.setItem('bevAdopt', JSON.stringify(mine)); } catch (e) {} draw(); if (cur === x) $('#adOwn').textContent = 'Sent home by ' + name + ' on this device.'; } }); });
+    window.BEV_BASKET.add({ id: 'adopt-' + x.id, title: 'Adopted until home · ' + x.name, sub: 'For ' + name + ' · certificate and a live page', amount: a, thumb: x.img,
+      get: function () { certificate(x, name, a); mine = mine.filter(function (m) { return m.id !== x.id; }); mine.push({ id: x.id, name: name }); try { localStorage.setItem('bevAdopt', JSON.stringify(mine)); } catch (e) {} draw(); if (cur === x) $('#adOwn').textContent = 'Adopted by ' + name + ' on this device. Goal: home.'; } }); });
 
   fetch('assets/data/shop.json?t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
     var seen = {}; items = d.items.filter(function (x) { if (seen[x.sci]) return false; seen[x.sci] = 1; return true; }).slice(0, 16); draw(); price();
