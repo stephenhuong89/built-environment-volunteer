@@ -64,7 +64,7 @@ for f in sorted(glob.glob("*.html")):
     s = open(f, encoding="utf-8").read()
     s2, k = re.subn(r'<ul id="menu">.*?</ul>\s*(?=<button class="menu-btn")', lambda m: menu(f), s, count=1, flags=re.S)
     if ver:
-        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market|sitewear|unwrap|optout|angbao|brief|forecast)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
+        s2 = re.sub(r'(assets/(?:site|map|guide|radar|duty|insights|sea|shop|poster|optout|election|basket|square|season|screen|kids|pack|slogans|auction|adopt|gifts|game|market|sitewear|unwrap|optout|angbao|brief|forecast|fold)\.(?:css|js))(\?v=[\w.-]+)?"', r'\1?v=' + ver + '"', s2)
     s2 = re.sub(r'<link href="https://fonts.googleapis.com/[^"]*" rel="stylesheet"><!-- sm-face -->\n', "", s2)
     add = "".join(tag + chr(10) for key, tag in FACES if ("family=" + key) not in s2)
     s2 = s2.replace('<link rel="stylesheet" href="assets/site.css', add + '<link rel="stylesheet" href="assets/site.css', 1)

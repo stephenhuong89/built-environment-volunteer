@@ -354,7 +354,7 @@ function openDrawer(){ var card=$('#repCard'); if(!card) return false; tourEnd()
 function closeDrawer(){ var card=$('#repCard'); if(!card||!repHome||!card.classList.contains('in-map')) return;
   card.classList.remove('in-map'); document.body.classList.remove('rep-open'); repHome.parentNode.insertBefore(card,repHome.nextSibling); }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDrawer(); });
-function toReport(e){ if(e) e.preventDefault(); if(explore&&openDrawer()) return; var r=$('#report'); if(r) setTimeout(function(){ r.scrollIntoView({behavior:SHOT?'auto':'smooth'}); },80); }
+function toReport(e){ if(e) e.preventDefault(); if(explore&&openDrawer()) return; if(window.BEV_UNFOLD) window.BEV_UNFOLD('report'); var r=$('#report'); if(r) setTimeout(function(){ r.scrollIntoView({behavior:SHOT?'auto':'smooth'}); },80); }
 $('#xReport').addEventListener('click',toReport);
 /* ── 'Next to start': the clearing radar inside the map. Loaded only when someone opens the view. ── */
 var RDR=null, rdrBusy=false, RCOL=['','#ffffff','#ffd166','#ff5a3c'], RLAB=['','Near the forest','At the forest edge','Touching the forest'];
