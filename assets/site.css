@@ -1825,22 +1825,27 @@ form.wn-find{background:none;padding:0;box-shadow:none;border-radius:0;margin:0;
 html.mb-printing .fc-side{display:none!important}
 #brief.fc:not(.fc-open){padding-top:calc(32px + clamp(20px,2.6vw,30px))}
 /* one line per idea until it is opened (assets/fold.js) */
-.sec.folded{padding-top:clamp(16px,2vw,24px)!important;padding-bottom:clamp(16px,2vw,24px)!important}
-.sec.folded .fold-x{display:none!important}
-.sec.folded+.sec.folded{box-shadow:inset 0 1px 0 rgba(10,18,13,.1)}
+.sec.folded,.sec.fold-host{padding-top:clamp(16px,2vw,24px)!important;padding-bottom:clamp(16px,2vw,24px)!important}
+.folded .fold-x{display:none!important}
+.sec.folded+.sec.folded,.sec.folded+.sec.fold-host,.sec.fold-host+.sec.folded{box-shadow:inset 0 1px 0 rgba(10,18,13,.1)}
 .fold-keep{cursor:pointer}
-.sec.folded .fold-keep{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;grid-column:1/-1;flex:1 1 100%;width:100%}
-.sec.folded .fold-keep>*{grid-column:1}.sec.folded .fold-keep>.fold-btn{grid-column:2;grid-row:1/span 4;align-self:center}
-.sec.folded .fold-keep h2{font-size:clamp(22px,2.8vw,36px);line-height:1.08;margin-top:6px;max-width:none}
-.sec.folded .fold-keep .rv{opacity:1;transform:none}
+.folded .fold-keep{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;grid-column:1/-1;flex:1 1 100%;width:100%}
+.folded .fold-keep>*{grid-column:1}.folded .fold-keep>.fold-btn{grid-column:2;grid-row:1/span 4;align-self:center}
+.folded .fold-keep h2{font-size:clamp(22px,2.8vw,36px);line-height:1.08;margin-top:6px;max-width:none}
+.folded .fold-keep .rv{opacity:1;transform:none}
 .fold-bar p{margin:8px 0 0;font-size:15.5px;color:inherit;opacity:.8}.fold-bar p b{opacity:1}
-.sec:not(.folded) .fold-bar>:not(.fold-btn){display:none}.sec:not(.folded) .fold-bar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.unfolded>.fold-bar>:not(.fold-btn),.unfolded>.wrap>.fold-bar>:not(.fold-btn){display:none}.unfolded>.fold-bar,.unfolded>.wrap>.fold-bar{display:flex;justify-content:flex-end;margin-bottom:12px}
 .fold-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:750 14.5px/1 var(--font);color:#fff;background:#12241a;border-radius:99px;padding:11px 18px;white-space:nowrap}
 .fold-btn:focus-visible{outline:2px solid #1d6540;outline-offset:3px}
 .fold-btn i{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s}
 .fold-btn[aria-expanded=true]{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.75;margin-top:12px}.fold-btn[aria-expanded=true] i{transform:rotate(-135deg) translate(-2px,-2px)}
 .pw .fold-btn{background:#fff;color:#0a120d}.pw .fold-btn[aria-expanded=true]{background:none;color:#fff}
 .sec.folded .pw{padding-top:clamp(18px,2.4vw,28px);padding-bottom:clamp(18px,2.4vw,28px)}
-.sec.fold-zoom .fold-x{animation:fcZoom .55s cubic-bezier(.2,.9,.25,1)}
-@media (max-width:640px){.sec.folded .fold-keep{grid-template-columns:minmax(0,1fr)}.sec.folded .fold-keep>.fold-btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
-@media print{.fold-btn{display:none}.sec.folded .fold-x{display:revert!important}}
+.fold-zoom .fold-x{animation:fcZoom .55s cubic-bezier(.2,.9,.25,1)}
+.fold-unit{min-width:0}.fold-host .doors{gap:8px 40px;align-items:start}
+.fold-host .fold-unit.unfolded .fold-btn{margin-top:0}
+@media (max-width:640px){.folded .fold-keep{grid-template-columns:minmax(0,1fr)}.folded .fold-keep>.fold-btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+@media (max-width:900px){.fold-host .fold-unit+.fold-unit{box-shadow:inset 0 1px 0 rgba(10,18,13,.1);padding-top:16px;margin-top:8px}}
+@media print{.fold-btn{display:none}.folded .fold-x{display:revert!important}}
+/* pictures set as backgrounds wait until the reader is near (assets/fold.js adds in-bg) */
+html.js .lazybg:not(.in-bg){background-image:none!important}

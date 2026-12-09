@@ -16,16 +16,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://stephenhuong89.github.io/built-environment-volunteer/assets/img/og-card.jpg">
 <meta name="theme-color" content="#0d1711">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link rel="preconnect" href="https://api.inaturalist.org" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap&text=La%20Gleri" rel="stylesheet"><!-- sm-face -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap&text=Wild%20NeghbousGO" rel="stylesheet"><!-- sm-face -->
-<link rel="stylesheet" href="assets/site.css?v=1211b">
-<link rel="stylesheet" href="assets/map.css?v=1211b">
+<link rel="stylesheet" href="assets/site.css?v=1211e">
+<link rel="stylesheet" href="assets/map.css?v=1211e">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" defer></script>
-<script>if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
+<script>document.documentElement.classList.add('js');if(/[?&#]shot/.test(location.href))document.documentElement.classList.add('shot')</script>
 </head>
 <body>
 <div class="canopy" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -376,7 +379,7 @@
   <div class="wrap">
     <div class="doors">
       <article class="door rv">
-        <div class="ph" style="background-image:url(assets/img/door-site.jpg)"></div>
+        <div class="ph lazybg" style="background-image:url(assets/img/sm/door-site.webp)"></div>
         <span class="cap">Illustration</span>
         <span class="eyebrow">I work on site</span>
         <h2>You will see it first. <span>Know what to do.</span></h2>
@@ -384,7 +387,7 @@
         <div class="cta"><a class="btn gold" href="volunteer.html">What your trade can do <span>›</span></a><a class="link w" href="#report">Found an animal? <span>›</span></a><a class="link w" href="poster.html">Poster and toolbox card <span>›</span></a></div>
       </article>
       <article class="door rv" style="--d:.08s">
-        <div class="ph" style="background-image:url(assets/img/door-office.jpg)"></div>
+        <div class="ph lazybg" style="background-image:url(assets/img/sm/door-office.webp)"></div>
         <span class="cap">Illustration</span>
         <span class="eyebrow">I run the company</span>
         <h2>Four ways to help. <span>The first is free.</span></h2>
@@ -432,12 +435,12 @@
 <section class="sec" id="next" style="padding-top:0">
   <div class="wrap">
     <div class="go4">
-      <a class="gocard rv" href="why.html"><i class="ph bg-civet"></i><span>Why ACRES</span><b>The skills that build a city can keep a refuge standing.</b><em>Read why ›</em></a>
-      <a class="gocard rv" href="insights.html" style="--d:.06s"><i class="ph bg-works"></i><span>What the data says</span><b>Four pictures of the wildlife around your site.</b><em>See the charts ›</em></a>
-      <a class="gocard rv" href="volunteer.html" style="--d:.12s"><i class="ph bg-owl"></i><span>Engineers and contractors</span><b>One machine. One crew. One signature.</b><em>Volunteer your trade ›</em></a>
-      <a class="gocard rv" href="heroes.html" style="--d:.15s"><i class="ph" style="background-image:url(assets/img/illus-watch-a.jpg);background-position:30% 50%"></i><span>Site heroes</span><b>The hero was already on site.</b><em>Read the cases ›</em></a>
-      <a class="gocard rv" href="radar.html" style="--d:.2s"><i class="ph" style="background-image:url(assets/img/life-edge.jpg)"></i><span>Clearing radar</span><b>Know which sites meet the forest next.</b><em>Open the radar ›</em></a>
-      <a class="gocard rv" href="give.html" style="--d:.18s"><i class="ph bg-sign"></i><span>Corporate programme</span><b>Bring the whole office. ACRES runs the day.</b><em>Download the deck ›</em></a>
+      <a class="gocard rv" href="why.html"><i class="ph bg-civet lazybg" style="background-image:url(assets/img/sm/civet-baby.webp)"></i><span>Why ACRES</span><b>The skills that build a city can keep a refuge standing.</b><em>Read why ›</em></a>
+      <a class="gocard rv" href="insights.html" style="--d:.06s"><i class="ph bg-works lazybg" style="background-image:url(assets/img/sm/works-feb.webp)"></i><span>What the data says</span><b>Four pictures of the wildlife around your site.</b><em>See the charts ›</em></a>
+      <a class="gocard rv" href="volunteer.html" style="--d:.12s"><i class="ph bg-owl lazybg" style="background-image:url(assets/img/sm/owl-buffy.webp)"></i><span>Engineers and contractors</span><b>One machine. One crew. One signature.</b><em>Volunteer your trade ›</em></a>
+      <a class="gocard rv" href="heroes.html" style="--d:.15s"><i class="ph lazybg" style="background-image:url(assets/img/sm/illus-watch-a.webp);background-position:30% 50%"></i><span>Site heroes</span><b>The hero was already on site.</b><em>Read the cases ›</em></a>
+      <a class="gocard rv" href="radar.html" style="--d:.2s"><i class="ph lazybg" style="background-image:url(assets/img/sm/life-edge.webp)"></i><span>Clearing radar</span><b>Know which sites meet the forest next.</b><em>Open the radar ›</em></a>
+      <a class="gocard rv" href="give.html" style="--d:.18s"><i class="ph bg-sign lazybg" style="background-image:url(assets/img/sm/sanctuary-sign.webp)"></i><span>Corporate programme</span><b>Bring the whole office. ACRES runs the day.</b><em>Download the deck ›</em></a>
     </div>
   </div>
 </section>
@@ -455,10 +458,10 @@
 
 <a class="btn go mcta" id="mcta" href="volunteer.html#join">Volunteer <span>›</span></a>
 
-<script src="assets/site.js?v=1211b" defer></script>
-<script src="assets/fold.js?v=1211b" defer></script>
-<script src="assets/forecast.js?v=1211b" defer></script>
-<script src="assets/brief.js?v=1211b" defer></script>
-<script src="assets/map.js?v=1211b" defer></script>
+<script src="assets/site.js?v=1211e" defer></script>
+<script src="assets/fold.js?v=1211e" defer></script>
+<script src="assets/forecast.js?v=1211e" defer></script>
+<script src="assets/brief.js?v=1211e" defer></script>
+<script src="assets/map.js?v=1211e" defer></script>
 </body>
 </html>
