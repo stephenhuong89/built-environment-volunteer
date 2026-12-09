@@ -644,3 +644,9 @@ body.replay .wm-bottom,body.replay .wm-stack,body.replay #xTop,body.replay .wm-t
 @media (max-width:900px){.wm[data-view=ally] .wm-top{display:flex!important;max-height:36svh;width:auto;max-width:100%}}
 .wm-top .allyp button{width:auto}
 .wm[data-view=sites] .pin.ally,.wm[data-view=next] .pin.ally,.wm[data-view=sea] .pin.ally,.wm[data-view=wild] .pin.ally{display:none}
+/* no blur over the map on phones: re-blurring a moving map every frame is what makes a phone stutter */
+@media (max-width:900px){
+  .wm,.wm *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .wm-glass{background:rgba(8,13,14,.92)}.wm-btn.ghost{background:rgba(34,42,40,.9)}.wm-ticker{background:rgba(6,10,11,.9)}
+  .wm-card{background:rgba(8,13,14,.94)}.wm-replay,.wm-inview,.wm-top{background:rgba(8,13,14,.92)}
+}

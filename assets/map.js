@@ -171,7 +171,7 @@ $('#mSgt').textContent=clock(NOW());
 var PAD0={left:0,top:0,right:0,bottom:0};
 var HOME=function(){return phone()?{center:[103.82,1.34],zoom:9.6,pitch:46,bearing:-12,padding:{left:0,top:150,right:0,bottom:0}}:(function(){ var left=Math.round(Math.min(680,innerWidth*.44)), room=Math.max(420,innerWidth-left);   // the island fills the space right of the headline
     return {center:[103.83,1.345],zoom:Math.max(10.3,Math.min(11.9,Math.log2(2.5*room))),pitch:57,bearing:-12,padding:{left:left,top:90,right:0,bottom:0}}; })();};
-map=new maplibregl.Map(Object.assign({container:'map',attributionControl:false,preserveDrawingBuffer:SHOT,fadeDuration:SHOT?0:300,maxPitch:75,minZoom:9,maxZoom:17.5,maxBounds:[[103.2,0.95],[104.5,1.7]],
+map=new maplibregl.Map(Object.assign({container:'map',pixelRatio:Math.min(window.devicePixelRatio||1,innerWidth<900?1.5:2),attributionControl:false,preserveDrawingBuffer:SHOT,fadeDuration:SHOT?0:300,maxPitch:75,minZoom:9,maxZoom:17.5,maxBounds:[[103.2,0.95],[104.5,1.7]],
   style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},road:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},place:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18}},
     layers:[{id:'bg',type:'background',paint:{'background-color':'#05090a'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-max':.56,'raster-saturation':-.72,'raster-contrast':.16}},{id:'road',type:'raster',source:'road',minzoom:12.5,paint:{'raster-opacity':.75}},{id:'place',type:'raster',source:'place',minzoom:10.4,paint:{'raster-opacity':.92}}]}},HOME()));
 map.jumpTo(HOME());
@@ -222,9 +222,15 @@ map.on('style.load',function(){
   ready=true; draw(); card();
   if(!SHOT){
     var t0=performance.now();
-    (function pulse(t){ var k=((t-t0)%2200)/2200; map.setPaintProperty('ring','circle-radius',8+k*18); map.setPaintProperty('ring','circle-stroke-opacity',.9*(1-k)); if(explore&&F.view==='sites'&&map.getLayer('ord-h')){ var e=1-Math.pow(1-k,3); map.setPaintProperty('ord-h','circle-radius',9+e*20); map.setPaintProperty('ord-h','circle-stroke-opacity',['*',.75*(1-e),['get','on']]); } requestAnimationFrame(pulse); })(t0);
+    /* the map only works when somebody can see it: off screen or in a background tab, both loops idle and the map stops redrawing */
+    var seen=true, lastP=0, lastD=0; if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; },{threshold:0}).observe($('#top'));
+    (function pulse(t){ requestAnimationFrame(pulse); if(!seen||document.hidden||t-lastP<66) return; lastP=t;   // about 15 updates a second is plenty for a ring
+      var k=((t-t0)%2200)/2200; var ringOn=explore?(F.view!=='sites'&&F.view!=='next'&&F.view!=='sea'):true;
+      if(ringOn){ map.setPaintProperty('ring','circle-radius',8+k*18); map.setPaintProperty('ring','circle-stroke-opacity',.9*(1-k)); }
+      if(explore&&F.view==='sites'&&map.getLayer('ord-h')){ var e=1-Math.pow(1-k,3); map.setPaintProperty('ord-h','circle-radius',9+e*20); map.setPaintProperty('ord-h','circle-stroke-opacity',['*',.75*(1-e),['get','on']]); } })(t0);
     ['mousedown','touchstart','wheel'].forEach(function(e){map.getCanvas().addEventListener(e,function(){spin=false;},{passive:true});});
-    (function drift(){ if(spin&&!RM&&!explore&&!document.hidden) map.setBearing(map.getBearing()+.012); requestAnimationFrame(drift); })();
+    (function drift(t){ requestAnimationFrame(drift); t=t||performance.now(); var dt=t-lastD; if(dt<33) return; lastD=t;   // about 30 steps a second, same turning speed as before
+      if(spin&&!RM&&!explore&&!document.hidden&&seen) map.setBearing(map.getBearing()+.00072*Math.min(dt,100)); })();
     setInterval(function(){ if(!pop||!pop.isOpen()) card(); },5200);
   }
   if(/[?&]explore/.test(QS)) enter(true);
